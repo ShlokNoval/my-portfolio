@@ -1,7 +1,6 @@
 (() => {
   const navigation = document.getElementById("section-nav");
   const menuButton = document.getElementById("sections-toggle");
-  const motionButton = document.getElementById("motion-toggle");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const mobileNavigation = matchMedia("(max-width: 760px)");
   let paused = reducedMotion.matches;
@@ -9,8 +8,6 @@
   function setMotion() {
     document.body.dataset.motion = paused ? "paused" : "running";
     window.portfolioMotionPaused = paused;
-    motionButton.setAttribute("aria-pressed", String(paused));
-    motionButton.textContent = paused ? "Enable motion" : "Pause motion";
     window.dispatchEvent(
       new CustomEvent("portfolio-motion", { detail: { paused } }),
     );
@@ -128,15 +125,10 @@
   window.addEventListener("resize", requestScrollEffects);
   window.addEventListener("hashchange", resolveFragment);
   window.addEventListener("popstate", resolveFragment);
-  motionButton.addEventListener("click", () => {
-    paused = !paused;
-    setMotion();
-  });
   reducedMotion.addEventListener("change", () => {
     paused = reducedMotion.matches;
     setMotion();
   });
-  motionButton.hidden = false;
   setMotion();
   resolveFragment();
 })();
