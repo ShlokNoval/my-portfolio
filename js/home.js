@@ -1,217 +1,241 @@
 const host = document.getElementById("system-scene");
-const home = document.getElementById("home");
-const motionButton = document.getElementById("motion-toggle");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const compactScene = matchMedia("(max-width: 1100px)");
 
 async function createScene() {
   const THREE = await import("./vendor/three.module.js");
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
-  renderer.setClearColor(0x151a17, 0);
+  renderer.setClearColor(0xf8f7f3, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.domElement.setAttribute("aria-hidden", "true");
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-  camera.position.set(6, 6.8, 7.8);
-  camera.lookAt(0, 0.5, 0);
-  scene.add(new THREE.HemisphereLight(0xf1ffe3, 0x29352b, 3));
+  const camera = new THREE.PerspectiveCamera(
+    35,
+    innerWidth / innerHeight,
+    0.1,
+    100,
+  );
+  camera.position.z = 10;
+  const worldHeight = 2 * Math.tan(THREE.MathUtils.degToRad(17.5)) * 10;
+
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xa6a2bd, 3));
   const key = new THREE.DirectionalLight(0xffffff, 4);
-  key.position.set(3, 8, 4);
+  key.position.set(-3, 5, 5);
   scene.add(key);
-  const rim = new THREE.DirectionalLight(0xbbe575, 2);
-  rim.position.set(-4, 2, -3);
+  const rim = new THREE.DirectionalLight(0xe2dcff, 2);
+  rim.position.set(4, -2, 3);
   scene.add(rim);
 
-  const assembly = new THREE.Group();
-  scene.add(assembly);
-  const boardMaterial = new THREE.MeshStandardMaterial({
-    color: 0x35483b,
-    roughness: 0.55,
-    metalness: 0.5,
-  });
-  const chipMaterial = new THREE.MeshStandardMaterial({
-    color: 0x151b18,
-    roughness: 0.4,
-    metalness: 0.5,
-  });
-  const metalMaterial = new THREE.MeshStandardMaterial({
-    color: 0xc0c8bb,
-    roughness: 0.35,
-    metalness: 0.8,
-  });
-  const goldMaterial = new THREE.MeshStandardMaterial({
-    color: 0xb5b46a,
-    roughness: 0.4,
-    metalness: 0.65,
-  });
-  const accentMaterial = new THREE.MeshStandardMaterial({
-    color: 0xc8ef83,
-    emissive: 0x344817,
-    emissiveIntensity: 0.4,
-    roughness: 0.5,
-  });
-
-  function box(width, height, depth, material, parent, x = 0, y = 0, z = 0) {
-    const mesh = new THREE.Mesh(
-      new THREE.BoxGeometry(width, height, depth),
-      material,
-    );
-    mesh.position.set(x, y, z);
-    parent.add(mesh);
-    return mesh;
+  const sculpture = new THREE.Group();
+  scene.add(sculpture);
+  function material(color) {
+    return new THREE.MeshPhysicalMaterial({
+      color,
+      roughness: 0.27,
+      metalness: 0.12,
+      clearcoat: 1,
+      clearcoatRoughness: 0.2,
+    });
   }
+  const cobalt = material(0x5664df);
+  const lilac = material(0xb89bdf);
+  const coral = material(0xed895e);
+  const lime = material(0xd0dc88);
+  const points = [
+    [-0.35, 1.35],
+    [-1.35, 0],
+    [-0.35, -1.35],
+    [0.03, -1.04],
+    [-0.74, 0],
+    [0.03, 1.04],
+  ];
+  const bracketShape = new THREE.Shape();
+  points.forEach(([x, y], index) => {
+    if (index === 0) bracketShape.moveTo(x, y);
+    else bracketShape.lineTo(x, y);
+  });
+  bracketShape.closePath();
+  const bracketGeometry = new THREE.ExtrudeGeometry(bracketShape, {
+    depth: 0.36,
+    bevelEnabled: true,
+    bevelThickness: 0.14,
+    bevelSize: 0.12,
+    bevelSegments: 5,
+    steps: 1,
+  });
+  bracketGeometry.center();
+  const leftBracket = new THREE.Mesh(bracketGeometry, cobalt);
+  leftBracket.position.x = -1.25;
+  const rightBracket = new THREE.Mesh(bracketGeometry, lilac);
+  rightBracket.rotation.z = Math.PI;
+  rightBracket.position.x = 1.25;
+  sculpture.add(leftBracket, rightBracket);
 
-  const base = new THREE.Group();
-  const processor = new THREE.Group();
-  const lid = new THREE.Group();
-  assembly.add(base, processor, lid);
-  box(4.5, 0.14, 4.5, boardMaterial, base);
-  box(2.8, 0.16, 2.8, chipMaterial, base, 0, 0.16);
-  box(2.4, 0.15, 2.4, boardMaterial, processor);
-  box(1.7, 0.2, 1.7, chipMaterial, processor, 0, 0.16);
-  box(1.4, 0.03, 1.4, accentMaterial, processor, 0, 0.28);
-  box(2.7, 0.2, 2.7, metalMaterial, lid);
-  box(2.35, 0.04, 2.35, chipMaterial, lid, 0, 0.12);
-
-  // Repeated contacts and traces give the assembly a readable physical scale.
-  for (let i = 0; i < 14; i++) {
-    const offset = -1.1 + i * 0.17;
-    for (const side of [-1, 1]) {
-      box(0.07, 0.07, 0.35, goldMaterial, processor, offset, -0.05, side * 1.3);
-      box(0.35, 0.07, 0.07, goldMaterial, processor, side * 1.3, -0.05, offset);
-      box(0.025, 0.012, 0.65, goldMaterial, base, offset, 0.08, side * 1.8);
-      box(0.65, 0.012, 0.025, goldMaterial, base, side * 1.8, 0.08, offset);
-    }
-  }
-  for (const x of [-1.9, 1.9]) {
-    for (const z of [-1.9, 1.9]) {
-      const screw = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.1, 0.1, 0.05, 16),
-        metalMaterial,
-      );
-      screw.position.set(x, 0.1, z);
-      base.add(screw);
-    }
-  }
-  for (let i = 0; i < 4; i++) {
-    box(0.32, 0.13, 0.65, chipMaterial, base, -1.7, 0.14, -0.9 + i * 0.6);
-  }
-
-  const labelCanvas = document.createElement("canvas");
-  labelCanvas.width = 512;
-  labelCanvas.height = 512;
-  const context = labelCanvas.getContext("2d");
-  context.fillStyle = "#171e19";
-  context.fillRect(0, 0, 512, 512);
-  context.fillStyle = "#d0ecaa";
-  context.font = "bold 150px Arial";
-  context.fillText("SN", 55, 250);
-  context.font = "22px monospace";
-  context.fillText("AI / ML / SYSTEMS", 55, 320);
-  context.fillStyle = "#71806c";
-  context.fillRect(55, 365, 400, 2);
-  context.font = "18px monospace";
-  context.fillText("SHLOK NOVAL", 55, 420);
-  const texture = new THREE.CanvasTexture(labelCanvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  const label = new THREE.Mesh(
-    new THREE.PlaneGeometry(2.3, 2.3),
-    new THREE.MeshBasicMaterial({ map: texture }),
+  const slashShape = new THREE.Shape();
+  slashShape.moveTo(-0.14, -1);
+  slashShape.lineTo(0.2, -1);
+  slashShape.lineTo(0.65, 1);
+  slashShape.lineTo(0.31, 1);
+  slashShape.closePath();
+  const slash = new THREE.Mesh(
+    new THREE.ExtrudeGeometry(slashShape, {
+      depth: 0.55,
+      bevelEnabled: true,
+      bevelThickness: 0.13,
+      bevelSize: 0.12,
+      bevelSegments: 5,
+    }),
+    coral,
   );
-  label.rotation.x = -Math.PI / 2;
-  label.position.y = 0.147;
-  lid.add(label);
+  slash.position.set(-0.2, 0, 0.4);
+  sculpture.add(slash);
 
-  const grid = new THREE.GridHelper(8, 16, 0x46573d, 0x2d382e);
-  grid.position.y = -0.42;
-  scene.add(grid);
-  let paused = reducedMotion.matches;
+  const ring = new THREE.Mesh(
+    new THREE.TorusGeometry(0.42, 0.13, 16, 64),
+    lime,
+  );
+  ring.position.set(1.5, 1.7, -0.2);
+  ring.rotation.set(0.4, 0.5, 0);
+  sculpture.add(ring);
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(0.24, 24, 16), coral);
+  sphere.position.set(-1.8, -1.6, 0.2);
+  sculpture.add(sphere);
+
+  const waypoints = [
+    { id: "home", x: 0.29, scale: 1, turn: -0.2 },
+    { id: "projects", x: -0.51, scale: 0.32, turn: 1.1 },
+    { id: "about", x: 0.51, scale: 0.35, turn: 2.4 },
+    { id: "experience", x: -0.51, scale: 0.32, turn: 3.2 },
+    { id: "achievements", x: 0.51, scale: 0.35, turn: 4.6 },
+    { id: "education", x: -0.51, scale: 0.32, turn: 5.6 },
+    { id: "skills", x: 0.51, scale: 0.32, turn: 6.5 },
+    { id: "contact", x: -0.5, scale: 0.3, turn: 7.4 },
+  ].map((point) => ({ ...point, element: document.getElementById(point.id) }));
+  let paused = window.portfolioMotionPaused ?? false;
+  let frame = null;
+  let lastTime = 0;
+  let elapsed = 0;
   let pointerX = 0;
   let pointerY = 0;
-  let frame = null;
-  let visible = true;
+  let available = true;
 
-  function render() {
+  function render(timestamp) {
     frame = null;
-    if (document.hidden || !visible) return;
-    const rect = home.getBoundingClientRect();
-    const progress = paused
-      ? 0.35
-      : Math.max(
-          0,
-          Math.min(1, -rect.top / Math.max(1, rect.height - innerHeight)),
-        );
-    assembly.rotation.y =
-      -0.35 + progress * 1.1 + (paused ? 0 : pointerX * 0.12);
-    assembly.rotation.z = paused ? 0 : pointerY * 0.035;
-    processor.position.y = 0.4 + progress * 0.8;
-    lid.position.y = 0.85 + progress * 1.65;
+    if (document.hidden || !available) {
+      lastTime = 0;
+      return;
+    }
+    if (lastTime && !paused)
+      elapsed += Math.min(timestamp - lastTime, 50) / 1000;
+    lastTime = timestamp;
+    const worldWidth = worldHeight * camera.aspect;
+    const scroll = scrollY;
+    waypoints[0].x = innerWidth < 1366 ? 0.34 : 0.29;
+    waypoints[0].scale = Math.min(1, innerWidth / 1440);
+    const positions = waypoints.map((point) =>
+      Math.max(0, point.element.offsetTop - innerHeight * 0.2),
+    );
+    let index = 0;
+    while (index < waypoints.length - 2 && scroll >= positions[index + 1])
+      index++;
+    const from = waypoints[index];
+    const to = waypoints[index + 1];
+    const fraction = Math.max(
+      0,
+      Math.min(
+        1,
+        (scroll - positions[index]) /
+          Math.max(1, positions[index + 1] - positions[index]),
+      ),
+    );
+    const blend = fraction * fraction * (3 - 2 * fraction);
+    const x = THREE.MathUtils.lerp(from.x, to.x, blend);
+    const scale = THREE.MathUtils.lerp(from.scale, to.scale, blend);
+    const turn = THREE.MathUtils.lerp(from.turn, to.turn, blend);
+
+    if (compactScene.matches || paused) {
+      const home = waypoints[0].element.getBoundingClientRect();
+      sculpture.position.x = compactScene.matches
+        ? 0
+        : waypoints[0].x * worldWidth;
+      sculpture.position.y =
+        (0.5 -
+          (home.top + home.height * (compactScene.matches ? 0.74 : 0.45)) /
+            innerHeight) *
+        worldHeight;
+      sculpture.scale.setScalar(
+        compactScene.matches
+          ? Math.min(0.57, worldWidth / 5.2)
+          : waypoints[0].scale,
+      );
+      sculpture.visible = home.bottom > 0 && home.top < innerHeight;
+    } else {
+      sculpture.position.x = x * worldWidth;
+      sculpture.position.y = Math.sin(elapsed * 0.65) * (paused ? 0 : 0.08);
+      sculpture.scale.setScalar(scale);
+      sculpture.visible = true;
+    }
+    // Keep the travelling sculpture quiet behind the reading sections.
+    const heroTravel = Math.min(1, scroll / Math.max(1, positions[1]));
+    renderer.domElement.style.opacity = String(
+      paused || compactScene.matches ? 1 : 1 - heroTravel * 0.88,
+    );
+    sculpture.rotation.set(
+      -0.22 + (paused ? 0 : Math.sin(elapsed * 0.35) * 0.08 + pointerY * 0.1),
+      paused ? -0.25 : turn + Math.sin(elapsed * 0.45) * 0.08 + pointerX * 0.13,
+      -0.13,
+    );
+    const separation = paused ? 1.25 : 1.25 + Math.sin(elapsed * 0.5) * 0.08;
+    leftBracket.position.x = -separation;
+    rightBracket.position.x = separation;
+    ring.rotation.z = paused ? 0.3 : elapsed * 0.18;
     renderer.render(scene, camera);
-    host.dataset.progress = progress.toFixed(3);
+    host.dataset.progress = scroll.toFixed(0);
+    host.dataset.frame = elapsed.toFixed(3);
+    if (!paused && sculpture.visible) requestFrame();
   }
-  function requestRender() {
+  function requestFrame() {
     if (frame === null) frame = requestAnimationFrame(render);
   }
   function resize() {
-    const { width, height } = host.getBoundingClientRect();
-    if (!width || !height) return;
-    renderer.setSize(width, height, false);
-    camera.aspect = width / height;
-    camera.position.setLength(width < 450 ? 15 : 12);
+    renderer.setSize(innerWidth, innerHeight);
+    camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
-    requestRender();
+    requestFrame();
   }
-  function updateMotionButton() {
-    motionButton.setAttribute("aria-pressed", String(paused));
-    motionButton.textContent = paused ? "Enable motion" : "Pause motion";
-    requestRender();
-  }
-  motionButton.addEventListener("click", () => {
-    paused = !paused;
-    updateMotionButton();
+  window.addEventListener("resize", resize);
+  window.addEventListener("scroll", requestFrame, { passive: true });
+  window.addEventListener(
+    "pointermove",
+    (event) => {
+      if (paused || event.pointerType !== "mouse") return;
+      pointerX = event.clientX / innerWidth - 0.5;
+      pointerY = event.clientY / innerHeight - 0.5;
+    },
+    { passive: true },
+  );
+  window.addEventListener("portfolio-motion", (event) => {
+    paused = event.detail.paused;
+    lastTime = 0;
+    requestFrame();
   });
-  reducedMotion.addEventListener("change", () => {
-    paused = reducedMotion.matches;
-    updateMotionButton();
-  });
-  host.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" || paused) return;
-    const rect = host.getBoundingClientRect();
-    pointerX = (event.clientX - rect.left) / rect.width - 0.5;
-    pointerY = (event.clientY - rect.top) / rect.height - 0.5;
-    requestRender();
-  });
-  host.addEventListener("pointerleave", () => {
-    pointerX = 0;
-    pointerY = 0;
-    requestRender();
-  });
-  window.addEventListener("scroll", requestRender, { passive: true });
-  document.addEventListener("visibilitychange", requestRender);
-  new ResizeObserver(resize).observe(host);
-  new IntersectionObserver((entries) => {
-    visible = entries[0].isIntersecting;
-    if (visible) requestRender();
-  }).observe(home);
+  document.addEventListener("visibilitychange", requestFrame);
   renderer.domElement.addEventListener("webglcontextlost", (event) => {
     event.preventDefault();
+    available = false;
     host.classList.remove("scene-ready");
-    motionButton.hidden = true;
   });
   renderer.domElement.addEventListener("webglcontextrestored", () => {
+    available = true;
     host.classList.add("scene-ready");
-    motionButton.hidden = false;
-    requestRender();
+    requestFrame();
   });
   host.append(renderer.domElement);
   host.classList.add("scene-ready");
-  motionButton.hidden = false;
   resize();
-  updateMotionButton();
 }
 
-// The HTML assembly remains visible if WebGL or the module is unavailable.
 createScene().catch(() => {
   host.classList.remove("scene-ready");
-  motionButton.hidden = true;
+  document.body.classList.add("scene-unavailable");
 });

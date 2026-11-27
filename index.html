@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <!-- SEO Meta Tags -->
     <meta
-      content="Shlok Ravi Noval - AI/ML Developer and Computer Science Engineering student specializing in Machine Learning, GenAI, and intelligent system development."
+      content="Shlok Noval — software developer and fourth-year CSE student. Explore selected AI and full-stack projects, research, and achievements."
       name="description"
     />
     <meta
@@ -15,12 +15,9 @@
     <meta content="Shlok Ravi Noval" name="author" />
     <meta content="index, follow" name="robots" />
     <!-- Open Graph (LinkedIn, WhatsApp preview) -->
+    <meta content="Shlok Noval | Software Developer" property="og:title" />
     <meta
-      content="Shlok Ravi Noval | AI/ML Developer Portfolio"
-      property="og:title"
-    />
-    <meta
-      content="AI/ML Developer building intelligent systems for real-world impact. Explore projects, research, and collaborations."
+      content="Software, intelligent systems and thoughtful interfaces. Selected work by Shlok Noval."
       property="og:description"
     />
     <meta content="website" property="og:type" />
@@ -28,9 +25,9 @@
     <meta content="https://shloknoval.netlify.app/" property="og:url" />
     <!-- Twitter Card -->
     <meta content="summary_large_image" name="twitter:card" />
-    <meta content="Shlok Ravi Noval | AI/ML Developer" name="twitter:title" />
+    <meta content="Shlok Noval | Software Developer" name="twitter:title" />
     <meta
-      content="AI/ML Developer building intelligent systems for real-world impact."
+      content="Software, intelligent systems and thoughtful interfaces. Selected work by Shlok Noval."
       name="twitter:description"
     />
     <meta content="assets/profile.png" name="twitter:image" />
@@ -50,143 +47,110 @@
         "alumniOf": "Jawaharlal Nehru Engineering College, MGM University"
       }
     </script>
-    <title>Shlok Ravi Noval | Portfolio</title>
+    <title>Shlok Noval | Software Developer</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <!-- ✅ CSS LINK (THIS WAS MISSING) -->
+    <!-- Local presentation styles -->
     <link href="css/style.css" rel="stylesheet" />
-    <!-- Google Font & Fontshare -->
-    <link
-      href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900&amp;f[]=satoshi@400,700&amp;display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap"
-      rel="stylesheet"
-    />
+    <!-- Homepage scene and typography -->
     <link href="css/home.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <div aria-hidden="true" id="system-scene">
+      <div class="scene-fallback"><span>〈</span><i></i><span>〉</span></div>
+    </div>
+    <button aria-pressed="false" hidden="" id="motion-toggle" type="button">
+      Pause motion</button
+    ><a class="skip-link" href="#main">Skip to content</a>
     <header class="masthead">
-      <a class="identity" href="#home"
-        ><span class="monogram">sn.</span
-        ><span
-          >Shlok Ravi Noval<small>AI/ML Developer · CS Engineering</small></span
+      <a aria-label="Shlok Noval, home" class="identity" href="#home"
+        ><span aria-hidden="true" class="brand-dot"></span>Shlok Noval<span
+          class="brand-period"
+          >.</span
         ></a
       >
+      <nav aria-label="Main navigation" id="section-nav">
+        <a href="#projects">Work</a><a href="#about">About</a
+        ><a href="#experience">Journey</a><a href="#achievements">Wins</a
+        ><a href="#contact">Contact</a>
+      </nav>
       <div class="header-actions">
         <a
           class="resume-link"
           download="Shlok-Noval-Resume.pdf"
           href="assets/shlok-noval-resume.pdf"
-          rel="noopener noreferrer"
-          target="_blank"
           >Résumé ↗</a
-        ><a href="#contact">Contact ↗</a
         ><button
           aria-controls="section-nav"
           aria-expanded="false"
           id="sections-toggle"
+          type="button"
         >
-          Sections
+          Menu <span aria-hidden="true">＋</span>
         </button>
       </div>
     </header>
-    <aside class="rail">
-      <div class="rail-heading">WORKSPACE</div>
-      <nav aria-label="Portfolio sections" id="section-nav">
-        <a href="#home">Home</a> <a href="#projects">Work</a
-        ><a href="#about">Profile</a><a href="#experience">Experience</a
-        ><a href="#achievements">Achievements</a
-        ><a href="#education">Education</a><a href="#skills">Skills</a
-        ><a href="#contact">Contact</a>
-      </nav>
-      <div class="rail-bottom">
-        Shlok Ravi Noval<br /><span>Selected work &amp; research</span>
-      </div>
-    </aside>
     <main id="main">
       <section aria-labelledby="home-title" class="home-section" id="home">
-        <div class="home-sticky">
-          <div class="home-meta">
-            <span>SHLOK NOVAL / ENGINEER &amp; BUILDER</span
-            ><span>BASED IN INDIA</span>
-          </div>
-          <div class="home-grid">
-            <div class="home-copy">
-              <p class="home-kicker">AI / MACHINE LEARNING / FULL STACK</p>
-              <h1 id="home-title">
-                Curiosity.<br />Code.<br /><em>Real impact.</em>
-              </h1>
-              <p class="home-intro">
-                I'm Shlok. I turn ideas into intelligent systems and software
-                people use.
-              </p>
-              <p class="home-study">
-                Fourth-year CS student · Minor in AI &amp; ML<br />JNEC, MGM
-                University
-              </p>
-              <div class="home-actions">
-                <a class="home-primary" href="#projects"
-                  >Explore my work <span aria-hidden="true">↗</span></a
-                ><a href="#about">Meet the builder ↗</a>
-              </div>
-            </div>
-            <div class="home-visual">
-              <div
-                aria-label="An exploded three-dimensional processor assembly. Its layers separate as you scroll."
-                id="system-scene"
-                role="img"
-              >
-                <div aria-hidden="true" class="scene-fallback">
-                  <span class="fallback-board"></span
-                  ><span class="fallback-chip"
-                    >SN<br /><small>AI &amp; SYSTEMS</small></span
-                  ><span class="fallback-lid"></span>
-                </div>
-              </div>
-              <div class="scene-caption">
-                <span>EXPLORING THE LAYERS OF A SYSTEM</span
-                ><button
-                  aria-pressed="false"
-                  hidden=""
-                  id="motion-toggle"
-                  type="button"
-                >
-                  Pause motion
-                </button>
-              </div>
-            </div>
-          </div>
-          <div class="home-bottom">
-            <a href="#achievements">Microsoft Office Specialist · AIR 2 ↗</a
-            ><a class="scroll-cue" href="#projects"
-              >Scroll to explore <span aria-hidden="true">↓</span></a
+        <div class="home-copy">
+          <p class="eyebrow">SOFTWARE DEVELOPER · AI &amp; FULL STACK</p>
+          <h1 id="home-title">
+            A little curiosity.<br />A lot of <em>possibility.</em>
+          </h1>
+          <p class="home-intro">
+            I'm Shlok Noval. I build software that brings ideas to life — from
+            thoughtful interfaces to intelligent systems.
+          </p>
+          <div class="home-actions">
+            <a class="button primary" href="#projects"
+              >Explore my work <span aria-hidden="true">↗</span></a
+            ><a class="text-link" href="#about"
+              >A little about me <span aria-hidden="true">↗</span></a
             >
           </div>
+          <p class="home-study">Fourth-year CSE · JNEC, MGM University</p>
+        </div>
+        <div class="home-bottom">
+          <a href="#achievements"
+            ><span>7×</span> hackathon winner <i aria-hidden="true">/</i>
+            <span>6×</span> competition winner</a
+          ><a class="scroll-cue" href="#projects"
+            >Scroll to discover <span aria-hidden="true">↓</span></a
+          >
         </div>
       </section>
       <section aria-labelledby="work-title" class="work-section" id="projects">
-        <div class="work-heading">
+        <div class="section-heading reveal">
           <div>
-            <p class="eyebrow">PROJECTS / RESEARCH / EXPERIMENTS</p>
-            <h2 class="work-title" id="work-title">Selected work.</h2>
+            <p class="eyebrow">SELECTED WORK</p>
+            <h2 id="work-title">
+              Built with intent.<br /><span>Made to work.</span>
+            </h2>
           </div>
-          <p>From agricultural tools to multi-agent systems.</p>
+          <p>
+            Five projects at the intersection of useful software, intelligent
+            systems and real-world problems.
+          </p>
         </div>
-        <div class="workspace-bar">
-          <span>Project explorer</span><span>16 projects</span>
-        </div>
-        <div class="project-explorer">
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-annada"
-              href="#project-annada"
-              ><span>Annada</span><small>Agriculture · Mobile</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article class="project-detail" id="project-annada">
+        <div class="featured-projects">
+          <article
+            class="project-detail reveal"
+            data-tone="green"
+            id="project-annada"
+          >
+            <div aria-hidden="true" class="project-art">
+              <div class="art-depth">
+                <div class="art-word">annada</div>
+                <div class="plant"><i></i><i></i><i></i><i></i></div>
+                <span class="art-foot">Technology, rooted in agriculture.</span>
+              </div>
+            </div>
+            <div class="project-copy">
               <p class="eyebrow">FLAGSHIP PROJECT</p>
               <h3 tabindex="-1">Annada – Farmers Assistant</h3>
               <p class="project-desc">
@@ -201,13 +165,6 @@
                 ><span>Vertex AI</span><span>Firebase</span><span>Postman</span
                 ><span>Google Maps</span>
               </div>
-              <div aria-hidden="true" class="annada-art">
-                <span class="annada-word">annada</span>
-                <div class="seed">
-                  <i></i><i></i><i></i><i></i><i></i><i></i>
-                </div>
-                <span class="art-note">Technology, rooted in agriculture.</span>
-              </div>
               <a
                 class="btn-repo"
                 href="https://github.com/ShlokNoval/Annada"
@@ -215,17 +172,22 @@
                 target="_blank"
                 >View on GitHub ↗</a
               >
-            </article>
-          </div>
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-agricredx"
-              href="#project-agricredx"
-              ><span>AgriCredX</span><small>Agriculture · Web3</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article class="project-detail" id="project-agricredx">
+            </div>
+          </article>
+          <article
+            class="project-detail reveal"
+            data-tone="violet"
+            id="project-agricredx"
+          >
+            <div aria-hidden="true" class="project-art">
+              <div class="art-depth">
+                <div class="art-word">AgriCredX</div>
+                <div class="document-stack">
+                  <i></i><i></i><i><b>↗</b></i>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
               <p class="eyebrow">Agriculture · Web3</p>
               <h3 tabindex="-1">AgriCredX – Agricultural Trade Finance</h3>
               <p class="project-desc">
@@ -245,17 +207,20 @@
                 target="_blank"
                 >View on GitHub ↗</a
               >
-            </article>
-          </div>
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-aegis"
-              href="#project-aegis"
-              ><span>AEGIS</span><small>Intelligence · Multi-agent</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article class="project-detail" id="project-aegis">
+            </div>
+          </article>
+          <article
+            class="project-detail reveal"
+            data-tone="coral"
+            id="project-aegis"
+          >
+            <div aria-hidden="true" class="project-art">
+              <div class="art-depth">
+                <div class="art-word">AEGIS</div>
+                <div class="orbital"><i></i><i></i><i></i><b></b></div>
+              </div>
+            </div>
+            <div class="project-copy">
               <p class="eyebrow">Intelligence · Multi-agent</p>
               <h3 tabindex="-1">AEGIS – Multi-Agent Intelligence</h3>
               <p class="project-desc">
@@ -275,17 +240,20 @@
                 target="_blank"
                 >View on GitHub ↗</a
               >
-            </article>
-          </div>
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-ip-shakti"
-              href="#project-ip-shakti"
-              ><span>IP-Shakti</span><small>Knowledge · RAG</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article class="project-detail" id="project-ip-shakti">
+            </div>
+          </article>
+          <article
+            class="project-detail reveal"
+            data-tone="blue"
+            id="project-ip-shakti"
+          >
+            <div aria-hidden="true" class="project-art">
+              <div class="art-depth">
+                <div class="art-word">IP-Shakti</div>
+                <div class="knowledge-stack"><i></i><i></i><i></i><b>§</b></div>
+              </div>
+            </div>
+            <div class="project-copy">
               <p class="eyebrow">Knowledge · RAG</p>
               <h3 tabindex="-1">IP-Shakti – Ayurvedic IP &amp; Compliance</h3>
               <p class="project-desc">
@@ -305,17 +273,22 @@
                 target="_blank"
                 >View on GitHub ↗</a
               >
-            </article>
-          </div>
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-audit-forge"
-              href="#project-audit-forge"
-              ><span>AuditForge</span><small>Security · Developer tools</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article class="project-detail" id="project-audit-forge">
+            </div>
+          </article>
+          <article
+            class="project-detail reveal"
+            data-tone="yellow"
+            id="project-audit-forge"
+          >
+            <div aria-hidden="true" class="project-art">
+              <div class="art-depth">
+                <div class="art-word">AuditForge</div>
+                <div class="code-seal">
+                  <span>〈</span><b>✓</b><span>〉</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
               <p class="eyebrow">Security · Developer tools</p>
               <h3 tabindex="-1">AuditForge – MCP Security Auditor</h3>
               <p class="project-desc">
@@ -335,418 +308,94 @@
                 target="_blank"
                 >View on GitHub ↗</a
               >
-            </article>
-          </div>
-          <div class="project-entry">
+            </div>
+          </article>
+        </div>
+        <div class="all-projects reveal">
+          <p>There's more in the repository.</p>
+          <a
+            class="button dark"
+            href="https://github.com/ShlokNoval?tab=repositories"
+            rel="noopener noreferrer"
+            target="_blank"
+            >View all projects on GitHub <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </section>
+      <section class="content-section about-section" id="about">
+        <div class="portrait-wrap reveal">
+          <div aria-hidden="true" class="portrait-backdrop"></div>
+          <img
+            alt="Shlok Ravi Noval"
+            class="portrait"
+            height="220"
+            loading="lazy"
+            src="assets/profile.png"
+            width="220"
+          />
+        </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow">BEHIND THE CODE</p>
+          <h2>Curious by nature.<br /><span>Builder by choice.</span></h2>
+          <p class="about-text">
+            I’m a fourth-year B.Tech Computer Science Engineering student at
+            JNEC, MGM University, with a Minor in Artificial Intelligence &amp;
+            Machine Learning and a CGPA of 9.15. I build AI-powered
+            applications, full-stack platforms and tools for real-world
+            problems.
+          </p>
+          <p class="credentials">
+            AI research · Full-stack development · Community leadership
+          </p>
+          <div class="social-links">
             <a
-              class="project-row"
-              data-project="project-greenlink"
-              href="#project-greenlink"
-              ><span>GreenLink</span><small>Public safety · Web</small
-              ><b aria-hidden="true">↗</b></a
+              aria-label="GitHub"
+              href="https://github.com/ShlokNoval"
+              rel="noopener noreferrer"
+              target="_blank"
+              >GitHub</a
             >
-            <article class="project-detail" id="project-greenlink">
-              <p class="eyebrow">PUBLIC SAFETY · WEB</p>
-              <h3 tabindex="-1">GreenLink - Emergency Traffic Clearance</h3>
-              <p class="project-desc">
-                Real-time coordination platform connecting emergency vehicles,
-                traffic incharge, and on-duty police officers. Features
-                role-based dashboards with live status tracking and clearance
-                management.
-              </p>
-              <div class="tech-stack">
-                <span>HTML5</span>
-                <span>CSS3</span>
-                <span>Vanilla JS</span>
-                <span>Firebase Auth</span>
-                <span>Firestore</span>
-              </div>
-              <a
-                class="btn-repo"
-                href="https://github.com/ShlokNoval/GreenLink---A-Emergency-vehicle-tracking-reporting-and-traffic-clearance-system"
-                rel="noopener noreferrer"
-                target="_blank"
-                >View on GitHub ↗</a
-              >
-            </article>
-          </div>
-          <div class="project-entry">
             <a
-              class="project-row"
-              data-project="project-innovate-hub"
-              href="#project-innovate-hub"
-              ><span>Innovate Hub</span><small>Collaboration · Web</small
-              ><b aria-hidden="true">↗</b></a
+              aria-label="LinkedIn"
+              href="https://www.linkedin.com/in/shlok-noval"
+              rel="noopener noreferrer"
+              target="_blank"
+              >LinkedIn</a
             >
-            <article class="project-detail" id="project-innovate-hub">
-              <p class="eyebrow">COLLABORATION · WEB</p>
-              <h3 tabindex="-1">Innovate Hub - Connect &amp; Collaborate</h3>
-              <p class="project-desc">
-                Built a project marketplace with authentication and project info
-                system. Users can find projects, join team, send resumes, get
-                accepted, track project status with a real-time admin dashboard.
-              </p>
-              <div class="tech-stack">
-                <span>HTML</span>
-                <span>Tailwind CSS</span>
-                <span>Firebase</span>
-                <span>JavaScript</span>
-              </div>
-              <a
-                class="btn-repo"
-                href="https://github.com/ShlokNoval/InnovateHub---Connect-and-Collaborate"
-                rel="noopener noreferrer"
-                target="_blank"
-                >View on GitHub ↗</a
-              >
-            </article>
-          </div>
-          <div class="project-entry">
             <a
-              class="project-row"
-              data-project="project-arthasathi"
-              href="#project-arthasathi"
-              ><span>ArthaSathi</span><small>Finance · GenAI</small
-              ><b aria-hidden="true">↗</b></a
+              aria-label="Instagram"
+              href="https://www.instagram.com/shlok_noval?igsh=MTZja3I4b2NpOTlmdg%3D%3D&amp;utm_source=qr"
+              rel="noopener noreferrer"
+              target="_blank"
+              >Instagram</a
             >
-            <article class="project-detail" id="project-arthasathi">
-              <p class="eyebrow">FINANCE · GENAI</p>
-              <h3 tabindex="-1">
-                ArthaSathi – Accessible Financial Authorization
-              </h3>
-              <p class="project-desc">
-                An AI consent platform that simplifies legal documents through
-                OCR, comprehension quizzes and a multilingual voice chatbot. A
-                three-layer consent pipeline combines biometric voice signing,
-                digital signatures and cryptographic ledger hashing with
-                analytics dashboards.
-              </p>
-              <div class="tech-stack">
-                <span>Next.js</span><span>Express</span><span>FastAPI</span
-                ><span>Firebase</span><span>Gemini 2.5 Flash</span>
-              </div>
-              <a
-                class="btn-repo"
-                href="https://github.com/ShlokNoval/ArthaSathi-Bridging-the-Financial-Literacy-Gap-with-Agentic-AI"
-                rel="noopener noreferrer"
-                target="_blank"
-                >View on GitHub ↗</a
-              >
-            </article>
-          </div>
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-divyadrishti"
-              href="#project-divyadrishti"
-              ><span>DivyaDrishti</span><small>Computer vision · Web</small
-              ><b aria-hidden="true">↗</b></a
+            <a aria-label="Email" href="mailto:shloktechnical@gmail.com"
+              >Email</a
             >
-            <article class="project-detail" id="project-divyadrishti">
-              <p class="eyebrow">COMPUTER VISION · WEB</p>
-              <h3 tabindex="-1">DivyaDrishti – Road Hazard Detection</h3>
-              <p class="project-desc">
-                A real-time YOLOv8n platform detecting potholes, accidents and
-                stray animals from live CCTV at sub-50ms latency. Includes a
-                geospatial heatmap dashboard and automated WhatsApp/SMS dispatch
-                alerts via Socket.io.
-              </p>
-              <div class="tech-stack">
-                <span>Next.js</span><span>Node.js</span><span>Express</span
-                ><span>Socket.io</span><span>FastAPI</span><span>YOLOv8n</span>
-              </div>
-              <a
-                class="btn-repo"
-                href="https://github.com/ShlokNoval/DivyaDrishti---AI-Based-Hazard-Detection-System"
-                rel="noopener noreferrer"
-                target="_blank"
-                >View on GitHub ↗</a
-              >
-            </article>
+            <a aria-label="Phone" href="tel:+919588621416">Phone</a>
           </div>
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-campus-issues"
-              href="#project-campus-issues"
-              ><span>Campus Issues</span><small>Campus · Web</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article class="project-detail" id="project-campus-issues">
-              <p class="eyebrow">CAMPUS · WEB</p>
-              <h3 tabindex="-1">Campus Issue Reporting System</h3>
-              <p class="project-desc">
-                A comprehensive platform for reporting, tracking, and resolving
-                on-campus maintenance and facility issues effectively.
-              </p>
-              <div class="tech-stack">
-                <span>HTML, CSS</span>
-                <span>Java</span>
-                <span>JSP servlets</span>
-                <span>MySQL</span>
-                <span>Apache Tomcat</span>
-              </div>
-              <a
-                class="btn-repo"
-                href="https://github.com/ShlokNoval/Campus-Issue-Reporting-System"
-                rel="noopener noreferrer"
-                target="_blank"
-                >View on GitHub ↗</a
-              >
-            </article>
-          </div>
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-devmate"
-              href="#project-devmate"
-              ><span>DevMate</span><small>Developer tools · AI</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article class="project-detail" id="project-devmate">
-              <p class="eyebrow">DEVELOPER TOOLS · AI</p>
-              <h3 tabindex="-1">DevMate - Your Senior Developer</h3>
-              <p class="project-desc">
-                An AI-powered development companion that acts as a virtual
-                senior developer, providing code reviews, suggestions, and
-                architectural guidance.
-              </p>
-              <div class="tech-stack">
-                <span>AI</span>
-                <span>GAG</span>
-                <span>Next.js + React Flow</span>
-                <span>postgres/ neondb</span>
-                <span>Orchestration</span>
-              </div>
-              <a
-                class="btn-repo"
-                href="https://github.com/ShlokNoval/DevMate---Your-Senior-Developer-"
-                rel="noopener noreferrer"
-                target="_blank"
-                >View on GitHub ↗</a
-              >
-            </article>
-          </div>
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-tathya"
-              href="#project-tathya"
-              ><span>Tathya</span><small>Information · NLP</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article class="project-detail" id="project-tathya">
-              <p class="eyebrow">INFORMATION · NLP</p>
-              <h3 tabindex="-1">Tathya – Misinformation Detection</h3>
-              <p class="project-desc">
-                An NLP pipeline using Mistral via Ollama and LangChain, with
-                sentiment analysis to flag fake content for PIB and government
-                verification teams. Achieved 90%+ accuracy.
-              </p>
-              <div class="tech-stack">
-                <span>Python</span><span>Streamlit</span><span>Mistral</span
-                ><span>Ollama</span><span>LangChain</span>
-              </div>
-              <a
-                class="btn-repo"
-                href="https://github.com/ShlokNoval/Tathya---Misinformation-and-fake-information-detector"
-                rel="noopener noreferrer"
-                target="_blank"
-                >View on GitHub ↗</a
-              >
-            </article>
-          </div>
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-particle-tracker"
-              href="#project-particle-tracker"
-              ><span>2D Particle Tracker</span><small>Research · MATLAB</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article class="project-detail" id="project-particle-tracker">
-              <p class="eyebrow">RESEARCH · MATLAB</p>
-              <h3 tabindex="-1">2D Particle Tracker</h3>
-              <p class="project-desc">
-                A MATLAB 2D particle tracker with automated centroid detection
-                and real-time trajectory visualization for research-grade
-                analysis. Developed during my machine learning research
-                internship at IIT Hyderabad.
-              </p>
-              <div class="tech-stack">
-                <span>MATLAB</span><span>Image Processing</span>
-              </div>
-              <figure class="tracker">
-                <div class="tracking-stage">
-                  <div class="frame frame-a"><span>Frame A</span><i></i></div>
-                  <div class="frame frame-b"><span>Frame B</span><i></i></div>
-                  <div aria-hidden="true" class="displacement"></div>
-                </div>
-                <figcaption>Illustrative tracking frames</figcaption>
-                <label for="frame-separation">Separate frames</label
-                ><input
-                  id="frame-separation"
-                  max="100"
-                  min="0"
-                  type="range"
-                  value="55"
-                />
-                <p class="tracking-note">
-                  Two observations. One particle. Explore the distance between
-                  frames.
-                </p>
-              </figure>
-              <a
-                class="btn-repo"
-                href="https://github.com/ShlokNoval/2D_Particle_Tracker_Using_MATLAB"
-                rel="noopener noreferrer"
-                target="_blank"
-                >View on GitHub ↗</a
-              >
-            </article>
-          </div>
+        </div>
+      </section>
+      <section class="content-section reveal" id="experience">
+        <div class="experience-intro">
+          <p class="eyebrow">EXPERIENCE</p>
+          <h2>Learning by<br /><span>building.</span></h2>
+          <a
+            class="research-link"
+            href="https://github.com/ShlokNoval/2D_Particle_Tracker_Using_MATLAB"
+            rel="noopener noreferrer"
+            target="_blank"
+            ><span aria-hidden="true" class="research-mark">• ↗ •</span
+            ><span
+              >Inside the research<br /><strong
+                >Explore the particle tracker ↗</strong
+              ></span
+            ></a
+          >
+        </div>
 
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-microplastic-visualizer"
-              href="#project-microplastic-visualizer"
-              ><span>Microplastic Visualizer</span><small>Research · ML</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article
-              class="project-detail"
-              id="project-microplastic-visualizer"
-            >
-              <p class="eyebrow">RESEARCH · ML</p>
-              <h3 tabindex="-1">Microplastic Visualizer</h3>
-              <p class="project-desc">
-                Microplastic visualizer for detection of Microplastics in
-                samples built using ML architecture.
-              </p>
-              <div class="tech-stack">
-                <span>Machine Learning</span>
-                <span>Python</span>
-                <span>Image Processing</span>
-              </div>
-              <a
-                class="btn-repo"
-                href="https://github.com/ShlokNoval/Microplastic_Visualizer"
-                rel="noopener noreferrer"
-                target="_blank"
-                >View on GitHub ↗</a
-              >
-            </article>
-          </div>
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-talent-forge"
-              href="#project-talent-forge"
-              ><span>Talent Forge</span><small>Freelancing · Web</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article class="project-detail" id="project-talent-forge">
-              <p class="eyebrow">FREELANCING · WEB</p>
-              <h3 tabindex="-1">Talent Forge</h3>
-              <p class="project-desc">
-                TalentForge is a website for freelancers and client to interact
-                and work on projects securely.
-              </p>
-              <div class="tech-stack">
-                <span>HTML/JS</span>
-                <span>Firebase</span>
-                <span>Web Dev</span>
-              </div>
-              <a
-                class="btn-repo"
-                href="https://github.com/ShlokNoval/TalentForge_Freelancing_Website"
-                rel="noopener noreferrer"
-                target="_blank"
-                >View on GitHub ↗</a
-              >
-            </article>
-          </div>
-          <div class="project-entry">
-            <a
-              class="project-row"
-              data-project="project-wikiagent"
-              href="#project-wikiagent"
-              ><span>WikiAgent</span><small>Research · AI</small
-              ><b aria-hidden="true">↗</b></a
-            >
-            <article class="project-detail" id="project-wikiagent">
-              <p class="eyebrow">RESEARCH · AI</p>
-              <h3 tabindex="-1">WikiAgent</h3>
-              <p class="project-desc">
-                This website scrape the data from wikipedia and gives you
-                verified and autheticated results with research reference.
-              </p>
-              <div class="tech-stack">
-                <span>Next.js</span>
-                <span>Python</span>
-                <span>LLM APIs</span>
-              </div>
-              <a
-                class="btn-repo"
-                href="https://github.com/ShlokNoval/WikiAgent_A-wikipedia-agent"
-                rel="noopener noreferrer"
-                target="_blank"
-                >View on GitHub ↗</a
-              >
-            </article>
-          </div>
-        </div>
-      </section>
-      <section class="content-section" id="about">
-        <img
-          alt="Shlok Ravi Noval"
-          class="portrait"
-          height="220"
-          loading="lazy"
-          src="assets/profile.png"
-          width="220"
-        />
-        <h2 class="">The person behind the work.</h2>
-        <p class="about-text">
-          I’m a fourth-year B.Tech Computer Science Engineering student at JNEC,
-          MGM University, with a Minor in Artificial Intelligence &amp; Machine
-          Learning and a CGPA of 9.15. I build AI-powered applications,
-          full-stack platforms and tools for real-world problems.
-        </p>
-        <p class="credentials">
-          AI research · Full-stack development · Community leadership
-        </p>
-        <div class="social-links">
-          <a
-            aria-label="GitHub"
-            href="https://github.com/ShlokNoval"
-            rel="noopener noreferrer"
-            target="_blank"
-            >GitHub</a
-          >
-          <a
-            aria-label="LinkedIn"
-            href="https://www.linkedin.com/in/shlok-noval"
-            rel="noopener noreferrer"
-            target="_blank"
-            >LinkedIn</a
-          >
-          <a
-            aria-label="Instagram"
-            href="https://www.instagram.com/shlok_noval?igsh=MTZja3I4b2NpOTlmdg%3D%3D&amp;utm_source=qr"
-            rel="noopener noreferrer"
-            target="_blank"
-            >Instagram</a
-          >
-          <a aria-label="Email" href="mailto:shloktechnical@gmail.com">Email</a>
-          <a aria-label="Phone" href="tel:+919588621416">Phone</a>
-        </div>
-      </section>
-      <section class="content-section" id="experience">
-        <h2 class="">Experience</h2>
         <div class="experience-cards">
-          <article class="experience-card">
+          <article class="experience-card reveal">
             <p class="duration">August 2026 – Present</p>
             <h3>Software Engineer Intern</h3>
             <p class="company">Crafizio Pvt. Ltd. · Remote · Hyderabad</p>
@@ -757,7 +406,7 @@
               </li>
             </ul>
           </article>
-          <article class="experience-card">
+          <article class="experience-card reveal">
             <p class="duration">July 2026 – September 2026</p>
             <h3>Machine Learning Research Intern</h3>
             <p class="company">Flyrank AI · Remote · Hyderabad</p>
@@ -774,7 +423,7 @@
               </li>
             </ul>
           </article>
-          <article class="experience-card">
+          <article class="experience-card reveal">
             <p class="duration">2025 – Present</p>
             <h3>Freelance Full Stack Developer</h3>
             <p class="company">Self-employed</p>
@@ -802,7 +451,7 @@
               </li>
             </ul>
           </article>
-          <article class="experience-card">
+          <article class="experience-card reveal">
             <p class="duration">June 2025 – August 2025</p>
             <h3>Machine Learning Research Intern</h3>
             <p class="company">IIT Hyderabad · On-site</p>
@@ -817,7 +466,7 @@
               </li>
             </ul>
           </article>
-          <article class="experience-card">
+          <article class="experience-card reveal">
             <p class="duration">February 2025 – March 2025</p>
             <h3>Web Developer Intern</h3>
             <p class="company">Cognifyz Technologies · Remote</p>
@@ -828,21 +477,26 @@
             </ul>
           </article>
         </div>
-        <a class="research-link" href="#project-particle-tracker"
-          ><span aria-hidden="true" class="research-mark">• ↗ •</span
-          ><span
-            >Inside the research<br /><strong
-              >Explore the particle tracker ↗</strong
-            ></span
-          ></a
-        >
       </section>
-      <section class="content-section achievements-section" id="achievements">
+      <section
+        class="content-section achievements-section reveal"
+        id="achievements"
+      >
         <p class="eyebrow">RECOGNITION &amp; COMMUNITY</p>
-        <h2>Beyond the build.</h2>
+        <h2>Showing up.<br /><span>Making it count.</span></h2>
         <p class="section-intro">
           Competition, collaboration and passing what I learn forward.
         </p>
+        <div class="win-counts">
+          <div>
+            <strong>7<span>×</span></strong>
+            <p>Hackathon wins</p>
+          </div>
+          <div>
+            <strong>6<span>×</span></strong>
+            <p>Competition wins</p>
+          </div>
+        </div>
         <ul class="awards-list">
           <li>
             <span class="award-rank">AIR 2</span>
@@ -1048,8 +702,9 @@
           </ul>
         </details>
       </section>
-      <section class="content-section" id="education">
-        <h2 class="">Education</h2>
+      <section class="content-section reveal" id="education">
+        <p class="eyebrow">FOUNDATIONS</p>
+        <h2>Always a student.</h2>
         <div class="timeline">
           <div class="timeline-item">
             <span class="dot"></span>
@@ -1082,8 +737,9 @@
           </div>
         </div>
       </section>
-      <section class="content-section" id="skills">
-        <h2 class="">Skills</h2>
+      <section class="content-section reveal" id="skills">
+        <p class="eyebrow">THE TOOLKIT</p>
+        <h2>What I build with.</h2>
         <div class="skills-grid">
           <div class="skill-card">
             <h3>Programming Languages</h3>
@@ -1157,19 +813,15 @@
           </div>
         </div>
       </section>
-      <section class="collaboration">
-        <div class="cta-card reveal-item">
-          <h2>Open for Freelance &amp; Collaborations</h2>
-          <p>
-            Interested in AI/ML solutions, web development, or UI/UX projects?
-            I’m open to meaningful freelance work, research collaborations, and
-            innovative problem-solving opportunities.
-          </p>
-          <a class="btn primary" href="#contact">Get In Touch</a>
-        </div>
-      </section>
-      <section class="content-section contact-section" id="contact">
-        <h2 class="reveal-item">Let's build something meaningful.</h2>
+      <section class="content-section contact-section reveal" id="contact">
+        <p class="eyebrow">HAVE SOMETHING IN MIND?</p>
+        <p class="contact-intro">
+          Open for freelance work, research collaborations and interesting
+          software problems.
+        </p>
+        <h2 class="reveal-item">
+          Let’s make<br /><span>something matter.</span>
+        </h2>
         <div class="contact-card reveal-item">
           <form id="contact-form">
             <div class="input-group">
@@ -1233,10 +885,7 @@
         <div class="footer-container">
           <div class="footer-brand">
             <h3>Shlok Ravi Noval</h3>
-            <p>
-              AI/ML Developer · Building intelligent systems for real-world
-              impact.
-            </p>
+            <p>Software Developer · AI, full stack and a little curiosity.</p>
           </div>
           <div class="footer-links">
             <a href="#home">Home</a><a href="#achievements">Achievements</a>

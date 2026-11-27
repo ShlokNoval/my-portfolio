@@ -1,21 +1,27 @@
 # Shlok Ravi Noval · Portfolio redesign brief
 
-## Current revision · updated résumé and homepage
+## Current revision · software developer portfolio
 
-This section records the latest user-directed revision and takes precedence over the original brief below.
+This section is the current implementation and takes precedence over the historical workstation brief below. The latest user request replaces the sidebar with a full-width, colorful, scroll-driven portfolio.
 
-- The default entry is Home, followed by Work. The home scene is a locally bundled Three.js 0.187.0 processor assembly, separated and rotated by native scrolling. It includes reduced-motion handling, a motion toggle, and an HTML fallback.
-- Profile uses the original color portrait. Shlok is in fourth year, with a 9.15 CGPA and expected completion in early 2027.
-- The supplied updated résumé is served at `assets/shlok-noval-resume.pdf` and is the source for experience, metrics, education, all 19 achievement entries and seven leadership entries. Cognifyz remains as earlier experience.
-- The user explicitly removed Startup Idea Validator, Student Test Application and Paper Shredding Machine. The explorer has 16 entries, each with a public repository link. New entries are AgriCredX, AEGIS, IP-Shakti and AuditForge. Existing links were supplemented using the public GitHub repository inventory.
-- AgriCredX is described with provider-neutral AI wording because the résumé names Gemini and the current README names Grok. AuditForge credits Team InnoVision and limits Shlok's stated contribution to UI and dashboard foundations, as described in its README.
-- Visual references were Bruno Simon's spatial portfolio and Dennis Snellenberg's introduction-before-work structure. Homepage artwork and implementation were created for this portfolio.
+- Home remains the entry point. Its locally bundled Three.js 0.187.0 scene is a beveled code-bracket sculpture in cobalt, lilac, coral and lime. The transparent scene is part of the page composition. Desktop scrolling changes its position, size and rotation; it fades into the margins while reading later sections. Mobile anchors it within the home section.
+- Five featured projects remain: Annada, AgriCredX, AEGIS, IP-Shakti and AuditForge. Their titles, descriptions, technology lists and repository URLs are preserved from the preceding revision. Each has its own colored presentation and scroll-responsive CSS 3D artwork. “View all projects” opens the GitHub repository collection. The earlier 16-project explorer is retired; old missing project fragments resolve to Work.
+- The user's latest message calls the fifth project “OrbitForge”; the existing verified entry and repository are AuditForge. Preserve that established identity unless the user supplies a replacement.
+- Identity emphasizes software development, AI and full stack. The degree is CSE (Computer Science Engineering), fourth year. The supplied résumé retains 9.15 CGPA and expected completion in early 2027. The user directly supplied the current totals: seven hackathon wins and six competition wins. These totals appear at Home and Achievements.
+- The original color portrait, five experience entries, 19 award entries, seven leadership entries, education and skills remain. Detailed awards and leadership use native disclosures. The research link opens the actual particle-tracker repository.
+- Navigation is an inline sticky masthead and a collapsible mobile menu. Sections enter with a short reveal. The shared motion control pauses the scene, section reveals and project/portrait scroll effects. Reduced-motion preference starts paused, with a static sculpture anchored to Home. Content remains readable without JavaScript; unavailable WebGL falls back to CSS artwork.
+- Contact keeps one form and the existing EmailJS service/template integration. Native validation, pending state, duplicate-submit prevention, failure/retry draft retention and success-only reset remain. The résumé is served locally at `assets/shlok-noval-resume.pdf`.
+- Architecture remains semantic HTML, two local stylesheets and vanilla JavaScript. `js/main.js` owns navigation, reveal and scroll effects plus shared motion state; `js/home.js` owns the WebGL scene; `js/email.js` owns contact delivery. Three.js is vendored with its license; no build step is required. Serve the repository as static files.
 
-The revision passed headless Edge checks at 1440, 820 and 390 pixels, plus a 320-pixel layout check. The tests confirmed the Home entry point, changing 3D scroll state, pause control, reduced-motion behavior, unavailable-WebGL fallback, all 16 project selections, all 19 awards, seven leadership entries, color portrait, navigation/history, draft retention on resize, and the local résumé PDF. All 16 GitHub URLs returned HTTP 200. The supplied and served PDF files have identical SHA-256 hashes. Existing contact validation, pending, duplicate-submit, rejection, retry and success checks passed with a simulated SDK. Live email delivery remains unverified.
+Validation for this revision: headless Edge checks passed at 1440, 820, 390 and 320 pixels, plus a 720-pixel reflow viewport with external CDNs blocked. Checks covered exact preservation of all five featured entries, no horizontal overflow in every section, home entry, animated and paused frames, project scroll transforms, anchors/history/mobile keyboard menu, legacy fragments, 19 awards, seven leadership entries, color portrait, contact draft retention across resize, and the local résumé PDF. Contact validation, missing SDK, pending/duplicate submission, rejection, retry and success passed using a simulated SDK; no real message was sent. Reduced motion, unavailable WebGL and no-JavaScript navigation/content also passed. Live email delivery remains unverified.
 
-References used for the revision include the supplied local PDF, [GitHub repositories](https://github.com/ShlokNoval?tab=repositories), [AEGIS](https://github.com/ShlokNoval/AEGIS), [AgriCredX](https://github.com/ShlokNoval/AgriCredX), [IP-Shakti](https://github.com/ShlokNoval/IP-Shakti), [AuditForge](https://github.com/ShlokNoval/audit-forge), [Bruno Simon](https://bruno-simon.com/) and [Dennis Snellenberg](https://dennissnellenberg.com/).
+## Current handoff prompt
 
-Use this file to implement the next design in the existing repository. The first section is the prompt to paste into a new Codex chat. The rest supplies the project facts, visual direction, and acceptance checks it references.
+> Read the current revision above and inspect the checkout before changing anything. Continue the full-width software-developer portfolio with a clear Home entry, five distinct featured projects and a GitHub collection link. Keep the verified project facts, résumé, color portrait, CSE degree, seven hackathon wins and six competition wins. Preserve responsive navigation, ordinary native scrolling, reduced-motion behavior and all contact-form states. Use the existing static architecture and local Three.js dependency. Inspect desktop and phone rendering and test interactions before delivering changes. Treat the older workstation specification below as historical context, not a request to restore its sidebar or full project explorer.
+
+## Historical brief · initial workstation proposal
+
+The material below records the original audit and first design direction. Its project counts, entry point, asset inventory and visual direction describe the earlier checkout; the current revision above supersedes them.
 
 ## Prompt to paste
 

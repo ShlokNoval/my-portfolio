@@ -1,127 +1,142 @@
 (() => {
-  const links = [...document.querySelectorAll("[data-project]")];
-  const articles = links.map((link) =>
-    document.getElementById(link.dataset.project),
-  );
-  const toggle = document.getElementById("sections-toggle");
   const navigation = document.getElementById("section-nav");
-  function selectProject(id) {
-    requestAnimationFrame(drawTrackingArrow);
-    articles.forEach((article) => {
-      article.hidden = article.id !== id;
-    });
-    links.forEach((link) => {
-      const selected = link.dataset.project === id;
-      link.setAttribute("aria-expanded", String(selected));
-      if (selected) link.setAttribute("aria-current", "true");
-      else link.removeAttribute("aria-current");
-    });
+  const menuButton = document.getElementById("sections-toggle");
+  const motionButton = document.getElementById("motion-toggle");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const mobileNavigation = matchMedia("(max-width: 760px)");
+  let paused = reducedMotion.matches;
+
+  function setMotion() {
+    document.body.dataset.motion = paused ? "paused" : "running";
+    window.portfolioMotionPaused = paused;
+    motionButton.setAttribute("aria-pressed", String(paused));
+    motionButton.textContent = paused ? "Enable motion" : "Pause motion";
+    window.dispatchEvent(
+      new CustomEvent("portfolio-motion", { detail: { paused } }),
+    );
+    updateScrollEffects();
   }
-  function followHash() {
-    const id = location.hash.slice(1);
-    if (articles.some((article) => article.id === id)) {
-      selectProject(id);
-      requestAnimationFrame(() =>
-        document.getElementById(id).scrollIntoView({ block: "start" }),
-      );
-    }
+
+  function closeMenu() {
+    navigation.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
   }
-  links.forEach((link) => {
-    link.setAttribute("aria-controls", link.dataset.project);
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      selectProject(link.dataset.project);
-      if (location.hash !== link.hash) history.pushState(null, "", link.hash);
-      if (matchMedia("(max-width: 999px)").matches)
-        link.scrollIntoView({ block: "start" });
-      else
-        document
-          .getElementById(link.dataset.project)
-          .scrollIntoView({ block: "start" });
-    });
-  });
-  selectProject(
-    articles.some((article) => "#" + article.id === location.hash)
-      ? location.hash.slice(1)
-      : articles[0].id,
-  );
-  document.documentElement.classList.add("enhanced");
-  window.addEventListener("hashchange", followHash);
-  window.addEventListener("popstate", () => {
-    if (!location.hash || location.hash === "#projects")
-      selectProject(articles[0].id);
-    followHash();
-  });
-  followHash();
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") !== "true";
-    toggle.setAttribute("aria-expanded", String(open));
+
+  menuButton.addEventListener("click", () => {
+    const open = menuButton.getAttribute("aria-expanded") !== "true";
+    menuButton.setAttribute("aria-expanded", String(open));
     navigation.classList.toggle("open", open);
   });
   navigation.addEventListener("click", (event) => {
-    if (!event.target.closest("a")) return;
-    navigation.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
+    if (event.target.closest("a")) closeMenu();
   });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && navigation.classList.contains("open")) {
-      navigation.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.focus();
+      closeMenu();
+      menuButton.focus();
     }
   });
+  mobileNavigation.addEventListener("change", closeMenu);
+  document.documentElement.classList.add("enhanced");
+
+  // Size the anchor offset from the actual header, including a wrapped mobile menu.
+  new ResizeObserver((entries) => {
+    document.documentElement.style.setProperty(
+      "--header-height",
+      entries[0].target.getBoundingClientRect().height + "px",
+    );
+  }).observe(document.querySelector(".masthead"));
+
+  const sections = [...document.querySelectorAll("main > section[id]")];
+  const projects = [...document.querySelectorAll(".project-detail")];
+  const portrait = document.querySelector(".portrait");
+  let frame = null;
+
+  function updateScrollEffects() {
+    frame = null;
+    const active =
+      [...sections]
+        .reverse()
+        .find(
+          (section) => section.getBoundingClientRect().top <= innerHeight * 0.4,
+        ) || sections[0];
+    navigation.querySelectorAll("a").forEach((link) => {
+      if (link.hash === "#" + active.id)
+        link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    projects.forEach((project) => {
+      const rect = project.getBoundingClientRect();
+      const depth = paused
+        ? 0
+        : Math.max(
+            -1,
+            Math.min(
+              1,
+              (rect.top + rect.height / 2 - innerHeight / 2) / innerHeight,
+            ),
+          );
+      project.style.setProperty("--art-x", depth * -8 + "deg");
+      project.style.setProperty("--art-y", depth * 5 + "deg");
+    });
+    const portraitRect = portrait.getBoundingClientRect();
+    const shift = paused
+      ? 0
+      : Math.max(
+          -12,
+          Math.min(12, (portraitRect.top - innerHeight / 2) * 0.025),
+        );
+    portrait.style.setProperty("--photo-y", shift + "px");
+  }
+  function requestScrollEffects() {
+    if (frame === null) frame = requestAnimationFrame(updateScrollEffects);
+  }
+
   if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
+    const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          navigation.querySelectorAll("a").forEach((link) => {
-            if (link.hash === "#" + entry.target.id)
-              link.setAttribute("aria-current", "location");
-            else link.removeAttribute("aria-current");
-          });
+          entry.target.classList.remove("is-pending");
+          revealObserver.unobserve(entry.target);
         });
       },
-      { rootMargin: "-15% 0px -60% 0px" },
+      { rootMargin: "0px 0px 50px 0px", threshold: 0.02 },
     );
-    document
-      .querySelectorAll("main > section[id]")
-      .forEach((section) => observer.observe(section));
+    document.querySelectorAll(".reveal").forEach((element) => {
+      // Direct links and initial viewport content are visible immediately.
+      if (element.getBoundingClientRect().top > innerHeight)
+        element.classList.add("is-pending");
+      revealObserver.observe(element);
+    });
+    document.documentElement.classList.add("motion-ready");
   }
 
-  function drawTrackingArrow() {
-    const stage = document.querySelector(".tracking-stage");
-    if (!stage.getClientRects().length) return;
-    const origin = stage.getBoundingClientRect();
-    const first = document.querySelector(".frame-a i").getBoundingClientRect();
-    const second = document.querySelector(".frame-b i").getBoundingClientRect();
-    const x = first.left + first.width / 2;
-    const y = first.top + first.height / 2;
-    const dx = second.left + second.width / 2 - x;
-    const dy = second.top + second.height / 2 - y;
-    const arrow = document.querySelector(".displacement");
-    arrow.style.left = x - origin.left + "px";
-    arrow.style.top = y - origin.top + "px";
-    arrow.style.width = Math.hypot(dx, dy) + "px";
-    arrow.style.transform = "rotate(" + Math.atan2(dy, dx) + "rad)";
+  // Keep previously shared project fragments useful after curating the portfolio.
+  function resolveFragment() {
+    const id = location.hash.slice(1);
+    if (id.startsWith("project-") && !document.getElementById(id)) {
+      history.replaceState(null, "", "#projects");
+      document.getElementById("projects").scrollIntoView();
+    }
+    const target = document.getElementById(location.hash.slice(1));
+    target?.classList.remove("is-pending");
+    requestScrollEffects();
   }
-  const separation = document.getElementById("frame-separation");
-  separation.addEventListener("input", () => {
-    const distance = Number(separation.value);
-    document
-      .querySelector(".frame-b")
-      .style.setProperty("--separation", distance + "px");
-    document.querySelector(".frame-b").style.transform =
-      "translate(" +
-      distance +
-      "px," +
-      distance * 0.6 +
-      "px) rotateX(25deg) rotateY(-20deg)";
-    drawTrackingArrow();
+
+  window.addEventListener("scroll", requestScrollEffects, { passive: true });
+  window.addEventListener("resize", requestScrollEffects);
+  window.addEventListener("hashchange", resolveFragment);
+  window.addEventListener("popstate", resolveFragment);
+  motionButton.addEventListener("click", () => {
+    paused = !paused;
+    setMotion();
   });
-  window.addEventListener("resize", drawTrackingArrow);
-  matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
-    "change",
-    drawTrackingArrow,
-  );
+  reducedMotion.addEventListener("change", () => {
+    paused = reducedMotion.matches;
+    setMotion();
+  });
+  motionButton.hidden = false;
+  setMotion();
+  resolveFragment();
 })();
