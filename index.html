@@ -1,734 +1,1278 @@
-<!DOCTYPE html>
+<!doctype html>
+
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="utf-8" />
     <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Shlok Ravi Noval - AI/ML Developer and Computer Science Engineering student specializing in Machine Learning, GenAI, and intelligent system development.">
-
-
-    <meta name="keywords"
-        content="Shlok Ravi Noval, AIML Developer, Machine Learning, Artificial Intelligence, GenAI, Python Developer, Flutter Developer, Portfolio">
-
-    <meta name="author" content="Shlok Ravi Noval">
-
-    <meta name="robots" content="index, follow">
-
+    <meta
+      content="Shlok Ravi Noval - AI/ML Developer and Computer Science Engineering student specializing in Machine Learning, GenAI, and intelligent system development."
+      name="description"
+    />
+    <meta
+      content="Shlok Ravi Noval, AIML Developer, Machine Learning, Artificial Intelligence, GenAI, Python Developer, Flutter Developer, Portfolio"
+      name="keywords"
+    />
+    <meta content="Shlok Ravi Noval" name="author" />
+    <meta content="index, follow" name="robots" />
     <!-- Open Graph (LinkedIn, WhatsApp preview) -->
-    <meta property="og:title" content="Shlok Ravi Noval | AI/ML Developer Portfolio">
-    <meta property="og:description"
-        content="AI/ML Developer building intelligent systems for real-world impact. Explore projects, research, and collaborations.">
-    <meta property="og:type" content="website">
-    <meta property="og:image" content="assets/profile.png">
-    <meta property="og:url" content="https://shloknoval.github.io/">
-
+    <meta
+      content="Shlok Ravi Noval | AI/ML Developer Portfolio"
+      property="og:title"
+    />
+    <meta
+      content="AI/ML Developer building intelligent systems for real-world impact. Explore projects, research, and collaborations."
+      property="og:description"
+    />
+    <meta content="website" property="og:type" />
+    <meta content="assets/profile.png" property="og:image" />
+    <meta content="https://shloknoval.netlify.app/" property="og:url" />
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Shlok Ravi Noval | AI/ML Developer">
-    <meta name="twitter:description" content="AI/ML Developer building intelligent systems for real-world impact.">
-    <meta name="twitter:image" content="assets/profile.png">
-    <link rel="icon" type="image/png" href="assets/favicon.ico">
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="Shlok Ravi Noval | AI/ML Developer" name="twitter:title" />
+    <meta
+      content="AI/ML Developer building intelligent systems for real-world impact."
+      name="twitter:description"
+    />
+    <meta content="assets/profile.png" name="twitter:image" />
+    <link href="assets/favicon.ico" rel="icon" type="image/png" />
     <script type="application/ld+json">
-        {
+      {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Shlok Ravi Noval",
-        "url": "https://shloknoval.github.io/",
+        "url": "https://shloknoval.netlify.app/",
         "sameAs": [
-            "https://github.com/ShlokNoval",
-            "https://www.linkedin.com/in/shlok-noval",
-            "https://www.instagram.com/shlok_noval"
+          "https://github.com/ShlokNoval",
+          "https://www.linkedin.com/in/shlok-noval",
+          "https://www.instagram.com/shlok_noval"
         ],
         "jobTitle": "Computer Science Engineering Student",
         "alumniOf": "Jawaharlal Nehru Engineering College, MGM University"
-        }
+      }
     </script>
-
     <title>Shlok Ravi Noval | Portfolio</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <!-- ✅ CSS LINK (THIS WAS MISSING) -->
-    <link rel="stylesheet" href="css/style.css">
-
-
+    <link href="css/style.css" rel="stylesheet" />
     <!-- Google Font & Fontshare -->
-    <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900&f[]=satoshi@400,700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-
-</head>
-
-<body>
-    
-    <!-- PORTAL CURTAIN & INTRO UI -->
-    <div id="portal-wrapper">
-        <svg id="portal-curtain" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice">
-            <defs>
-                <mask id="portal-mask">
-                    <!-- White = dark curtain visible, Black = hole (portal) -->
-                    <rect width="100" height="100" fill="white"/>
-                    <g id="mask-group">
-                        <text x="50" y="52" text-anchor="middle" dominant-baseline="middle" 
-                              fill="black" font-size="18" font-weight="900"
-                              font-family="'Cabinet Grotesk', 'Inter', sans-serif"
-                              letter-spacing="-0.5">SRN</text>
-                    </g>
-                </mask>
-            </defs>
-            <rect width="100" height="100" fill="#050505" mask="url(#portal-mask)"/>
-        </svg>
-
-        <div id="intro-ui">
-            <div class="mouse-icon">
-                <div class="wheel"></div>
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@900&amp;f[]=satoshi@400,700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link href="css/home.css" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <a class="identity" href="#home"
+        ><span class="monogram">sn.</span
+        ><span
+          >Shlok Ravi Noval<small>AI/ML Developer · CS Engineering</small></span
+        ></a
+      >
+      <div class="header-actions">
+        <a
+          class="resume-link"
+          download="Shlok-Noval-Resume.pdf"
+          href="assets/shlok-noval-resume.pdf"
+          rel="noopener noreferrer"
+          target="_blank"
+          >Résumé ↗</a
+        ><a href="#contact">Contact ↗</a
+        ><button
+          aria-controls="section-nav"
+          aria-expanded="false"
+          id="sections-toggle"
+        >
+          Sections
+        </button>
+      </div>
+    </header>
+    <aside class="rail">
+      <div class="rail-heading">WORKSPACE</div>
+      <nav aria-label="Portfolio sections" id="section-nav">
+        <a href="#home">Home</a> <a href="#projects">Work</a
+        ><a href="#about">Profile</a><a href="#experience">Experience</a
+        ><a href="#achievements">Achievements</a
+        ><a href="#education">Education</a><a href="#skills">Skills</a
+        ><a href="#contact">Contact</a>
+      </nav>
+      <div class="rail-bottom">
+        Shlok Ravi Noval<br /><span>Selected work &amp; research</span>
+      </div>
+    </aside>
+    <main id="main">
+      <section aria-labelledby="home-title" class="home-section" id="home">
+        <div class="home-sticky">
+          <div class="home-meta">
+            <span>SHLOK NOVAL / ENGINEER &amp; BUILDER</span
+            ><span>BASED IN INDIA</span>
+          </div>
+          <div class="home-grid">
+            <div class="home-copy">
+              <p class="home-kicker">AI / MACHINE LEARNING / FULL STACK</p>
+              <h1 id="home-title">
+                Curiosity.<br />Code.<br /><em>Real impact.</em>
+              </h1>
+              <p class="home-intro">
+                I'm Shlok. I turn ideas into intelligent systems and software
+                people use.
+              </p>
+              <p class="home-study">
+                Fourth-year CS student · Minor in AI &amp; ML<br />JNEC, MGM
+                University
+              </p>
+              <div class="home-actions">
+                <a class="home-primary" href="#projects"
+                  >Explore my work <span aria-hidden="true">↗</span></a
+                ><a href="#about">Meet the builder ↗</a>
+              </div>
             </div>
-            <div class="micro-label">SCROLL TO UNVEIL</div>
-        </div>
-        
-        <div id="portal-progress-indicator">
-            <div id="portal-progress-bar"></div>
-        </div>
-    </div>
-    
-
-    <!-- PRELOADER -->
-    <div id="preloader">
-        <div class="loader-logo">SRN</div>
-    </div>
-
-    <!-- CUSTOM CURSOR -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
-
-    <!-- SCROLL PROGRESS BAR -->
-    <div class="scroll-progress">
-        <div class="scroll-progress-bar" id="scrollBar"></div>
-    </div>
-
-    <!-- DNA BACKGROUND -->
-    <canvas id="dna-canvas"></canvas>
-
-
-    <!-- NAVBAR -->
-    <nav>
-        <div class="logo">SRN</div>
-
-        <!-- Hamburger -->
-        <div class="hamburger" id="hamburger">
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
-        <ul id="nav-links">
-            <li><a href="#about">About</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
-
-
-    <!-- HERO -->
-    <section class="hero">
-        <div class="hero-container">
-            <div class="hero-image">
-                <img src="assets/profile.png" alt="Shlok Ravi Noval">
-            </div>
-            <div class="hero-content">
-
-                <p class="subtitle">CS ENGINEERING STUDENT | AIML Developer</p>
-                <h1>
-                    Hi! I am <span>Shlok Ravi Noval</span>
-                </h1>
-
-                <p class="tagline">
-                    <span id="typing-tagline"></span>
-                    <span class="cursor">|</span>
-                </p>
-
-
-                <div class="hero-actions">
-
-                    <a href="https://shloknoval.github.io/Resume/resume.pdf" target="_blank" download
-                        class="btn primary">
-                        Download Resume (PDF)
-                    </a>
-
-
-                    <div class="social-links">
-
-                        <a href="https://github.com/ShlokNoval" target="_blank" aria-label="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-
-                        <a href="https://www.linkedin.com/in/shlok-noval" target="_blank" aria-label="LinkedIn">
-                            <i class="fab fa-linkedin"></i>
-                        </a>
-
-                        <a href="https://www.instagram.com/shlok_noval?igsh=MTZja3I4b2NpOTlmdg%3D%3D&utm_source=qr"
-                            target="_blank" aria-label="Instagram">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-
-                        <a href="mailto:shloktechnical@gmail.com" aria-label="Email">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-
-                        <a href="tel:+919588621416" aria-label="Phone">
-                            <i class="fas fa-phone"></i>
-                        </a>
-
-                    </div>
-
-
+            <div class="home-visual">
+              <div
+                aria-label="An exploded three-dimensional processor assembly. Its layers separate as you scroll."
+                id="system-scene"
+                role="img"
+              >
+                <div aria-hidden="true" class="scene-fallback">
+                  <span class="fallback-board"></span
+                  ><span class="fallback-chip"
+                    >SN<br /><small>AI &amp; SYSTEMS</small></span
+                  ><span class="fallback-lid"></span>
                 </div>
-            </div>
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="about-section reveal-blur">
-
-        <h2 class="reveal-item">About <span>Me</span></h2>
-
-        <p class="about-text reveal-item">
-            A Passionate Computer Science Engineering student at JNEC, MGM University,
-            currently studying in 3rd Year with Minors in Artificial Intelligence & Machine Learning.
-        </p>
-    </section>
-    <!-- EDUCATION SECTION -->
-    <section id="education" class="education-section reveal-left">
-        <h2 class="reveal-item">Education</h2>
-
-        <div class="timeline reveal-item">
-
-            <div class="timeline-item ">
-                <span class="dot"></span>
-                <div class="timeline-card">
-                    <h3>B.Tech – Computer Science Engineering</h3>
-                    <p class="institute">Jawaharlal Nehru Engineering College, MGM University</p>
-                    <p class="duration">2023 – 2027</p>
-                    <p class="score">CGPA: 9.10</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <span class="dot"></span>
-                <div class="timeline-card">
-                    <h3>HSC – Higher Secondary</h3>
-                    <p class="institute">Deogiri College</p>
-                    <p class="duration">2021 – 2023</p>
-                    <p class="score">11th: 92.5% · 12th: 60% (CS: 90%)</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <span class="dot"></span>
-                <div class="timeline-card">
-                    <h3>CBSE – Secondary School</h3>
-                    <p class="institute">Podar International School</p>
-                    <p class="duration">2016 – 2021</p>
-                    <p class="score">10th: 89.80%</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-    <!-- EXPERIENCE SECTION -->
-    <section id="experience" class="experience-section reveal-right">
-        <h2 class="reveal-item">Experience</h2>
-
-        <div class="experience-cards reveal-item">
-
-            <!-- IIT HYDERABAD -->
-            <div class="experience-card">
-                <h3>Machine Learning Research Intern</h3>
-                <p class="company">IIT Hyderabad · <span>On-site</span></p>
-                <p class="duration">June 2025 – August 2025</p>
-
-                <ul>
-                    <li>2D particle tracker using MATLAB</li>
-                    <li>SPINODE: Neural SDE using Python & CUDA</li>
-                    <li>Neural ODE integration in stochastic physics-informed models</li>
-                </ul>
-
-                <div class="tech-stack">
-                    <span>Python</span>
-                    <span>MATLAB</span>
-                    <span>CUDA</span>
-                    <span>Neural ODE</span>
-                </div>
-            </div>
-
-            <!-- COGNIFYZ -->
-            <div class="experience-card">
-                <h3>Web Developer Intern</h3>
-                <p class="company">Cognifyz Technologies · <span>Remote</span></p>
-                <p class="duration">Feb 2025 – March 2025</p>
-
-                <ul>
-                    <li>Built responsive website using modern frontend technologies</li>
-                </ul>
-
-                <div class="tech-stack">
-                    <span>HTML</span>
-                    <span>CSS</span>
-                    <span>Java</span>
-                    <span>Bulma</span>
-                </div>
-            </div>
-
-        </div>
-    </section>
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="skills-section reveal">
-        <h2 class="reveal-item">Skills</h2>
-
-        <div class="skills-grid reveal-item">
-
-            <div class="skill-card">
-                <h3>Languages</h3>
-                <div class="skill-pills">
-                    <span>C++</span>
-                    <span>C</span>
-                    <span>Python</span>
-                    <span>Java</span>
-                    <span>JavaScript</span>
-                    <span>TypeScript</span>
-                    <span>Dart (Flutter)</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>Frameworks</h3>
-                <div class="skill-pills">
-                    <span>Flutter</span>
-                    <span>Streamlit</span>
-                    <span>Qt Creator</span>
-                    <span>Arduino</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>AI / ML / GenAI</h3>
-                <div class="skill-pills">
-                    <span>NLP</span>
-                    <span>Sentiment Analysis</span>
-                    <span>OpenCV</span>
-                    <span>LLaMA 3</span>
-                    <span>Mistral</span>
-                    <span>Ollama</span>
-                    <span>LangChain</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>Cloud & APIs</h3>
-                <div class="skill-pills">
-                    <span>Google Cloud</span>
-                    <span>Maps API</span>
-                    <span>OAuth</span>
-                    <span>Postman</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>Web & UI</h3>
-                <div class="skill-pills">
-                    <span>HTML5</span>
-                    <span>CSS3</span>
-                    <span>React</span>
-                    <span>Tailwind CSS</span>
-                    <span>NodeJS</span>
-                    <span>UI/UX Fundamentals</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>Tools</h3>
-                <div class="skill-pills">
-                    <span>GitHub</span>
-                    <span>VS Code</span>
-                    <span>Android Studio</span>
-                    <span>MATLAB</span>
-                    <span>Ubuntu</span>
-                </div>
-            </div>
-
-            <div class="skill-card">
-                <h3>Soft Skills</h3>
-                <div class="skill-pills">
-                    <span>Leadership</span>
-                    <span>Communication</span>
-                    <span>Teamwork</span>
-                    <span>Hackathon Ownership</span>
-                </div>
-            </div>
-
-        </div>
-    </section>
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="projects-section reveal">
-        <h2 class="reveal-item">Projects</h2>
-        <p class="projects-subtitle reveal-item">
-            A selection of projects showcasing AI/ML, full-stack, and hardware expertise.
-        </p>
-
-        <div class="projects-grid reveal-item">
-
-            <!-- FLAGSHIP PROJECT -->
-            <div class="project-card flagship">
-                <span class="flagship-badge">★ FLAGSHIP</span>
-                <h3>Annada – Farmers Assistant</h3>
-                <p class="project-desc">
-                    Multilingual Android application to assist farmers with AI chatbot,
-                    fertilizer calculator, government schemes, and live weather alerts.
-                </p>
-
-                <div class="tech-stack">
-                    <span>Flutter</span>
-                    <span>VERTEX AI</span>
-                    <span>OAuth</span>
-                    <span>OpenWeather</span>
-                    <span>GCP</span>
-                    <span>Firebase</span>
-                    <span>PlacesAPI - Google Maps</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>GreenLink - Emergency Traffic Clearance</h3>
-                <p class="project-desc">
-                    Real-time coordination platform connecting emergency vehicles, traffic incharge, and on-duty police
-                    officers. Features role-based dashboards with live status tracking and clearance management.
-                </p>
-
-                <div class="tech-stack">
-                    <span>HTML5</span>
-                    <span>CSS3</span>
-                    <span>Vanilla JS</span>
-                    <span>Firebase Auth</span>
-                    <span>Firestore</span>
-                </div>
-                <a href="https://github.com/ShlokNoval/GreenLink---A-Emergency-vehicle-tracking-reporting-and-traffic-clearance-system.git"
-                    target="_blank" class="btn-repo"><i class="fab fa-github"></i> View Repo</a>
-            </div>
-
-            <div class="project-card">
-                <h3>Innovate Hub - Connect & Collaborate</h3>
-                <p class="project-desc">
-                    Built a project marketplace with authentication and project info system. Users can find projects,
-                    join team, send resumes, get accepted, track project status with a real-time admin dashboard.
-                </p>
-
-                <div class="tech-stack">
-                    <span>HTML</span>
-                    <span>Tailwind CSS</span>
-                    <span>Firebase</span>
-                    <span>JavaScript</span>
-                </div>
-                <a href="https://github.com/ShlokNoval/InnovateHub---Connect-and-Collaborate.git" target="_blank"
-                    class="btn-repo"><i class="fab fa-github"></i> View Repo</a>
-            </div>
-
-            <div class="project-card">
-                <h3>ArthaSathi - Financial Authorization</h3>
-                <p class="project-desc">
-                    Intelligence-driven financial consent platform leveraging Generative AI to simplify legal jargon.
-                    Features instant OCR, auto-generated quizzes, voice-enabled AI chatbot, and biometric voice signing.
-                </p>
-
-                <div class="tech-stack">
-                    <span>Next.js</span>
-                    <span>Express</span>
-                    <span>FastAPI</span>
-                    <span>Firebase</span>
-                    <span>Gemini 2.5 Flash</span>
-                </div>
-                <a href="https://github.com/ShlokNoval/ArthaSathi-Bridging-the-Financial-Literacy-Gap-with-Agentic-AI.git"
-                    target="_blank" class="btn-repo"><i class="fab fa-github"></i> View Repo</a>
-            </div>
-
-            <div class="project-card">
-                <h3>DivyaDrishti - Road Hazard Detection</h3>
-                <p class="project-desc">
-                    Real-time AI computer vision platform to detect potholes, accidents, and stray animals from live
-                    CCTV feeds. Features geospatial heatmap dashboard and automated WhatsApp/SMS alerts.
-                </p>
-
-                <div class="tech-stack">
-                    <span>Next.js</span>
-                    <span>Node.js</span>
-                    <span>Express</span>
-                    <span>Socket.io</span>
-                    <span>FastAPI</span>
-                    <span>YOLOv8n</span>
-                </div>
-                <a href="https://github.com/ShlokNoval/DivyaDrishti---AI-Based-Hazard-Detection-System.git"
-                    target="_blank" class="btn-repo"><i class="fab fa-github"></i> View Repo</a>
-            </div>
-
-            <div class="project-card">
-                <h3>Campus Issue Reporting System</h3>
-                <p class="project-desc">
-                    A comprehensive platform for reporting, tracking, and resolving on-campus maintenance and facility
-                    issues effectively.
-                </p>
-
-                <div class="tech-stack">
-                    <span>HTML, CSS</span>
-                    <span>Java</span>
-                    <span>JSP servlets</span>
-                    <span>MySQL</span>
-                    <span>Apache Tomcat</span>
-                </div>
-                <a href="https://github.com/ShlokNoval/Campus-Issue-Reporting-System.git" target="_blank"
-                    class="btn-repo"><i class="fab fa-github"></i> View Repo</a>
-            </div>
-
-            <div class="project-card">
-                <h3>DevMate - Your Senior Developer</h3>
-                <p class="project-desc">
-                    An AI-powered development companion that acts as a virtual senior developer, providing code reviews,
-                    suggestions, and architectural guidance.
-                </p>
-
-                <div class="tech-stack">
-                    <span>AI</span>
-                    <span>GAG</span>
-                    <span>Next.js + React Flow</span>
-                    <span>postgres/ neondb</span>
-                    <span>Orchestration</span>
-                </div>
-                <a href="https://github.com/ShlokNoval/DevMate---Your-Senior-Developer-.git" target="_blank"
-                    class="btn-repo"><i class="fab fa-github"></i> View Repo</a>
-            </div>
-
-            <div class="project-card">
-                <h3>Tathya - An AI-Powered Fake Info Detector</h3>
-                <p class="project-desc">
-                    Misinformation detection tool for PIBs & government agencies using NLP
-                    and sentiment analysis.
-                </p>
-
-                <div class="tech-stack">
-                    <span>Python</span>
-                    <span>Streamlit</span>
-                    <span>Mistral</span>
-                    <span>Ollama</span>
-                </div>
-                <a href="https://github.com/ShlokNoval/Tathya---Misinformation-and-fake-information-detector.git"
-                    target="_blank" class="btn-repo"><i class="fab fa-github"></i> View Repo</a>
-            </div>
-
-            <div class="project-card">
-                <h3>2D Particle Tracker</h3>
-                <p class="project-desc">
-                    Nanometer-level displacement tracking with GUI for research applications.
-                </p>
-
-                <div class="tech-stack">
-                    <span>MATLAB</span>
-                    <span>Image Processing</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Startup Idea Validator</h3>
-                <p class="project-desc">
-                    AI-powered market analysis platform generating SWOT, competitors,
-                    and budget insights.
-                </p>
-
-                <div class="tech-stack">
-                    <span>Python</span>
-                    <span>Flask</span>
-                    <span>OpenAI API</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Student Test Application</h3>
-                <p class="project-desc">
-                    MCQ & True/False quiz system with leaderboard and ranking logic.
-                </p>
-
-                <div class="tech-stack">
-                    <span>C++</span>
-                    <span>Qt Creator</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Paper Shredding Machine</h3>
-                <p class="project-desc">
-                    Functional hardware solution for household & office paper shredding.
-                </p>
-
-                <div class="tech-stack">
-                    <span>Arduino</span>
-                    <span>Electronics</span>
-                    <span>L293D Driver</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Microplastic Visualizer</h3>
-                <p class="project-desc">
-                    Microplastic visualizer for detection of Microplastics in samples built using ML architecture.
-                </p>
-
-                <div class="tech-stack">
-                    <span>Machine Learning</span>
-                    <span>Python</span>
-                    <span>Image Processing</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>Talent Forge</h3>
-                <p class="project-desc">
-                    TalentForge is a website for freelancers and client to interact and work on projects securely.
-                </p>
-
-                <div class="tech-stack">
-                    <span>HTML/JS</span>
-                    <span>Firebase</span>
-                    <span>Web Dev</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <h3>WikiAgent</h3>
-                <p class="project-desc">
-                    This website scrape the data from wikipedia and gives you verified and autheticated results with
-                    research reference.
-                </p>
-
-                <div class="tech-stack">
-                    <span>Next.js</span>
-                    <span>Python</span>
-                    <span>LLM APIs</span>
-                </div>
-            </div>
-
-        </div>
-    </section>
-    <!-- CTA SECTION -->
-    <section class="cta-section reveal-scale">
-        <div class="cta-card reveal-item">
-            <h2>Open for Freelance & Collaborations</h2>
-            <p>
-                Interested in AI/ML solutions, web development, or UI/UX projects?
-                I’m open to meaningful freelance work, research collaborations,
-                and innovative problem-solving opportunities.
-            </p>
-
-            <a href="#contact" class="btn primary">Get In Touch</a>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-
-    <section id="contact" class="contact-section reveal-blur">
-        <h2 class="reveal-item">Contact</h2>
-        <p class="contact-subtitle reveal-item">
-            Let’s connect and build something meaningful together.
-        </p>
-
-        <div class="contact-card reveal-item">
-            <form id="contact-form">
-
-                <div class="input-group">
-                    <input type="text" name="name" placeholder="Your Name" required>
-                </div>
-
-                <div class="input-group">
-                    <input type="email" name="email" placeholder="Your Email" required>
-                </div>
-
-                <div class="input-group">
-                    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-                </div>
-
-                <!-- Submit Button -->
-                <button type="submit" class="btn primary" id="submit-btn">
-                    Send Message
+              </div>
+              <div class="scene-caption">
+                <span>EXPLORING THE LAYERS OF A SYSTEM</span
+                ><button
+                  aria-pressed="false"
+                  hidden=""
+                  id="motion-toggle"
+                  type="button"
+                >
+                  Pause motion
                 </button>
-
-                <!-- Status Message -->
-                <p id="form-status" class="form-status"></p>
-
-            </form>
+              </div>
+            </div>
+          </div>
+          <div class="home-bottom">
+            <a href="#achievements">Microsoft Office Specialist · AIR 2 ↗</a
+            ><a class="scroll-cue" href="#projects"
+              >Scroll to explore <span aria-hidden="true">↓</span></a
+            >
+          </div>
         </div>
-    </section>
+      </section>
+      <section aria-labelledby="work-title" class="work-section" id="projects">
+        <div class="work-heading">
+          <div>
+            <p class="eyebrow">PROJECTS / RESEARCH / EXPERIMENTS</p>
+            <h2 class="work-title" id="work-title">Selected work.</h2>
+          </div>
+          <p>From agricultural tools to multi-agent systems.</p>
+        </div>
+        <div class="workspace-bar">
+          <span>Project explorer</span><span>16 projects</span>
+        </div>
+        <div class="project-explorer">
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-annada"
+              href="#project-annada"
+              ><span>Annada</span><small>Agriculture · Mobile</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-annada">
+              <p class="eyebrow">FLAGSHIP PROJECT</p>
+              <h3 tabindex="-1">Annada – Farmers Assistant</h3>
+              <p class="project-desc">
+                A multilingual Flutter app with Firebase Auth and a Vertex AI
+                chatbot supporting farmer queries in 18+ regional languages.
+                Includes a Fertilizer Calculator &amp; Yield Predictor with
+                real-time NPK dosage, plus a Yojna module with 10+ government
+                schemes, live weather and news.
+              </p>
+              <div class="tech-stack">
+                <span>Flutter</span><span>Gemini APIs</span
+                ><span>Vertex AI</span><span>Firebase</span><span>Postman</span
+                ><span>Google Maps</span>
+              </div>
+              <div aria-hidden="true" class="annada-art">
+                <span class="annada-word">annada</span>
+                <div class="seed">
+                  <i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <span class="art-note">Technology, rooted in agriculture.</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/Annada"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-agricredx"
+              href="#project-agricredx"
+              ><span>AgriCredX</span><small>Agriculture · Web3</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-agricredx">
+              <p class="eyebrow">Agriculture · Web3</p>
+              <h3 tabindex="-1">AgriCredX – Agricultural Trade Finance</h3>
+              <p class="project-desc">
+                A trade-financing platform with AI invoice cross-verification
+                and Solidity smart contracts on MST Testnet for tamper-proof
+                on-chain attestations. Connects agricultural trade documents,
+                financing and payment workflows.
+              </p>
+              <div class="tech-stack">
+                <span>React</span><span>TypeScript</span><span>Solidity</span
+                ><span>Supabase</span><span>MST L1</span><span>Hardhat</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/AgriCredX"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-aegis"
+              href="#project-aegis"
+              ><span>AEGIS</span><small>Intelligence · Multi-agent</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-aegis">
+              <p class="eyebrow">Intelligence · Multi-agent</p>
+              <h3 tabindex="-1">AEGIS – Multi-Agent Intelligence</h3>
+              <p class="project-desc">
+                A final-year project with specialized research agents,
+                adversarial validation and evidence-grounded strategic briefs.
+                Combines vector retrieval and a knowledge graph for
+                multi-horizon scenario forecasting. Role: Lead AI Architect.
+              </p>
+              <div class="tech-stack">
+                <span>React</span><span>TypeScript</span><span>FastAPI</span
+                ><span>LangGraph</span><span>ChromaDB</span><span>Neo4j</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/AEGIS"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-ip-shakti"
+              href="#project-ip-shakti"
+              ><span>IP-Shakti</span><small>Knowledge · RAG</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-ip-shakti">
+              <p class="eyebrow">Knowledge · RAG</p>
+              <h3 tabindex="-1">IP-Shakti – Ayurvedic IP &amp; Compliance</h3>
+              <p class="project-desc">
+                A RAG-grounded decision-support prototype for Ayurvedic
+                intellectual property and regulatory pathways. An adaptive
+                formulation wizard feeds jurisdiction-scoped retrieval and
+                citation-backed assessments.
+              </p>
+              <div class="tech-stack">
+                <span>Next.js</span><span>FastAPI</span><span>LangGraph</span
+                ><span>LangChain</span><span>Sentence Transformers</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/IP-Shakti"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-audit-forge"
+              href="#project-audit-forge"
+              ><span>AuditForge</span><small>Security · Developer tools</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-audit-forge">
+              <p class="eyebrow">Security · Developer tools</p>
+              <h3 tabindex="-1">AuditForge – MCP Security Auditor</h3>
+              <p class="project-desc">
+                A Team InnoVision project comparing MCP tool contracts with
+                static analysis and observed runtime behavior. Includes evidence
+                reports and an interactive audit dashboard. My contribution
+                focused on UI and dashboard foundations.
+              </p>
+              <div class="tech-stack">
+                <span>React</span><span>FastAPI</span><span>Python</span
+                ><span>Docker</span><span>PostgreSQL</span><span>Redis</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/audit-forge"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-greenlink"
+              href="#project-greenlink"
+              ><span>GreenLink</span><small>Public safety · Web</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-greenlink">
+              <p class="eyebrow">PUBLIC SAFETY · WEB</p>
+              <h3 tabindex="-1">GreenLink - Emergency Traffic Clearance</h3>
+              <p class="project-desc">
+                Real-time coordination platform connecting emergency vehicles,
+                traffic incharge, and on-duty police officers. Features
+                role-based dashboards with live status tracking and clearance
+                management.
+              </p>
+              <div class="tech-stack">
+                <span>HTML5</span>
+                <span>CSS3</span>
+                <span>Vanilla JS</span>
+                <span>Firebase Auth</span>
+                <span>Firestore</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/GreenLink---A-Emergency-vehicle-tracking-reporting-and-traffic-clearance-system"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-innovate-hub"
+              href="#project-innovate-hub"
+              ><span>Innovate Hub</span><small>Collaboration · Web</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-innovate-hub">
+              <p class="eyebrow">COLLABORATION · WEB</p>
+              <h3 tabindex="-1">Innovate Hub - Connect &amp; Collaborate</h3>
+              <p class="project-desc">
+                Built a project marketplace with authentication and project info
+                system. Users can find projects, join team, send resumes, get
+                accepted, track project status with a real-time admin dashboard.
+              </p>
+              <div class="tech-stack">
+                <span>HTML</span>
+                <span>Tailwind CSS</span>
+                <span>Firebase</span>
+                <span>JavaScript</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/InnovateHub---Connect-and-Collaborate"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-arthasathi"
+              href="#project-arthasathi"
+              ><span>ArthaSathi</span><small>Finance · GenAI</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-arthasathi">
+              <p class="eyebrow">FINANCE · GENAI</p>
+              <h3 tabindex="-1">
+                ArthaSathi – Accessible Financial Authorization
+              </h3>
+              <p class="project-desc">
+                An AI consent platform that simplifies legal documents through
+                OCR, comprehension quizzes and a multilingual voice chatbot. A
+                three-layer consent pipeline combines biometric voice signing,
+                digital signatures and cryptographic ledger hashing with
+                analytics dashboards.
+              </p>
+              <div class="tech-stack">
+                <span>Next.js</span><span>Express</span><span>FastAPI</span
+                ><span>Firebase</span><span>Gemini 2.5 Flash</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/ArthaSathi-Bridging-the-Financial-Literacy-Gap-with-Agentic-AI"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-divyadrishti"
+              href="#project-divyadrishti"
+              ><span>DivyaDrishti</span><small>Computer vision · Web</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-divyadrishti">
+              <p class="eyebrow">COMPUTER VISION · WEB</p>
+              <h3 tabindex="-1">DivyaDrishti – Road Hazard Detection</h3>
+              <p class="project-desc">
+                A real-time YOLOv8n platform detecting potholes, accidents and
+                stray animals from live CCTV at sub-50ms latency. Includes a
+                geospatial heatmap dashboard and automated WhatsApp/SMS dispatch
+                alerts via Socket.io.
+              </p>
+              <div class="tech-stack">
+                <span>Next.js</span><span>Node.js</span><span>Express</span
+                ><span>Socket.io</span><span>FastAPI</span><span>YOLOv8n</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/DivyaDrishti---AI-Based-Hazard-Detection-System"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-campus-issues"
+              href="#project-campus-issues"
+              ><span>Campus Issues</span><small>Campus · Web</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-campus-issues">
+              <p class="eyebrow">CAMPUS · WEB</p>
+              <h3 tabindex="-1">Campus Issue Reporting System</h3>
+              <p class="project-desc">
+                A comprehensive platform for reporting, tracking, and resolving
+                on-campus maintenance and facility issues effectively.
+              </p>
+              <div class="tech-stack">
+                <span>HTML, CSS</span>
+                <span>Java</span>
+                <span>JSP servlets</span>
+                <span>MySQL</span>
+                <span>Apache Tomcat</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/Campus-Issue-Reporting-System"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-devmate"
+              href="#project-devmate"
+              ><span>DevMate</span><small>Developer tools · AI</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-devmate">
+              <p class="eyebrow">DEVELOPER TOOLS · AI</p>
+              <h3 tabindex="-1">DevMate - Your Senior Developer</h3>
+              <p class="project-desc">
+                An AI-powered development companion that acts as a virtual
+                senior developer, providing code reviews, suggestions, and
+                architectural guidance.
+              </p>
+              <div class="tech-stack">
+                <span>AI</span>
+                <span>GAG</span>
+                <span>Next.js + React Flow</span>
+                <span>postgres/ neondb</span>
+                <span>Orchestration</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/DevMate---Your-Senior-Developer-"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-tathya"
+              href="#project-tathya"
+              ><span>Tathya</span><small>Information · NLP</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-tathya">
+              <p class="eyebrow">INFORMATION · NLP</p>
+              <h3 tabindex="-1">Tathya – Misinformation Detection</h3>
+              <p class="project-desc">
+                An NLP pipeline using Mistral via Ollama and LangChain, with
+                sentiment analysis to flag fake content for PIB and government
+                verification teams. Achieved 90%+ accuracy.
+              </p>
+              <div class="tech-stack">
+                <span>Python</span><span>Streamlit</span><span>Mistral</span
+                ><span>Ollama</span><span>LangChain</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/Tathya---Misinformation-and-fake-information-detector"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-particle-tracker"
+              href="#project-particle-tracker"
+              ><span>2D Particle Tracker</span><small>Research · MATLAB</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-particle-tracker">
+              <p class="eyebrow">RESEARCH · MATLAB</p>
+              <h3 tabindex="-1">2D Particle Tracker</h3>
+              <p class="project-desc">
+                A MATLAB 2D particle tracker with automated centroid detection
+                and real-time trajectory visualization for research-grade
+                analysis. Developed during my machine learning research
+                internship at IIT Hyderabad.
+              </p>
+              <div class="tech-stack">
+                <span>MATLAB</span><span>Image Processing</span>
+              </div>
+              <figure class="tracker">
+                <div class="tracking-stage">
+                  <div class="frame frame-a"><span>Frame A</span><i></i></div>
+                  <div class="frame frame-b"><span>Frame B</span><i></i></div>
+                  <div aria-hidden="true" class="displacement"></div>
+                </div>
+                <figcaption>Illustrative tracking frames</figcaption>
+                <label for="frame-separation">Separate frames</label
+                ><input
+                  id="frame-separation"
+                  max="100"
+                  min="0"
+                  type="range"
+                  value="55"
+                />
+                <p class="tracking-note">
+                  Two observations. One particle. Explore the distance between
+                  frames.
+                </p>
+              </figure>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/2D_Particle_Tracker_Using_MATLAB"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-microplastic-visualizer"
+              href="#project-microplastic-visualizer"
+              ><span>Microplastic Visualizer</span><small>Research · ML</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article
+              class="project-detail"
+              id="project-microplastic-visualizer"
+            >
+              <p class="eyebrow">RESEARCH · ML</p>
+              <h3 tabindex="-1">Microplastic Visualizer</h3>
+              <p class="project-desc">
+                Microplastic visualizer for detection of Microplastics in
+                samples built using ML architecture.
+              </p>
+              <div class="tech-stack">
+                <span>Machine Learning</span>
+                <span>Python</span>
+                <span>Image Processing</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/Microplastic_Visualizer"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-talent-forge"
+              href="#project-talent-forge"
+              ><span>Talent Forge</span><small>Freelancing · Web</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-talent-forge">
+              <p class="eyebrow">FREELANCING · WEB</p>
+              <h3 tabindex="-1">Talent Forge</h3>
+              <p class="project-desc">
+                TalentForge is a website for freelancers and client to interact
+                and work on projects securely.
+              </p>
+              <div class="tech-stack">
+                <span>HTML/JS</span>
+                <span>Firebase</span>
+                <span>Web Dev</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/TalentForge_Freelancing_Website"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+          <div class="project-entry">
+            <a
+              class="project-row"
+              data-project="project-wikiagent"
+              href="#project-wikiagent"
+              ><span>WikiAgent</span><small>Research · AI</small
+              ><b aria-hidden="true">↗</b></a
+            >
+            <article class="project-detail" id="project-wikiagent">
+              <p class="eyebrow">RESEARCH · AI</p>
+              <h3 tabindex="-1">WikiAgent</h3>
+              <p class="project-desc">
+                This website scrape the data from wikipedia and gives you
+                verified and autheticated results with research reference.
+              </p>
+              <div class="tech-stack">
+                <span>Next.js</span>
+                <span>Python</span>
+                <span>LLM APIs</span>
+              </div>
+              <a
+                class="btn-repo"
+                href="https://github.com/ShlokNoval/WikiAgent_A-wikipedia-agent"
+                rel="noopener noreferrer"
+                target="_blank"
+                >View on GitHub ↗</a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="content-section" id="about">
+        <img
+          alt="Shlok Ravi Noval"
+          class="portrait"
+          height="220"
+          loading="lazy"
+          src="assets/profile.png"
+          width="220"
+        />
+        <h2 class="">The person behind the work.</h2>
+        <p class="about-text">
+          I’m a fourth-year B.Tech Computer Science Engineering student at JNEC,
+          MGM University, with a Minor in Artificial Intelligence &amp; Machine
+          Learning and a CGPA of 9.15. I build AI-powered applications,
+          full-stack platforms and tools for real-world problems.
+        </p>
+        <p class="credentials">
+          AI research · Full-stack development · Community leadership
+        </p>
+        <div class="social-links">
+          <a
+            aria-label="GitHub"
+            href="https://github.com/ShlokNoval"
+            rel="noopener noreferrer"
+            target="_blank"
+            >GitHub</a
+          >
+          <a
+            aria-label="LinkedIn"
+            href="https://www.linkedin.com/in/shlok-noval"
+            rel="noopener noreferrer"
+            target="_blank"
+            >LinkedIn</a
+          >
+          <a
+            aria-label="Instagram"
+            href="https://www.instagram.com/shlok_noval?igsh=MTZja3I4b2NpOTlmdg%3D%3D&amp;utm_source=qr"
+            rel="noopener noreferrer"
+            target="_blank"
+            >Instagram</a
+          >
+          <a aria-label="Email" href="mailto:shloktechnical@gmail.com">Email</a>
+          <a aria-label="Phone" href="tel:+919588621416">Phone</a>
+        </div>
+      </section>
+      <section class="content-section" id="experience">
+        <h2 class="">Experience</h2>
+        <div class="experience-cards">
+          <article class="experience-card">
+            <p class="duration">August 2026 – Present</p>
+            <h3>Software Engineer Intern</h3>
+            <p class="company">Crafizio Pvt. Ltd. · Remote · Hyderabad</p>
+            <ul>
+              <li>
+                Building an e-commerce platform that connects rural Indian
+                artisans with modern urban markets.
+              </li>
+            </ul>
+          </article>
+          <article class="experience-card">
+            <p class="duration">July 2026 – September 2026</p>
+            <h3>Machine Learning Research Intern</h3>
+            <p class="company">Flyrank AI · Remote · Hyderabad</p>
+            <ul>
+              <li>
+                Built an end-to-end ML pipeline using Python, Scikit-Learn and
+                Random Forest to predict Google Search ranking discoverability
+                and prioritize content updates. Improved Precision@50 from 0.24
+                to 0.74, about 3× over rule-based baselines.
+              </li>
+              <li>
+                Scaled feature engineering with DuckDB to process 79M+ rows of
+                real-world search intelligence data.
+              </li>
+            </ul>
+          </article>
+          <article class="experience-card">
+            <p class="duration">2025 – Present</p>
+            <h3>Freelance Full Stack Developer</h3>
+            <p class="company">Self-employed</p>
+            <ul>
+              <li>
+                Developed and deployed production-ready web platforms using
+                React.js, Next.js, Supabase, Firebase and Vercel, serving 1,500+
+                users.
+              </li>
+              <li>
+                Live sites include
+                <a
+                  href="https://eliteclubcsn.in"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >EliteClub ↗</a
+                >
+                and
+                <a
+                  href="https://drshardahomoeopathy.com"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  >Dr Sharda Homoeopathy ↗</a
+                >.
+              </li>
+            </ul>
+          </article>
+          <article class="experience-card">
+            <p class="duration">June 2025 – August 2025</p>
+            <h3>Machine Learning Research Intern</h3>
+            <p class="company">IIT Hyderabad · On-site</p>
+            <ul>
+              <li>
+                Developed a MATLAB 2D particle tracker with automated centroid
+                detection and real-time trajectory visualization.
+              </li>
+              <li>
+                Contributed to SPINODE, a Neural SDE model using Python, CUDA,
+                Euler and Milstein schemes.
+              </li>
+            </ul>
+          </article>
+          <article class="experience-card">
+            <p class="duration">February 2025 – March 2025</p>
+            <h3>Web Developer Intern</h3>
+            <p class="company">Cognifyz Technologies · Remote</p>
+            <ul>
+              <li>
+                Built a responsive website using HTML, CSS, Java and Bulma.
+              </li>
+            </ul>
+          </article>
+        </div>
+        <a class="research-link" href="#project-particle-tracker"
+          ><span aria-hidden="true" class="research-mark">• ↗ •</span
+          ><span
+            >Inside the research<br /><strong
+              >Explore the particle tracker ↗</strong
+            ></span
+          ></a
+        >
+      </section>
+      <section class="content-section achievements-section" id="achievements">
+        <p class="eyebrow">RECOGNITION &amp; COMMUNITY</p>
+        <h2>Beyond the build.</h2>
+        <p class="section-intro">
+          Competition, collaboration and passing what I learn forward.
+        </p>
+        <ul class="awards-list">
+          <li>
+            <span class="award-rank">AIR 2</span>
+            <div>
+              <h3>Microsoft Office Specialist</h3>
+              <p>2021 · Microsoft India</p>
+              <p>
+                Qualified for three consecutive years. Awarded national-level
+                Gold and Silver medals.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="award-rank">1st</span>
+            <div>
+              <h3>I.D.E.A. Hackathon</h3>
+              <p>National · E3L × HBSU</p>
+              <p>₹50,000 and goodies.</p>
+            </div>
+          </li>
+          <li>
+            <span class="award-rank">1st</span>
+            <div>
+              <h3>TechSprint 2026 · Special Sponsor Award</h3>
+              <p>GDG OC</p>
+              <p>₹50,000 worth of coupons and an internship.</p>
+            </div>
+          </li>
+          <li>
+            <span class="award-rank">2nd runner-up</span>
+            <div>
+              <h3>Hack The Gap 2.0</h3>
+              <p>National · 2026</p>
+              <p>Trophy and ₹15,000.</p>
+            </div>
+          </li>
+          <li>
+            <span class="award-rank">1st</span>
+            <div>
+              <h3>Stellar · Supernova Hackathon</h3>
+              <p>State · 2025</p>
+              <p>₹5,000 and goodies.</p>
+            </div>
+          </li>
+          <li>
+            <span class="award-rank">Domain winner</span>
+            <div>
+              <h3>Techathon 3.0</h3>
+              <p>National · 1st rank</p>
+              <p>Trophy and ₹10,000.</p>
+            </div>
+          </li>
+        </ul>
+        <details class="achievement-more">
+          <summary>More awards &amp; certifications</summary>
+          <ul class="awards-list">
+            <li>
+              <span class="award-rank">Top 10</span>
+              <div>
+                <h3>MAGIC BATIC</h3>
+                <p>PAN India · 2025–26</p>
+                <p>National finalist.</p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">1st</span>
+              <div>
+                <h3>E-GOV Hackathon Pitch</h3>
+                <p>Swayambhu 2025 · MGM University</p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">3rd</span>
+              <div>
+                <h3>SharpTech</h3>
+                <p>MGM University</p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">6th</span>
+              <div>
+                <h3>E-MERGE 2.0</h3>
+                <p>IIT Hyderabad · 2024</p>
+                <p>Entrepreneurship Challenge.</p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">College finalists</span>
+              <div>
+                <h3>Smart India Hackathon</h3>
+                <p>2025 &amp; 2026</p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">Champion</span>
+              <div>
+                <h3>Google Arcade &amp; Cloud Arcade</h3>
+                <p>2024 &amp; 2025</p>
+                <p>Milestone Achiever.</p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">State qualifier</span>
+              <div>
+                <h3>NCO Olympiad</h3>
+                <p></p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">15+ courses</span>
+              <div>
+                <h3>MKCL &amp; Cisco</h3>
+                <p>Professional certifications</p>
+                <p>
+                  MS-CIT, Web Designing, C/C++, Desktop Publishing, Cyber
+                  Security, and IT Hardware, Desktop &amp; Network Support.
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">Global top 5%</span>
+              <div>
+                <h3>TopMate Certified Mentor</h3>
+                <p>100+ students mentored</p>
+                <p>Seminars and one-to-one guidance sessions.</p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">1st</span>
+              <div>
+                <h3>CodeBurst Coding Competition</h3>
+                <p>Supernova 2026</p>
+                <p>Cash prize, goodies and trophy.</p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">2nd</span>
+              <div>
+                <h3>Protonova Project Competition</h3>
+                <p>Supernova 2026</p>
+                <p>Cash prize, goodies and trophy.</p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">1st · Special Track</span>
+              <div>
+                <h3>MST × Newrro Hackathon</h3>
+                <p>B.M.S. Techfest · Bangalore</p>
+                <p>Cash prize, goodies and medal.</p>
+              </div>
+            </li>
+            <li>
+              <span class="award-rank">1st · Social Media Awards</span>
+              <div>
+                <h3>MST × Newrro Hackathon</h3>
+                <p>B.M.S. Techfest · Bangalore</p>
+                <p>Cash prize, goodies and medal.</p>
+              </div>
+            </li>
+          </ul>
+        </details>
+        <details class="leadership">
+          <summary>Leadership &amp; community</summary>
+          <ul class="leadership-list">
+            <li>
+              <h3>Google Student Ambassador</h3>
+              <p>2025 · Lead 2026–2027</p>
+              <p>JNEC, MGM University</p>
+            </li>
+            <li>
+              <h3>Event Management Head</h3>
+              <p>Training &amp; Placement · 2025–2027</p>
+              <p>JNEC, MGM University</p>
+            </li>
+            <li>
+              <h3>Content Creation Team</h3>
+              <p>BlackBox AI Mavericks Club · 2024–2025</p>
+              <p>JNEC, MGM University</p>
+            </li>
+            <li>
+              <h3>Event Management Team</h3>
+              <p>GDG · 2024–2025</p>
+              <p>MGM University</p>
+            </li>
+            <li>
+              <h3>Overall Event Head</h3>
+              <p>E3L Hackathon 2025 · HBSU, Mumbai</p>
+              <p>Coordinated with 100+ teams across India.</p>
+            </li>
+            <li>
+              <h3>Logistics Team / Logistics Head</h3>
+              <p>TEDx MGMU · 2024 &amp; 2025</p>
+              <p>Managed logistics for an event comprising 200+ members.</p>
+            </li>
+            <li>
+              <h3>Dance Choreographer</h3>
+              <p>University induction</p>
+              <p>
+                Selected performer and cultural team lead. Choreographed 50+
+                students.
+              </p>
+            </li>
+          </ul>
+        </details>
+      </section>
+      <section class="content-section" id="education">
+        <h2 class="">Education</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="timeline-card">
+              <h3>B.Tech – Computer Science Engineering</h3>
+              <p class="institute">
+                Jawaharlal Nehru Engineering College, MGM University
+              </p>
+              <p class="duration">2023 – Early 2027</p>
+              <p class="score">CGPA: 9.15</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="timeline-card">
+              <h3>HSC – Higher Secondary</h3>
+              <p class="institute">Deogiri College</p>
+              <p class="duration">2021 – 2023</p>
+              <p class="score">11th: 92.5% · 12th: 60% (CS: 90%)</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="dot"></span>
+            <div class="timeline-card">
+              <h3>CBSE – Secondary School</h3>
+              <p class="institute">Podar International School</p>
+              <p class="duration">2016 – 2021</p>
+              <p class="score">10th: 89.80%</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="content-section" id="skills">
+        <h2 class="">Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-card">
+            <h3>Programming Languages</h3>
+            <div class="skill-pills">
+              <span>SQL</span><span>Python</span><span>C++</span><span>C</span
+              ><span>Java</span><span>JavaScript</span><span>TypeScript</span
+              ><span>Dart</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Frameworks &amp; Platforms</h3>
+            <div class="skill-pills">
+              <span>Flutter</span><span>Streamlit</span><span>Qt Creator</span
+              ><span>Arduino IDE</span><span>Node.js</span
+              ><span>Express.js</span><span>FastAPI</span><span>Socket.io</span
+              ><span>React.js</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>AI &amp; Computer Vision</h3>
+            <div class="skill-pills">
+              <span>LLaMA 3</span><span>Mistral</span><span>Ollama</span
+              ><span>YOLOv8</span><span>NLP</span><span>Sentiment Analysis</span
+              ><span>OpenCV</span><span>LangChain</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Cloud &amp; APIs</h3>
+            <div class="skill-pills">
+              <span>Google Cloud</span><span>Google Maps API</span
+              ><span>Firebase</span><span>Postman</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Databases</h3>
+            <div class="skill-pills">
+              <span>MySQL</span><span>PostgreSQL</span><span>SQLite</span
+              ><span>Firestore</span><span>Supabase</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Web &amp; UI</h3>
+            <div class="skill-pills">
+              <span>HTML5</span><span>CSS3</span><span>Next.js</span
+              ><span>UI/UX</span><span>Web Design · MKCL Certified</span
+              ><span>Tailwind CSS</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Tools &amp; Environments</h3>
+            <div class="skill-pills">
+              <span>Microsoft Office</span><span>GitHub</span
+              ><span>VS Code</span><span>Android Studio</span><span>XAMPP</span
+              ><span>MATLAB</span><span>Ubuntu Linux</span><span>Vercel</span
+              ><span>Netlify</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Networking &amp; Security</h3>
+            <div class="skill-pills">
+              <span>Cyber Security</span><span>Networking</span
+              ><span>IT Support · MKCL Certified</span>
+            </div>
+          </div>
+          <div class="skill-card">
+            <h3>Soft Skills</h3>
+            <div class="skill-pills">
+              <span>Leadership</span><span>Communication</span
+              ><span>Teamwork</span><span>Hackathon Ownership</span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="collaboration">
+        <div class="cta-card reveal-item">
+          <h2>Open for Freelance &amp; Collaborations</h2>
+          <p>
+            Interested in AI/ML solutions, web development, or UI/UX projects?
+            I’m open to meaningful freelance work, research collaborations, and
+            innovative problem-solving opportunities.
+          </p>
+          <a class="btn primary" href="#contact">Get In Touch</a>
+        </div>
+      </section>
+      <section class="content-section contact-section" id="contact">
+        <h2 class="reveal-item">Let's build something meaningful.</h2>
+        <div class="contact-card reveal-item">
+          <form id="contact-form">
+            <div class="input-group">
+              <label for="contact-name">Your name</label
+              ><input
+                autocomplete="name"
+                id="contact-name"
+                name="name"
+                required=""
+                type="text"
+              />
+            </div>
+            <div class="input-group">
+              <label for="contact-email">Email address</label
+              ><input
+                autocomplete="email"
+                id="contact-email"
+                name="email"
+                required=""
+                type="email"
+              />
+            </div>
+            <div class="input-group">
+              <label for="contact-message">What are you working on?</label
+              ><textarea
+                id="contact-message"
+                name="message"
+                required=""
+                rows="5"
+              ></textarea>
+            </div>
+            <!-- Submit Button -->
+            <button
+              class="btn primary"
+              disabled=""
+              id="submit-btn"
+              type="submit"
+            >
+              Send Message
+            </button>
+            <!-- Status Message -->
+            <p
+              aria-live="polite"
+              class="form-status"
+              id="form-status"
+              role="status"
+            ></p>
+          </form>
+        </div>
+        <p class="direct-email">
+          Prefer email?
+          <a href="mailto:shloktechnical@gmail.com"
+            >shloktechnical@gmail.com ↗</a
+          >
+        </p>
+        <noscript
+          ><p>Send your message using the email link above.</p></noscript
+        >
+      </section>
+      <footer class="footer">
         <div class="footer-container">
-
-            <div class="footer-brand">
-                <h3>Shlok Ravi Noval</h3>
-                <p>AI/ML Developer · Building intelligent systems for real-world impact.</p>
-            </div>
-
-            <div class="footer-links">
-                <a href="#about">About</a>
-                <a href="#education">Education</a>
-                <a href="#experience">Experience</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
-            </div>
-
-            <div class="footer-social">
-
-                <a href="https://github.com/ShlokNoval" target="_blank">
-                    <i class="fab fa-github"></i>
-                </a>
-
-                <a href="https://www.linkedin.com/in/shlok-noval" target="_blank">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-
-                <a href="mailto:shloktechnical@gmail.com">
-                    <i class="fas fa-envelope"></i>
-                </a>
-
-            </div>
-
+          <div class="footer-brand">
+            <h3>Shlok Ravi Noval</h3>
+            <p>
+              AI/ML Developer · Building intelligent systems for real-world
+              impact.
+            </p>
+          </div>
+          <div class="footer-links">
+            <a href="#home">Home</a><a href="#achievements">Achievements</a>
+            <a href="#about">About</a>
+            <a href="#education">Education</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+          </div>
+          <div class="footer-social">
+            <a
+              href="https://github.com/ShlokNoval"
+              rel="noopener noreferrer"
+              target="_blank"
+              >GitHub</a
+            >
+            <a
+              href="https://www.linkedin.com/in/shlok-noval"
+              rel="noopener noreferrer"
+              target="_blank"
+              >LinkedIn</a
+            >
+            <a href="mailto:shloktechnical@gmail.com">Email</a>
+          </div>
         </div>
-
         <div class="footer-bottom">
-            © 2026 Shlok Ravi Noval. All Rights Reserved.
+          © 2026 Shlok Ravi Noval. All Rights Reserved.
         </div>
-
-    </footer>
-
-    <!-- JS FILES (ALWAYS AT BOTTOM) -->
-
-    <!-- Lenis for Smooth Scrolling -->
-    <script src="https://unpkg.com/lenis@1.1.2/dist/lenis.min.js"></script>
-
-    <script src="js/main.js"></script>
-    <script src="js/dna.js"></script>
-
-
-    <!-- EmailJS SDK -->
-    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
-
-    <script>
-        (function () {
-            emailjs.init("8UjPM87z8yYEmYYsq");
-        })();
-    </script>
-
-    <script src="js/email.js"></script>
-
-
-</body>
-
+      </footer>
+    </main>
+    <script defer="" src="js/main.js"></script>
+    <script
+      defer=""
+      src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"
+    ></script>
+    <script defer="" src="js/email.js"></script>
+    <script src="js/home.js" type="module"></script>
+  </body>
 </html>
