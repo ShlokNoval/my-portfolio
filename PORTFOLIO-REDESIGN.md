@@ -1,5 +1,9 @@
 # Shlok Ravi Noval · Portfolio redesign brief
 
+## ShlokOS Phase 1 - current branch
+
+The user's ShlokOS brief supersedes the earlier directions below. Content is frozen at `7c9269e`; existing HTML remains authoritative. Phase 1 implements tokens, self-hosted fonts, custom SVG icons, VFS/process/action foundations and Classic view only. See `README.md` for architecture and verification. Stop for review before Phase 2. No production deployment is part of Phase 1.
+
 ## Current revision · software developer portfolio
 
 This section is the current implementation and takes precedence over the historical workstation brief below. The latest user request replaces the sidebar with a full-width, colorful, scroll-driven portfolio.

@@ -49,20 +49,25 @@
     </script>
     <title>Shlok Noval | Software Developer</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <!-- Local presentation styles -->
-    <link href="css/style.css" rel="stylesheet" />
-    <!-- Homepage scene and typography -->
-    <link href="css/home.css" rel="stylesheet" />
-    <link href="https://fonts.googleapis.com" rel="preconnect" />
-    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap"
-      rel="stylesheet"
-    />
+    <link href="css/tokens.css" rel="stylesheet" />
+    <link href="css/classic.css" rel="stylesheet" />
   </head>
   <body>
-    <div aria-hidden="true" id="system-scene">
-      <div class="scene-fallback"><span>〈</span><i></i><span>〉</span></div>
+    <div class="os-foundation" aria-label="ShlokOS foundation">
+      <span class="wordmark">ShlokOS</span>
+      <span class="phase-label">CLASSIC SESSION</span>
+      <a href="#main" aria-current="page"
+        ><svg aria-hidden="true"><use href="assets/icons.svg#classic" /></svg
+        >Classic view</a
+      >
+      <button
+        type="button"
+        id="theme-preview"
+        hidden
+        aria-label="Use Ink theme"
+      >
+        Ink
+      </button>
     </div>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="masthead">
@@ -914,12 +919,11 @@
         </div>
       </footer>
     </main>
-    <script defer="" src="js/main.js"></script>
+    <script type="module" src="js/os/entry.js"></script>
     <script
       defer=""
       src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"
     ></script>
     <script defer="" src="js/email.js"></script>
-    <script src="js/home.js" type="module"></script>
   </body>
 </html>
