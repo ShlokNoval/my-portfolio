@@ -1,3 +1,4 @@
+import { programs, loadApp, handlerFor } from "../apps/catalog.js";
 import { element, button, icon, containFocus, focusable } from "./ui.js";
 import { createWindowManager } from "../windows/manager.js";
 export function createShell(kernel, { leaveClassic, preferences }) {
@@ -154,50 +155,8 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     current.showModal();
     return { dialog: current, box };
   }
-  function fileList(body, path) {
-    const ul = element("ul", "os-file-list");
-    const list = path === "~" ? vfs.list("~") : vfs.list(path);
-    body.append(element("p", "eyebrow", path), ul);
-    if (path !== "~") ul.append(button("Parent directory", () => open("~")));
-    for (const file of list) {
-      const li = element("li");
-      const b = button(
-        file.name,
-        () => actions.run("open", { path: file.path }),
-        file.type === "pdf"
-          ? "documents"
-          : file.handler === "packages"
-            ? "packages"
-            : "files",
-      );
-      b.append(element("span", "", file.name));
-      b.addEventListener("contextmenu", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        context(
-          [
-            ["Open", () => actions.run("open", { path: file.path })],
-            ["Copy path", () => copyText(file.path)],
-          ],
-          e,
-        );
-      });
-      li.append(b);
-      ul.append(li);
-    }
-  }
-  function copyText(text) {
-    navigator.clipboard
-      ?.writeText(text)
-      .then(() => notify("Copied to clipboard"))
-      .catch(() => notify("Clipboard unavailable"));
-  }
   function synthetic(path) {
-    if (path === "@files/projects")
-      return { path, name: "Files", handler: "files" };
-    if (path === "@terminal")
-      return { path, name: "Terminal", handler: "terminal" };
-    return null;
+    return programs.find((program) => program.path === path) ?? null;
   }
   function open(path, options = {}) {
     const file = vfs.get(path) ?? synthetic(path);
@@ -208,12 +167,21 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     const existing = manager.records().find((r) => r.path === path);
     if (existing) {
       manager.focus(existing.pid, options.updateURL !== false);
+      existing.pendingOptions = options;
+      existing.activate?.(options);
       return existing;
     }
     // Two full readers cannot own nested source nodes at once. Restore the earlier reader first.
     if (file.node && file.type !== "pdf")
       for (const [pid, node] of sourceNodes) {
-        if (node.contains(file.node) || file.node.contains(node)) {
+        const otherPath = manager.records().find((r) => r.pid === pid)?.path;
+        if (
+          node.contains(file.node) ||
+          file.node.contains(node) ||
+          (otherPath &&
+            (path.startsWith(otherPath + "/") ||
+              otherPath.startsWith(path + "/")))
+        ) {
           manager.close(pid, { immediate: true, silent: true });
         }
       }
@@ -224,46 +192,100 @@ export function createShell(kernel, { leaveClassic, preferences }) {
         appLinks.find(([appPath]) => appPath === path)?.[1] ??
         file.name ??
         path,
-      app: file.handler,
+      app: handlerFor(file),
       origin,
       geometry: options.geometry,
       updateURL: options.updateURL !== false,
       render(body, r) {
-        if (path === "@terminal") {
-          body.append(
-            element("p", "eyebrow", "~/projects"),
-            element("p", "", "No command handler loaded."),
-          );
-          body.append(
-            button("Open Files", () => open("@files/projects"), "files"),
-          );
-          return;
-        }
-        if (
-          path === "@files/projects" ||
-          (!file.node && file.type === "directory")
-        ) {
-          fileList(body, path === "@files/projects" ? "~/projects" : path);
-          return;
-        }
-        if (file.type === "pdf") {
-          const link = element("a", "button", file.node.textContent.trim());
-          link.href = file.href;
-          link.download = file.node.download;
-          link.addEventListener("click", () => notify("Download requested"));
-          body.append(link);
-          const frame = element("iframe");
-          frame.title = "Resume PDF";
-          frame.src = file.href + "#view=FitH";
-          body.append(frame);
-          return;
-        }
-        const restore = content.mount(file.node, body);
-        sourceNodes.set(r.pid, file.node);
-        // A requested record inside a disclosure must be readable when mounted on its own.
-        return () => {
-          restore();
+        let closed = false,
+          failed = false;
+        const disposers = [];
+        if (file.node && file.type !== "pdf") sourceNodes.set(r.pid, file.node);
+        body.dataset.appState = "loading";
+        body.append(element("p", "app-note", "Opening app..."));
+        const disposeResources = () => {
+          for (const fn of disposers.splice(0).reverse()) {
+            try {
+              fn();
+            } catch {}
+          }
           sourceNodes.delete(r.pid);
+        };
+        const fail = () => {
+          if (closed || failed) return;
+          failed = true;
+          disposeResources();
+          body.replaceChildren();
+          body.dataset.appState = "error";
+          body.append(
+            element(
+              "p",
+              "",
+              "This app could not open. Your content is available in Classic view.",
+            ),
+            button("Retry app", () => {
+              manager.close(r.pid, { immediate: true, silent: true });
+              open(path, { ...options, retry: Date.now() });
+            }),
+            button("Classic view", () =>
+              actions.run("mode", { value: "classic" }),
+            ),
+          );
+        };
+        const ctx = {
+          kernel,
+          file,
+          body,
+          record: r,
+          manager,
+          options,
+          notify,
+          preferences: () => preferences.read(),
+          cleanup(fn) {
+            if (closed) fn();
+            else disposers.push(fn);
+          },
+          mount(node, target) {
+            const restore = content.mount(node, target);
+            disposers.push(restore);
+          },
+          activate(fn) {
+            r.activate = fn;
+            if (r.pendingOptions) fn(r.pendingOptions);
+          },
+          guard(fn) {
+            return (...args) => {
+              if (closed) return;
+              try {
+                const value = fn(...args);
+                if (value?.catch)
+                  value.catch((e) => notify(e.message || "Action unavailable"));
+                return value;
+              } catch (e) {
+                notify(e.message || "Action unavailable");
+              }
+            };
+          },
+          context,
+          modal(title) {
+            const result = modal(title);
+            disposers.push(() => {
+              if (result.dialog.isConnected) result.dialog.close();
+            });
+            return result;
+          },
+        };
+        loadApp(file, options.retry)
+          .then((app) => {
+            if (closed) return;
+            body.replaceChildren();
+            app.mount(ctx);
+            body.dataset.appState = "ready";
+          })
+          .catch(fail);
+        return () => {
+          closed = true;
+          disposeResources();
         };
       },
     });
@@ -281,14 +303,18 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     let selected = 0;
     const base = [
       { label: "Files", run: () => open("~") },
-      { label: "Terminal in ~/projects", run: () => open("@terminal") },
       ...vfs.all().map((f) => ({
         label: f.name + " · " + f.path,
         run: () => actions.run("open", { path: f.path }),
       })),
       ...actions
         .list()
-        .filter((a) => !["open", "search", "mode"].includes(a.id))
+        .filter(
+          (a) =>
+            !["open", "search", "mode", "process", "motion", "sound"].includes(
+              a.id,
+            ),
+        )
         .map((a) => ({ label: a.label, run: () => actions.run(a.id) })),
     ];
     const score = (text, q) => {
@@ -431,6 +457,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
         ["Open windows", showTasks],
         ["Tile windows", () => manager.tile()],
         ["Switch session", showSessions],
+        ["Settings", () => actions.run("open", { path: "@settings" })],
         ["Switch theme", () => actions.run("theme")],
         ["Keyboard shortcuts", help],
         ["Classic view", () => actions.run("mode", { value: "classic" })],
@@ -673,6 +700,9 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     ["~/experience", "Changelog", "changelog"],
     ["~/documents/resume.pdf", "Documents", "documents"],
     ["~/contact", "Mail", "mail"],
+    ["@terminal", "Terminal", "terminal"],
+    ["@monitor", "System Monitor", "monitor"],
+    ["@settings", "Settings", "settings"],
   ];
   for (const [path, title, glyph] of appLinks) {
     const b = button(title, () => actions.run("open", { path }), glyph);
@@ -900,6 +930,8 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     showPalette,
     showSessions,
     showTasks,
+    help,
+    replayBoot: () => boot(() => launcher.focus()),
     tile: () => manager.tile(),
     switchWorkspace: (value) => manager.switchWorkspace(value),
     destroy() {

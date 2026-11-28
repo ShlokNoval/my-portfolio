@@ -46,7 +46,9 @@ export function createWindowManager({
     const target = r.el.getBoundingClientRect();
     const from = origin?.getBoundingClientRect?.();
     const first =
-      from && !reduced.matches
+      from &&
+      !reduced.matches &&
+      document.documentElement.dataset.motion !== "reduced"
         ? {
             opacity: 0,
             transform: `translate(${from.x - target.x}px,${from.y - target.y}px) scale(${Math.max(0.08, from.width / target.width)},${Math.max(0.08, from.height / target.height)})`,

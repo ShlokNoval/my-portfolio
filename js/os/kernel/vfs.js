@@ -1,10 +1,18 @@
+import { programs } from "../apps/catalog.js";
 export function createVFS(content, root = document) {
   const entries = new Map();
-  function add(path, type, node, chromeName) {
+  function add(path, type, node, chromeName, handlerOverride) {
+    content.prepare(node);
+    const heading = node?.querySelector("h3,h2,h1") ?? node;
+    content.prepare(heading);
+    const tags = [...(node?.querySelectorAll(".tech-stack span") ?? [])];
+    const links = [...(node?.querySelectorAll("a[href]") ?? [])];
+    tags.forEach((tag) => content.prepare(tag));
     const entry = Object.freeze({
       path,
       type,
       handler:
+        handlerOverride ??
         {
           project: "packages",
           pdf: "documents",
@@ -27,20 +35,19 @@ export function createVFS(content, root = document) {
         "reader",
       node,
       get name() {
-        return (
-          chromeName ?? content.text(node?.querySelector("h3,h2,h1") ?? node)
-        );
+        return chromeName ?? content.text(heading);
       },
       get text() {
         return content.text(node);
+      },
+      get links() {
+        return [...links];
       },
       get href() {
         return node?.getAttribute("href") ?? null;
       },
       get tags() {
-        return [...(node?.querySelectorAll(".tech-stack span") ?? [])].map(
-          (n) => content.text(n),
-        );
+        return tags.map((n) => content.text(n));
       },
     });
     entries.set(path, entry);
@@ -87,9 +94,12 @@ export function createVFS(content, root = document) {
     "resume.pdf",
   );
   add("~/footer", "section", root.querySelector("footer"));
+  for (const program of programs)
+    add(program.path, "application", null, program.name, program.handler);
   function resolve(path, cwd = "~") {
     if (typeof path !== "string" || !path.trim())
       throw new Error("A file path is required");
+    if (path.startsWith("@")) return path;
     const parts = (path.startsWith("~") ? path : `${cwd}/${path}`).split("/");
     const result = [];
     for (const part of parts) {
@@ -108,7 +118,9 @@ export function createVFS(content, root = document) {
     list(path = "~") {
       const parent = resolve(path);
       return [...entries.values()].filter(
-        (e) => e.path.slice(0, e.path.lastIndexOf("/")) === parent,
+        (e) =>
+          e.path.slice(0, e.path.lastIndexOf("/")) === parent ||
+          (parent === "~" && e.type === "application"),
       );
     },
     all() {

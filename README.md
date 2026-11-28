@@ -1,62 +1,81 @@
-# ShlokOS - Phase 2 shell and window manager
+# ShlokOS - Phase 3 apps
 
-Static HTML, CSS and native JavaScript modules. No framework, build step or new runtime package. This branch includes Phases 1 and 2. Dedicated app implementations remain Phase 3; the shared graph remains Phase 4; the phone shell and final accessibility/performance pass remain Phase 5. Stop for review after Phase 2.
+A static portfolio enhanced with an original desktop shell. HTML, CSS, native ES modules and the already-vendored Three.js; no framework migration or new runtime package. Phases 1-3 are implemented. Stop for review before Phase 4. The graph/scroll intro and final phone/accessibility/performance work are still later phases.
 
 ## Run and review
 
-From the repository root run `python -m http.server 8001 --bind 127.0.0.1`, then open http://127.0.0.1:8001/ . Use HTTP rather than opening the HTML file directly because ES modules require a server. The default page opens ShlokOS. Use `?view=classic` to load Classic directly. The Ink/Paper button exercises the shared theme action. With JavaScript disabled, content/navigation/downloads remain available, and the contact section provides its existing email link.
+From this directory run `python -m http.server 8001 --bind 127.0.0.1`, then visit http://127.0.0.1:8001/ . Use HTTP, not a local `file:` URL. Classic is available from every screen and directly at `/?view=classic`.
 
-Review the full content in its original order, both themes, résumé download, disclosures and contact form. Avoid sending a real message just to inspect the form. The desktop supports boot/session selection, floating windows, four workspaces, launcher search, source-backed content readers, and an always-available Classic switch. The Developer session opens Files and Terminal containers; the terminal intentionally reports that its command handler is not loaded until Phase 3.
+Choose Developer to open Files and Terminal, or Recruiter for Documents and Packages. Ctrl/Cmd+K opens the launcher. The rail and System menu expose the apps, workspaces, settings and window controls. The window menu supports snapping; Ctrl+Alt+T toggles tiling. F6 exits window focus to the shell. The complete shortcut list is in Settings.
 
-## Single source of truth
+## Content contract
 
-`index.html` remains the only authored portfolio content. The VFS derives names, text, stack tags, links and file identity from existing DOM nodes. There is no JSON copy of the portfolio. Original image/PDF bytes and metadata are preserved. Baseline: commit `7c9269e`.
+`index.html` is the only authored portfolio content, frozen against commit `7c9269e`. The HTML retains all descriptions, dates, original order, URLs, metadata and fields. Original portrait, favicon and résumé bytes are unchanged. No JSON content mirror is maintained.
 
-`content.mount(node, target)` temporarily reparents an original node with a location marker; `restore`/`restoreAll` return it to its exact position. Nested/overlapping mounts are rejected. Future overview apps must derive their navigation from VFS references instead of mounting a parent collection concurrently with a child detail. Contact always has one live form instance. Apps must restore leased content before destroying their containers, including on errors.
+The VFS indexes references to the original nodes and their text nodes. Built-in application entries (such as `@terminal` and `@settings`) come from the app catalog and are reachable from Files, the launcher, deep links and terminal `open`. Parent reads stay complete when a child is mounted in another app, and OS chrome never contaminates search/terminal content. Readers temporarily move original nodes with restoration markers. Overlapping source ownership is rejected/resolved before mounting. Switching to Classic restores every node, attribute and temporary link label. Contact always has one live form instance and retains drafts across mode switches. Drafts are never written to storage.
 
-## Modules
+Packages uses `Source` as OS chrome for existing repository actions, restoring the exact original label in Classic. There are no invented Run/demo links. Filters change visibility without reordering source entries. All secondary labels, lists and previews derive from the VFS, never independently authored copies.
 
-- `css/tokens.css`: Paper/Ink palette, local fonts, spacing, radius and motion tokens.
-- `css/classic.css`: semantic, responsive Classic presentation. The earlier CSS and scene files remain in Git but are not loaded by Phase 1.
-- `assets/icons.svg`: original 24px symbols, consistent 1.5px stroke.
-- `assets/fonts`: IBM Plex Mono, Instrument Sans and Instrument Serif from the official Google Fonts repository, with OFL licenses. No remote font requests.
-- `js/os/kernel/content.js`: source references and reversible mounting.
-- `js/os/kernel/vfs.js`: path lookup, relative resolution, ordered listing/search, derived metadata and handler IDs.
-- `js/os/kernel/processes.js`: monotonically allocated PIDs; running/minimized/killed lifecycle; single live process per file; focus, workspace membership and subscriptions. No windows are opened in Classic mode.
-- `js/os/kernel/actions.js`: one registry with duplicate/unknown-action guards.
-- `js/os/kernel/storage.js`: versioned preferences; safely degrades if storage is blocked or malformed. Contact drafts are not persisted.
-- `js/os/entry.js`: exported `kernel`, shared open/search/theme/mode/copy/download actions, Classic navigation and legacy-fragment handling. The mode action owns reversible OS/Classic switching.
-- `js/email.js`: existing EmailJS validation, sending, duplicate prevention, failure/retry and success behavior, unchanged.
+## Architecture
 
-## Extend later
+- `css/tokens.css`: Ink/Paper palette, typography, spacing and motion tokens. Local IBM Plex Mono, Instrument Sans and Instrument Serif fonts retain their OFL licenses.
+- `css/classic.css`, `css/os.css`, `css/apps.css`: Classic presentation, shell/window layout, and app presentation.
+- `assets/icons.svg`: original 24px glyphs with a consistent 1.5px stroke.
+- `js/os/kernel/`: content ownership, VFS, process lifecycle, action registry, guarded preference storage, and real browser metrics.
+- `js/os/entry.js`: shared open/search/theme/mode/copy/download/process/preferences actions and progressive enhancement. Browser reduced-motion preference takes precedence; sound is off by default and uses an optional short Web Audio click after interaction.
+- `js/os/shell/`: boot, sessions, app rail, real clock, fuzzy launcher, context menus, task overview, desktop shortcuts, history and persistence.
+- `js/os/windows/`: drag, eight-edge resize, focus, minimize/maximize/close, half/quarter snap, tiling, four workspaces, keyboard controls and viewport clamping.
+- `js/os/apps/catalog.js`: allowlisted, lazy app loaders. App scopes own cleanup, source leases and event handlers. Import/mount failure restores content and exposes Retry/Classic; retry requests a fresh module URL. Closing an app while loading cancels mounting.
+- `js/email.js`: existing EmailJS integration, unchanged. Native validation, one pending send, duplicate prevention, failure draft retention, retry and success-only reset remain.
 
-Add portfolio content in HTML once. New `.project-detail[id]` nodes are automatically indexed under `~/projects/<id-without-project-prefix>`. Skill groups and record entries preserve source order and use stable positional paths for this frozen baseline. Other file types belong in the VFS adapter. Do not hand-copy content into app modules.
+Persistent state is versioned, guarded localStorage containing preferences/layout/session/icon positions only. Blocked storage falls back to memory. `#os?file=~%2Fprojects%2Fannada&workspace=1` opens that VFS file on workspace 2. Existing section fragments and Classic navigation continue to work.
 
-Add a future app as an ES module in `js/os/apps/`, bind its handler ID through the shared open action, and use `processes.open` for instance identity. Add actions once to the registry, then let UI, terminal and shortcuts invoke them. Do not add independent navigation or submission paths to each app. Window positioning, layout persistence, URL-based OS routing and keyboard management are implemented in the Phase 2 shell/window-manager modules.
+## Apps
 
-## Verification
+| App | Implemented behavior |
+| --- | --- |
+| Files | VFS tree, breadcrumbs, back/forward/up, list/grid, selection, keyboard navigation, Space quick look, context actions |
+| Terminal | `help`, `ls`, `cd`, `pwd`, `cat`, `tree`, `open`, `grep`, `find`, `whoami`, `neofetch`, `history`, `clear`, `theme`, `contact`, `resume`, `echo`, `man`; quoting, completion, command history, safe/copyable output and real links |
+| Packages | Original project list/details, text and exact-tag filters, keyboard-operable stack tags, existing Source actions |
+| Modules | Original skill categories and entries, category navigation and direct VFS readers |
+| Changelog | Original experience, awards/leadership and education, with original order and native disclosures |
+| Documents | Same résumé in an inline viewer, open-in-tab fallback and download |
+| Mail | Original form and endpoint, original profile/contact links in Network, copy email, notification only after actual SDK success |
+| System Monitor | Sampled frame rate, page uptime, viewport/DPR, language, preferences, browser-reported heap/network values when exposed, live process list and End process |
+| Settings | Theme, system/reduced motion, optional sound, replay boot, session switching, shortcut reference and Classic mode |
 
-`tests/phase1.cjs` uses Playwright as a development-only external test dependency; it is not shipped or imported by the website. With Playwright available to Node (via an existing installation or `NODE_PATH`), run `node tests/phase1.cjs`. The test starts/stops its own local static server. It defaults to installed Edge; set `BROWSER_CHANNEL` for another installed Chromium channel. Set `SCREENSHOT_DIR` to an existing directory to save review images.
+The terminal is a read-only VFS interface, not an arbitrary JavaScript or operating-system shell. Unsupported commands offer help; it does not execute user code. System Monitor displays unavailable values honestly, and pauses frame sampling while hidden or covered by an active maximized window. Boot reports WebGL as not initialized because the shared 3D scene is Phase 4.
 
-Checks cover ordered static text, all content links/IDs/metadata, original image/PDF bytes, 1440/820/390/320px layouts, VFS lookup and search, handler mapping, process lifecycle, reversible mounting with draft retention, shared actions, résumé download, legacy fragments, no-JavaScript content, blocked external CDNs/storage, reduced motion and 720px reflow. Contact states use a simulated EmailJS SDK; no email is sent. Live email delivery is unverified. Full OS accessibility and Lighthouse targets remain Phase 5 acceptance work.
+## Add an app or file
 
-## Phase 2 behavior
+Add portfolio content to HTML once. Existing project IDs, skill categories and record selectors generate VFS entries; extend `vfs.js` only for a new content shape. Preserve existing IDs and order. Never hand-copy portfolio prose into app code.
 
-- `js/os/shell/shell.js` owns the rail, real clock, boot/session picker, launcher, context menus, desktop shortcuts and task overview. Boot is at most two seconds and is skipped by a key/click. Deep links bypass it. No GPU probe is performed: boot truthfully reports WebGL as not initialized until the later scene phase.
-- `js/os/windows/manager.js` owns focus stacking, PID-backed windows, pointer drag, eight resize edges/corners, minimize, maximize/restore, close, half/quarter snapping, tiling toggle and workspace assignment. Window/tab focus is contained with F6 as the explicit exit to the shell. Dialogs use native modal semantics and Escape.
-- `js/os/shell/ui.js` shares DOM/icon/focus helpers. `css/os.css` styles shell chrome using the Phase 1 tokens. No new runtime dependency.
-- `#os?file=~%2Fprojects%2Fannada&workspace=1` opens that VFS file in workspace 2. Browser history opens the focused file. Existing valid section fragments resolve to their OS readers; Classic retains native fragments.
-- Layout, session, theme and shortcut coordinates share versioned guarded localStorage. Contact fields are never persisted to storage. Reload restores saved windows, clamps their geometry, and focuses the URL target. Blocked storage uses in-memory state.
-- Full-content readers lease original source nodes. Opening a nested item restores/closes a reader that owns its ancestor first; the portfolio itself is never cloned. Switching to Classic restores every leased node before removing shell containers, preserving live form drafts. The résumé uses an inline PDF frame plus a download action referencing the same original file.
-- Generic Files lists and full-content reader adapters make existing content reachable now. They are not the finished Phase 3 Files/Packages/Modules/Changelog/Mail applications. No fake app functions, synthetic metrics, sounds or background 3D were added.
-- System menu includes session switching, theme, tiling, open windows, shortcuts and Classic view. Settings as a dedicated app, a command-capable terminal, full file navigation, fuzzy command refinements, graph/intro, depth overview, and phone gestures are later phases.
+For an app, add an ES module exporting `mount(ctx)` under `js/os/apps`, register its loader/handler in `catalog.js`, and expose its action through the shared registry. Use `ctx.mount` for original content, `ctx.cleanup` for resources, and `ctx.guard` for interaction callbacks. Do not retain duplicated forms or portfolio data. Window/process identity is managed by the shell.
 
-## Phase 2 review and verification
+## Verification and feature parity
 
-Run `node tests/phase2.cjs` with the same external Playwright setup as Phase 1. It starts its own static server. `node tests/phase1.cjs` now checks Classic at `?view=classic` and still verifies the original frozen baseline.
+Playwright is a development-only external test dependency, not shipped by the website. With it available to Node (an existing installation or `NODE_PATH`), run:
 
-Phase 2 checks cover detected boot values and skip, recruiter layout, drag/resize/maximize/minimize/close, snap, workspace movement, one-instance behavior, launcher, persisted multi-window restore, deep links, source-ownership conflicts, contact draft retention across mode switches, simulated failure/retry/success, PDF download, keyboard escape, saved desktop positions, blocked storage, and viewport changes at 1440/820/390/320px. Live email delivery remains unverified.
+```
+node tests/phase1.cjs
+node tests/phase2.cjs
+node tests/phase3.cjs
+```
 
-Review recruiter and guest sessions, move and snap windows, use Ctrl/Cmd+K, switch workspaces, return to Classic, and inspect that content remains intact. Terminal commands and polished apps are deliberately deferred to Phase 3. Basic narrow-screen clamping is present; the requested phone-style shell belongs to Phase 5.
+Each suite starts/stops its own local HTTP server. It defaults to installed Edge; use `BROWSER_CHANNEL` for another installed Chromium channel. Phase 1 optionally writes screenshots to an existing `SCREENSHOT_DIR`.
 
-Nothing is deployed by this phase. Stop for review before Phase 3.
+| Original feature | Evidence |
+| --- | --- |
+| All portfolio copy, order, fields, links, IDs and metadata | Phase 1 static parity; Phase 3 live Classic restoration after all apps |
+| Color portrait, favicon and résumé | Phase 1 exact byte comparison |
+| Five project URLs, GitHub collection, research/freelance links, social/email/phone links | Exact destination parity; app Source and Network checks |
+| Résumé opening/download | Phase 2 and 3 browser download events; Phase 3 viewer target/fallback |
+| Awards and leadership | All 19 awards, seven leadership entries and disclosures verified |
+| Contact validation and sending states | Native validation plus simulated SDK: pending, duplicate prevention, unavailable SDK, rejection, retry, success, reset and draft preservation |
+| Navigation, deep links and saved layouts | Phase 2 window/history/workspace tests; Phase 3 app navigation |
+| No JS, blocked storage/CDNs, reduced motion and resize | Phase 1/2 fallback tests; Phase 3 narrow app layouts and system-preference override |
+| App failures | Phase 3 failed module load, source restoration, successful retry and Classic escape |
+
+The suites passed at desktop/tablet/phone sizes, including 320px, without JavaScript exceptions in normal flows. Visual checks covered desktop Files, Terminal and Packages plus mobile Files and Settings. Live email delivery is unverified: tests deliberately simulate EmailJS and send no real message. Final Lighthouse targets and the dedicated phone shell remain Phase 5 work.
+
+No production deployment is part of Phase 3. Review the apps before Phase 4.

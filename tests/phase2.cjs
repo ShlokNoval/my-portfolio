@@ -70,7 +70,17 @@ const server = http.createServer((req, res) => {
     assert.match(await p.locator(".os-boot-log").innerText(), /1440 × 1000/);
     await p.keyboard.press("Space");
     await p.getByRole("button", { name: "Recruiter", exact: true }).click();
-    await p.waitForTimeout(250);
+    await p.waitForSelector(
+      '.os-window[data-path="~/projects"] .os-window-body[data-app-state="ready"]',
+    );
+    await p.waitForSelector(".os-window iframe");
+    await p.evaluate(() =>
+      Promise.all(
+        [...document.querySelectorAll(".os-window")].flatMap((n) =>
+          n.getAnimations().map((a) => a.finished.catch(() => {})),
+        ),
+      ),
+    );
     assert.equal(await p.locator(".os-window").count(), 2);
     const tiled = await p.locator(".os-window").first().boundingBox();
     await action(p, "tile");

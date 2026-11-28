@@ -1,15 +1,26 @@
 // All content is read from the existing static document. No portfolio copy lives here.
 export function createContentSource(root = document) {
   const leases = new Map();
+  const textNodes = new WeakMap();
   const get = (id) => root.getElementById(id);
   return Object.freeze({
     get,
+    prepare(node) {
+      if (!node || textNodes.has(node)) return;
+      const walker = root.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+      const refs = [];
+      while (walker.nextNode()) refs.push(walker.currentNode);
+      textNodes.set(node, refs);
+    },
     text(node) {
       if (!node) return "";
-      const walker = root.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-      const parts = [];
-      while (walker.nextNode()) parts.push(walker.currentNode.textContent);
-      return parts.join(" ").replace(/\s+/g, " ").trim();
+      this.prepare(node);
+      return textNodes
+        .get(node)
+        .map((n) => n.textContent)
+        .join(" ")
+        .replace(/\s+/g, " ")
+        .trim();
     },
     mount(node, target) {
       if (!node || !target || leases.has(node))

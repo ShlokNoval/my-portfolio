@@ -557,3 +557,7 @@ html[data-mode="os"] body > main {
     width: 40px;
   }
 }
+
+html[data-motion="reduced"] .os-boot-progress {
+  animation: none;
+}

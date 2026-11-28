@@ -1,5 +1,9 @@
 # Shlok Ravi Noval · Portfolio redesign brief
 
+## ShlokOS Phase 3 - current branch
+
+Phase 3 implements the lazy-loaded apps over the existing VFS and shared actions. Content remains frozen at `7c9269e`; the original HTML and asset files remain authoritative. See README and `tests/phase3.cjs` for app behavior and feature-parity evidence. Stop for review before Phase 4. No production push is part of this phase.
+
 ## ShlokOS Phase 2 - current branch
 
 Phase 2 adds the shell/window manager on the frozen Phase 1 content source. The latest user instruction explicitly requires stopping after Phase 2 for review; do not continue through all remaining phases automatically. See README for implemented behavior, tests and deferred app/mobile/3D work. No production deployment is authorized for this phase.

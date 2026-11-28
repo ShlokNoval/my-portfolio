@@ -38,7 +38,8 @@ function openClassic(path) {
 actions.register({
   id: "open",
   label: "Open file",
-  run: ({ path }) => (shell ? shell.open(path) : openClassic(path)),
+  run: ({ path, ...options }) =>
+    shell ? shell.open(path, options) : openClassic(path),
 });
 actions.register({
   id: "search",
@@ -55,6 +56,7 @@ actions.register({
     document.documentElement.dataset.theme = theme;
     storage.write({ ...storage.read(), theme });
     updateThemeButton();
+    window.dispatchEvent(new Event("os-preferences"));
     return theme;
   },
 });
@@ -128,19 +130,113 @@ actions.register({
 actions.register({
   id: "copy",
   label: "Copy email",
-  run: async () => {
-    const email = document
-      .querySelector('a[href^="mailto:"]')
-      .getAttribute("href")
-      .slice(7);
+  run: async ({ path, text } = {}) => {
+    const value =
+      typeof text === "string"
+        ? text
+        : path
+          ? vfs.get(path)?.path
+          : document
+              .querySelector('a[href^="mailto:"]')
+              .getAttribute("href")
+              .slice(7);
+    if (typeof value !== "string") throw new Error("File not found");
     if (!navigator.clipboard?.writeText)
-      throw new Error(
-        "Clipboard unavailable; select the email link to copy it",
-      );
-    await navigator.clipboard.writeText(email);
-    shell?.notify("Email copied");
-    return email;
+      throw new Error("Clipboard unavailable; select the text to copy it");
+    await navigator.clipboard.writeText(value);
+    shell?.notify(
+      path
+        ? "Path copied"
+        : typeof text === "string"
+          ? "Output copied"
+          : "Email copied",
+    );
+    return value;
   },
+});
+actions.register({
+  id: "process",
+  label: "End process",
+  run: ({ pid, operation = "kill" }) => {
+    if (!shell) throw new Error("Desktop is unavailable");
+    const names = { kill: "close", focus: "focus", minimize: "minimize" };
+    if (!names[operation]) throw new Error("Unknown process action");
+    if (!processes.list().some((p) => p.pid === pid))
+      throw new Error("Process is not running");
+    shell.manager[names[operation]](pid);
+  },
+});
+actions.register({
+  id: "shortcuts",
+  label: "Keyboard shortcuts",
+  run: () => shell?.help(),
+});
+actions.register({
+  id: "intro",
+  label: "Replay boot",
+  run: () => shell?.replayBoot(),
+});
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+function applyMotion() {
+  document.documentElement.dataset.motion =
+    reduced.matches || storage.read().motion === "reduced"
+      ? "reduced"
+      : "standard";
+}
+reduced.addEventListener("change", applyMotion);
+applyMotion();
+actions.register({
+  id: "motion",
+  label: "Motion preference",
+  run: ({ value = "system" } = {}) => {
+    if (!["system", "reduced"].includes(value))
+      throw new Error("Unknown motion preference");
+    storage.write({ ...storage.read(), motion: value });
+    applyMotion();
+    window.dispatchEvent(new Event("os-preferences"));
+    return value;
+  },
+});
+actions.register({
+  id: "sound",
+  label: "Sound preference",
+  run: ({ value = "off" } = {}) => {
+    if (!["off", "on"].includes(value))
+      throw new Error("Unknown sound preference");
+    storage.write({ ...storage.read(), sound: value });
+    window.dispatchEvent(new Event("os-preferences"));
+    return value;
+  },
+});
+let audio = null;
+document.addEventListener("click", async (event) => {
+  if (
+    !event.isTrusted ||
+    storage.read().sound !== "on" ||
+    !event.target.closest("button") ||
+    document.documentElement.dataset.mode !== "os"
+  )
+    return;
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)();
+    await audio.resume();
+    const oscillator = audio.createOscillator(),
+      gain = audio.createGain();
+    oscillator.frequency.value = 520;
+    gain.gain.setValueAtTime(0.018, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.035);
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.04);
+    oscillator.onended = () => {
+      oscillator.disconnect();
+      gain.disconnect();
+    };
+  } catch {}
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) audio?.suspend().catch(() => {});
 });
 actions.register({
   id: "download",
