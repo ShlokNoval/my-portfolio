@@ -1,5 +1,9 @@
 # Shlok Ravi Noval · Portfolio redesign brief
 
+## ShlokOS Phase 2 - current branch
+
+Phase 2 adds the shell/window manager on the frozen Phase 1 content source. The latest user instruction explicitly requires stopping after Phase 2 for review; do not continue through all remaining phases automatically. See README for implemented behavior, tests and deferred app/mobile/3D work. No production deployment is authorized for this phase.
+
 ## ShlokOS Phase 1 - current branch
 
 The user's ShlokOS brief supersedes the earlier directions below. Content is frozen at `7c9269e`; existing HTML remains authoritative. Phase 1 implements tokens, self-hosted fonts, custom SVG icons, VFS/process/action foundations and Classic view only. See `README.md` for architecture and verification. Stop for review before Phase 2. No production deployment is part of Phase 1.

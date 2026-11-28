@@ -9,6 +9,8 @@ const vfs = createVFS(content);
 const processes = createProcessManager();
 const actions = createActionRegistry();
 const storage = createStorage();
+let shell = null;
+let modeRevision = 0;
 let theme = storage.read().theme === "ink" ? "ink" : "paper";
 document.documentElement.dataset.theme = theme;
 function reveal(node) {
@@ -36,7 +38,7 @@ function openClassic(path) {
 actions.register({
   id: "open",
   label: "Open file",
-  run: ({ path }) => openClassic(path),
+  run: ({ path }) => (shell ? shell.open(path) : openClassic(path)),
 });
 actions.register({
   id: "search",
@@ -51,21 +53,77 @@ actions.register({
     if (!["ink", "paper"].includes(next)) throw new Error("Unknown theme");
     theme = next;
     document.documentElement.dataset.theme = theme;
-    storage.write({ theme });
+    storage.write({ ...storage.read(), theme });
     updateThemeButton();
     return theme;
   },
 });
+async function setMode(value, { startup = false } = {}) {
+  if (!["classic", "os"].includes(value)) throw new Error("Unknown view mode");
+  const revision = ++modeRevision;
+  if (value === "classic") {
+    shell?.destroy();
+    shell = null;
+    content.restoreAll();
+    document.documentElement.dataset.mode = "classic";
+    const url = new URL(location.href);
+    url.searchParams.set("view", "classic");
+    if (url.hash.startsWith("#os?")) url.hash = "main";
+    history.replaceState(null, "", url);
+    document.getElementById("classic-os-entry").focus();
+    return value;
+  }
+  if (shell) return value;
+  try {
+    const { createShell } = await import("./shell/shell.js");
+    if (revision !== modeRevision) return;
+    document.documentElement.dataset.mode = "os";
+    if (!startup) {
+      const url = new URL(location.href);
+      url.searchParams.delete("view");
+      url.hash = "";
+      history.replaceState(null, "", url);
+    }
+    shell = createShell(kernel, { preferences: storage });
+    return value;
+  } catch (error) {
+    content.restoreAll();
+    document.getElementById("os-root")?.remove();
+    document.documentElement.dataset.mode = "classic";
+    document.getElementById("os-start-status").textContent =
+      "The desktop could not start. Classic view is available.";
+    return "classic";
+  }
+}
 actions.register({
   id: "mode",
   label: "Classic view",
-  run: ({ value = "classic" }) => {
-    if (value !== "classic")
-      throw new Error("OS mode is not available in Phase 1");
-    content.restoreAll();
-    document.documentElement.dataset.mode = "classic";
-    return value;
-  },
+  run: ({ value = "classic" }) => setMode(value),
+});
+actions.register({
+  id: "launcher",
+  label: "Open launcher",
+  run: () => shell?.showPalette(),
+});
+actions.register({
+  id: "session",
+  label: "Switch session",
+  run: () => shell?.showSessions(),
+});
+actions.register({
+  id: "tasks",
+  label: "Open windows",
+  run: () => shell?.showTasks(),
+});
+actions.register({
+  id: "tile",
+  label: "Tile windows",
+  run: () => shell?.tile(),
+});
+actions.register({
+  id: "workspace",
+  label: "Next workspace",
+  run: () => shell?.switchWorkspace(shell.manager.workspace + 1),
 });
 actions.register({
   id: "copy",
@@ -80,6 +138,7 @@ actions.register({
         "Clipboard unavailable; select the email link to copy it",
       );
     await navigator.clipboard.writeText(email);
+    shell?.notify("Email copied");
     return email;
   },
 });
@@ -88,12 +147,14 @@ actions.register({
   label: "Download resume",
   run: () => {
     vfs.get("~/documents/resume.pdf").node.click();
+    shell?.notify("Download requested");
     return "Download requested";
   },
 });
 // Public module interface for later shell/apps; it contains references, not duplicated content.
 export const kernel = Object.freeze({ content, vfs, processes, actions });
 function resolveFragment() {
+  if (shell || location.hash.startsWith("#os?")) return;
   let id;
   try {
     id = decodeURIComponent(location.hash.slice(1));
@@ -108,7 +169,6 @@ function resolveFragment() {
   if (target) reveal(target);
 }
 window.addEventListener("hashchange", resolveFragment);
-resolveFragment();
 
 const themeButton = document.getElementById("theme-preview");
 function updateThemeButton() {
@@ -120,3 +180,10 @@ function updateThemeButton() {
 themeButton.hidden = false;
 updateThemeButton();
 themeButton.addEventListener("click", () => actions.run("theme"));
+
+const osButton = document.getElementById("classic-os-entry");
+osButton.hidden = false;
+osButton.addEventListener("click", () => actions.run("mode", { value: "os" }));
+if (new URL(location.href).searchParams.get("view") === "classic")
+  resolveFragment();
+else setMode("os", { startup: true });

@@ -51,11 +51,15 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <link href="css/tokens.css" rel="stylesheet" />
     <link href="css/classic.css" rel="stylesheet" />
+    <link href="css/os.css" rel="stylesheet" />
   </head>
   <body>
     <div class="os-foundation" aria-label="ShlokOS foundation">
       <span class="wordmark">ShlokOS</span>
       <span class="phase-label">CLASSIC SESSION</span>
+      <button type="button" class="os-button" id="classic-os-entry" hidden>
+        Open desktop
+      </button>
       <a href="#main" aria-current="page"
         ><svg aria-hidden="true"><use href="assets/icons.svg#classic" /></svg
         >Classic view</a
@@ -69,6 +73,7 @@
         Ink
       </button>
     </div>
+    <p id="os-start-status" role="status"></p>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="masthead">
       <a aria-label="Shlok Noval, home" class="identity" href="#home"

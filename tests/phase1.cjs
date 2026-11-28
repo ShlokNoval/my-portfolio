@@ -44,7 +44,7 @@ const server = http.createServer((req, res) => {
 });
 (async () => {
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
-  const url = "http://127.0.0.1:" + server.address().port + "/";
+  const url = "http://127.0.0.1:" + server.address().port + "/?view=classic";
   const browser = await chromium.launch({
     channel: process.env.BROWSER_CHANNEL || "msedge",
     headless: true,
@@ -255,7 +255,7 @@ const server = http.createServer((req, res) => {
         fields: ["name", "email", "message"],
       });
       await p.goto(url + "#project-retired");
-      await p.waitForURL("**/#projects");
+      await p.waitForURL("**#projects");
       const download = p.waitForEvent("download");
       await p.locator("a[download]").click();
       assert.equal(
