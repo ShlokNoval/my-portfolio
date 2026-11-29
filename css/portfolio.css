@@ -1884,3 +1884,289 @@ html[data-motion="reduced"] .os-power-layers span {
   min-height: 44px;
   background: var(--surface);
 }
+
+/* Pass 1 changes apply only inside ShlokOS, never to the Classic document. */
+#os-root {
+  --rail-width: 192px;
+}
+#os-root[data-rail-compact="true"] {
+  --rail-width: 112px;
+}
+#os-root .os-rail {
+  width: var(--rail-width);
+  gap: 2px;
+  padding: 8px;
+}
+#os-root .os-desktop {
+  left: var(--rail-width);
+}
+#os-root .os-rail .os-button {
+  width: 100%;
+  min-height: 40px;
+  justify-content: flex-start;
+  text-align: left;
+  padding: 7px 10px;
+  font-size: 13px;
+  flex-shrink: 0;
+}
+#os-root .os-rail .os-button[data-running="true"]::before {
+  content: none;
+}
+#os-root .os-rail .os-button[data-running="true"]::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--muted);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+#os-root .os-rail .os-button[data-selected="true"] {
+  border-left: 3px solid var(--signal);
+  font-weight: 700;
+  background: var(--raised);
+}
+#os-root .os-rail hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--hairline);
+  margin: 5px 0;
+}
+#os-root[data-rail-compact="true"] .os-rail .os-button {
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  justify-content: center;
+  text-align: center;
+}
+#os-root[data-rail-compact="true"] .os-rail .os-button::after {
+  position: absolute;
+  right: 5px;
+  top: 10px;
+}
+#os-root .os-window-body {
+  font: 15px/1.5 var(--font-reading);
+}
+#os-root .terminal-app {
+  font: 15px/1.5 var(--font-chrome);
+}
+#os-root .os-window-title {
+  font-size: 14px;
+}
+#os-root .home-app {
+  padding: 18px 22px;
+}
+#os-root .home-eyebrow {
+  font: 11px var(--font-chrome);
+  margin: 0 0 8px;
+}
+#os-root .home-heading {
+  font: 500 clamp(24px, 2.6vw, 36px)/1.08 var(--font-reading);
+  margin: 0 0 10px;
+}
+#os-root .home-summary {
+  margin: 0 0 8px;
+  max-width: 70ch;
+}
+#os-root .home-study-line,
+#os-root .home-current {
+  margin: 4px 0;
+  font-size: 15px;
+}
+#os-root .home-proof {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+#os-root .home-proof span {
+  border: 1px solid var(--hairline);
+  padding: 5px 9px;
+  font-size: 15px;
+}
+#os-root .home-primary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+#os-root .home-primary .os-button {
+  background: var(--signal);
+  color: var(--ink-bg);
+  font: 600 16px var(--font-reading);
+  min-height: 48px;
+}
+#os-root .home-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+#os-root .home-tiles .os-button {
+  border: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font: 500 15px var(--font-reading);
+  min-height: 54px;
+}
+#os-root .home-tiles small {
+  font: 12px var(--font-chrome);
+  color: var(--muted);
+}
+#os-root .home-links {
+  display: flex;
+  gap: 18px;
+  margin: 12px 0 6px;
+}
+#os-root .home-availability {
+  font-size: 15px;
+  margin: 4px 0;
+}
+#os-root .home-app .app-note {
+  margin: 6px 0;
+  font: 12px var(--font-chrome);
+}
+#os-root .terminal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 0;
+}
+#os-root .terminal-chips .os-button {
+  border: 1px solid var(--hairline);
+}
+#os-root .terminal-prompt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#os-root .terminal-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+#os-root .terminal-input-wrap input {
+  width: 100%;
+  background: transparent;
+  position: relative;
+  font: 15px var(--font-chrome);
+  padding: 10px 8px;
+}
+#os-root .terminal-ghost {
+  position: absolute;
+  top: 11px;
+  left: 9px;
+  color: var(--muted);
+  font: 15px var(--font-chrome);
+  pointer-events: none;
+  white-space: pre;
+}
+#os-root .terminal-link {
+  display: block;
+  margin: 8px 0;
+}
+#os-root .featured-wins {
+  border: 1px solid var(--hairline);
+  padding: 12px;
+  margin: 12px 0;
+}
+#os-root .featured-wins summary {
+  min-height: 40px;
+  font-size: 16px;
+}
+#os-root .os-strip .os-button {
+  flex-shrink: 0;
+}
+@media (max-width: 760px), (pointer: coarse) {
+  #os-root .os-desktop {
+    left: 0;
+    bottom: 72px;
+  }
+  #os-root .os-mobile-dock {
+    height: 72px;
+    padding: 4px 2px calc(4px + env(safe-area-inset-bottom));
+  }
+  #os-root .os-mobile-dock .os-button {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    width: 20%;
+    font-size: 10px;
+    padding: 3px 0;
+    min-width: 0;
+  }
+  #os-root .os-mobile-dock [aria-current="page"] {
+    border-bottom: 3px solid var(--signal);
+    font-weight: bold;
+  }
+  #os-root .os-strip {
+    gap: 0;
+    padding: 0 3px;
+  }
+  #os-root .os-strip .os-logo {
+    font-size: 18px;
+    margin-right: auto;
+    padding: 6px 2px;
+  }
+  #os-root .os-strip .os-button {
+    font-size: 10px;
+    padding: 6px 4px;
+    min-width: 0;
+  }
+  #os-root .os-strip .os-button[aria-label="Resume"] svg {
+    width: 15px;
+  }
+  #os-root .os-strip .os-button[aria-label="System menu"] {
+    width: 38px;
+  }
+  #os-root .home-app {
+    padding: 16px 12px;
+  }
+  #os-root .home-tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #os-root .home-heading {
+    font-size: 27px;
+  }
+  #os-root .terminal-prompt {
+    flex-wrap: wrap;
+  }
+  #os-root .terminal-prompt > label {
+    width: 100%;
+  }
+  #os-root .terminal-input-wrap {
+    min-width: 140px;
+  }
+}
+
+#os-root .os-window-header .os-button {
+  width: auto;
+  gap: 4px;
+  padding: 4px 6px;
+}
+#os-root .os-window-header .os-button svg {
+  width: 16px;
+}
+#os-root .window-control-label {
+  font: 11px var(--font-chrome);
+}
+@media (max-width: 760px), (pointer: coarse) {
+  #os-root .os-strip .os-button {
+    font-size: 12px;
+  }
+  #os-root .os-strip .os-button.os-logo {
+    font-size: 20px;
+  }
+  #os-root .os-window-header .os-button {
+    width: auto;
+    min-width: 64px;
+  }
+}
+@media (max-width: 360px) {
+  #os-root .os-strip .os-button {
+    font-size: 10px;
+  }
+  #os-root .os-strip .os-button.os-logo {
+    font-size: 18px;
+  }
+}

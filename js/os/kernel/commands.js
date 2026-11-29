@@ -1,0 +1,18 @@
+export const commands = Object.freeze([
+  "help",
+  "about",
+  "projects",
+  "project",
+  "experience",
+  "achievements",
+  "skills",
+  "education",
+  "resume",
+  "contact",
+  "github",
+  "linkedin",
+  "email",
+  "home",
+  "theme",
+  "clear",
+]);

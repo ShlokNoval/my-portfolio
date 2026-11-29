@@ -3,7 +3,7 @@ export function mount(ctx) {
   const bar = toolbar(ctx.body);
   if (ctx.file.path !== "~/skills")
     bar.append(
-      control(ctx, "All modules", () =>
+      control(ctx, "All skills", () =>
         ctx.kernel.actions.run("open", { path: "~/skills" }),
       ),
     );
@@ -11,7 +11,7 @@ export function mount(ctx) {
     const categories = ctx.kernel.vfs.list("~/skills");
     const label = element("label", "", "Category");
     const select = element("select");
-    select.setAttribute("aria-label", "Module category");
+    select.setAttribute("aria-label", "Skill category");
     select.append(element("option", "", "All categories"));
     categories.forEach((f) => {
       const o = element("option", "", f.name);

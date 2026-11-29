@@ -10,8 +10,8 @@ export function mount(ctx) {
   if (overview) {
     search = element("input");
     search.type = "search";
-    search.placeholder = "Filter packages";
-    search.setAttribute("aria-label", "Filter packages by name or technology");
+    search.placeholder = "Filter projects";
+    search.setAttribute("aria-label", "Filter projects by name or technology");
     bar.append(search);
     filters = element("div", "app-tag-filters");
     filters.setAttribute("aria-label", "Technology filters");
@@ -23,7 +23,7 @@ export function mount(ctx) {
     ctx.body.append(status);
   } else
     bar.append(
-      control(ctx, "All packages", () =>
+      control(ctx, "All projects", () =>
         actions.run("open", { path: "~/projects" }),
       ),
     );
@@ -41,7 +41,7 @@ export function mount(ctx) {
       if (show) count++;
     });
     if (status)
-      status.textContent = `${count} of ${projects.length} packages${tag ? " - " + tag : ""}`;
+      status.textContent = `${count} of ${projects.length} projects${tag ? " - " + tag : ""}`;
     for (const [value, b] of buttons)
       b.setAttribute("aria-pressed", String(value === tag));
   }
@@ -77,7 +77,7 @@ export function mount(ctx) {
       const value = span.textContent.trim();
       restoreAttribute(ctx, span, "role", "button");
       restoreAttribute(ctx, span, "tabindex", "0");
-      restoreAttribute(ctx, span, "aria-label", `Filter packages by ${value}`);
+      restoreAttribute(ctx, span, "aria-label", `Filter projects by ${value}`);
       const activate = () => {
         if (overview) {
           tag = value;

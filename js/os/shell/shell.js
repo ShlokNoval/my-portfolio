@@ -1,3 +1,4 @@
+import { navigation, plainName } from "../kernel/presentation.js";
 import { createMobileShell } from "./mobile.js";
 import { createScene } from "../scene/controller.js";
 import { programs, loadApp, handlerFor } from "../apps/catalog.js";
@@ -69,7 +70,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     if (!manager) return;
     scene?.update();
     mobile?.update();
-    workspaceButton.textContent = `${manager.workspace + 1} / 4`;
+    workspaceButton.textContent = `Desktop ${manager.workspace + 1} / 4`;
     workspaceButton.setAttribute(
       "aria-label",
       `Workspace ${manager.workspace + 1} of 4. Switch workspace`,
@@ -84,6 +85,15 @@ export function createShell(kernel, { leaveClassic, preferences }) {
               (path !== "~" && r.path.startsWith(path + "/")),
           ),
       );
+    for (const [path, b] of railButtons) {
+      const active = manager.active;
+      const selected =
+        active?.workspace === manager.workspace &&
+        (active.path === path || active.path.startsWith(path + "/"));
+      b.dataset.selected = String(!!selected);
+      if (selected) b.setAttribute("aria-current", "page");
+      else b.removeAttribute("aria-current");
+    }
     persist();
   }
   function closeMenu() {
@@ -143,6 +153,12 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     dialog.append(box);
     const footer = element("div", "dialog-classic");
     footer.append(
+      button("Resume", () => actions.run("download")),
+      button("Contact", () => {
+        dialog?.close();
+        restoring = false;
+        open("~/contact");
+      }),
       button("Classic view", () => actions.run("mode", { value: "classic" })),
     );
     dialog.append(footer);
@@ -167,6 +183,8 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     return programs.find((program) => program.path === path) ?? null;
   }
   function open(path, options = {}) {
+    if (path === "~") path = "~/home";
+    if (path === "@files/projects") path = "~/projects";
     const file = vfs.get(path) ?? synthetic(path);
     if (!file) {
       notify("File not found");
@@ -196,10 +214,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     const origin = options.origin ?? railButtons.get(path) ?? launcher;
     const record = manager.open({
       path,
-      title:
-        appLinks.find(([appPath]) => appPath === path)?.[1] ??
-        file.name ??
-        path,
+      title: plainName(file),
       app: handlerFor(file),
       origin,
       geometry: options.geometry,
@@ -303,18 +318,35 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     const { box } = modal("Open anything", "palette");
     const input = element("input");
     input.type = "search";
-    input.placeholder = "Files, projects, actions";
-    input.setAttribute("aria-label", "Search apps, files and actions");
+    input.placeholder = "Search everything";
+    input.setAttribute("aria-label", "Search everything");
     const results = element("div", "os-search-results");
     results.setAttribute("aria-label", "Search results");
     box.append(input, results);
     let selected = 0;
     const base = [
-      { label: "Files", run: () => open("~") },
-      ...vfs.all().map((f) => ({
-        label: f.name + " · " + f.path,
-        run: () => actions.run("open", { path: f.path }),
+      ...appLinks.map(([path, label]) => ({
+        label,
+        run: () => actions.run("open", { path }),
       })),
+      { label: "System Monitor", run: () => open("@monitor") },
+      ...vfs
+        .all()
+        .filter((f) =>
+          [
+            "project",
+            "skill",
+            "skill-category",
+            "experience",
+            "award",
+            "leadership",
+            "education",
+          ].includes(f.type),
+        )
+        .map((f) => ({
+          label: f.name,
+          run: () => actions.run("open", { path: f.path }),
+        })),
       ...actions
         .list()
         .filter(
@@ -349,7 +381,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
         .slice(0, 18);
       selected = 0;
       if (!matches.length) {
-        results.append(element("p", "", "No matching files or actions."));
+        results.append(element("p", "", "No matching results."));
         return;
       }
       matches.forEach((item) => {
@@ -442,14 +474,11 @@ export function createShell(kernel, { leaveClassic, preferences }) {
         });
       });
       li.append(
-        button(
-          `${String(r.pid).padStart(4, "0")} · ${r.title} · ${r.state} · workspace ${r.workspace + 1}`,
-          () => {
-            restoreWindows();
-            dialog?.close();
-            manager.focus(r.pid);
-          },
-        ),
+        button(`${r.title} · ${r.state} · desktop ${r.workspace + 1}`, () => {
+          restoreWindows();
+          dialog?.close();
+          manager.focus(r.pid);
+        }),
         button(
           "End process",
           () => {
@@ -484,7 +513,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
           () => manager.snap(r.pid, position),
         ]),
         [
-          "Move to next workspace",
+          "Move to next desktop",
           () => manager.move(r.pid, (r.workspace + 1) % 4),
         ],
         ["Close", () => manager.close(r.pid)],
@@ -497,9 +526,9 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     const dl = element("dl");
     for (const [key, label] of [
       ["Ctrl / Cmd + K", "Open launcher"],
-      ["Ctrl + Alt + Left / Right", "Switch workspace"],
+      ["Ctrl + Alt + Left / Right", "Switch desktop"],
       ["Ctrl + Alt + O", "Show open windows"],
-      ["Ctrl + Alt + T", "Tile windows"],
+      ["Ctrl + Alt + T", "Arrange windows"],
       ["F6", "Leave window focus for the shell"],
       ["Alt + Shift + arrows", "Move focused window or desktop shortcut"],
       ["Ctrl + Alt + Shift + arrows", "Resize focused window"],
@@ -512,9 +541,10 @@ export function createShell(kernel, { leaveClassic, preferences }) {
   function systemMenu(e) {
     context(
       [
-        ["Launcher", showPalette],
+        ["Search", showPalette],
         ["Open windows", showTasks],
-        ["Tile windows", () => manager.tile()],
+        ["System Monitor", () => open("@monitor")],
+        ["Arrange windows", () => manager.tile()],
         ["Switch session", showSessions],
         ["Settings", () => actions.run("open", { path: "@settings" })],
         ["Switch theme", () => actions.run("theme")],
@@ -527,7 +557,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
   function showWorkspaces(e) {
     context(
       [0, 1, 2, 3].map((i) => [
-        `Workspace ${i + 1}`,
+        `Desktop ${i + 1}`,
         () => manager.switchWorkspace(i),
       ]),
       e,
@@ -541,26 +571,19 @@ export function createShell(kernel, { leaveClassic, preferences }) {
       manager.close(r.pid, { immediate: true });
     manager.switchWorkspace(0);
     root.querySelector(".os-hint")?.remove();
-    if (value === "recruiter") {
-      open("~/documents/resume.pdf");
-      open("~/projects");
-      manager.tile();
-    } else if (value === "developer") {
-      open("@files/projects");
-      open("@terminal");
-      manager.tile();
-    } else {
-      const hint = element("div", "os-hint");
-      hint.append(
-        element(
-          "span",
-          "",
-          "Open an app from the rail, or search with Ctrl / Cmd + K.",
-        ),
-        button("Dismiss hint", () => hint.remove(), "close"),
-      );
-      root.querySelector(".os-desktop").append(hint);
-    }
+    const home = open("~/home", {
+      geometry: {
+        x: 16,
+        y: 16,
+        width: Math.min(900, stage.clientWidth - 32),
+        height: stage.clientHeight - 32,
+      },
+    });
+    if (value === "recruiter") open("~/documents/resume.pdf");
+    if (value === "developer") open("@terminal");
+    if (value !== "guest") manager.tile();
+    manager.focus(home.pid);
+    preferences.write({ ...prefs(), session: value, visited: true });
     restoring = false;
     persist();
     writeURL(manager.active, true);
@@ -577,14 +600,21 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     const options = element("div", "os-session-options");
     box.append(options);
     for (const [id, title, desc] of [
-      ["recruiter", "Recruiter", "Documents + Packages"],
-      ["developer", "Developer", "Files + Terminal workspace"],
-      ["guest", "Guest", "An open desktop"],
+      ["recruiter", "Recruiter", "Home + Resume"],
+      ["developer", "Developer", "Home + Terminal"],
+      ["guest", "Guest", "Home"],
     ]) {
       const b = button(title, () => selectSession(id));
       b.append(element("small", "", desc));
       options.append(b);
     }
+    box.append(button("Continue", () => selectSession(session)));
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && !e.target.closest(".os-session-options")) {
+        e.preventDefault();
+        selectSession(session);
+      }
+    });
   }
   function boot(done) {
     const { box, dialog: bootDialog } = modal("ShlokOS");
@@ -603,6 +633,14 @@ export function createShell(kernel, { leaveClassic, preferences }) {
       element("p", "", "Press any key or click to continue."),
     );
     let ended = false;
+    bootDialog.addEventListener(
+      "click",
+      (e) => {
+        if (e.target.closest('.dialog-classic button[aria-label="Contact"]'))
+          done = () => {};
+      },
+      { capture: true },
+    );
     function finish() {
       if (ended) return;
       ended = true;
@@ -737,7 +775,8 @@ export function createShell(kernel, { leaveClassic, preferences }) {
   launcher = button("ShlokOS launcher", showPalette);
   launcher.classList.add("os-logo");
   launcher.textContent = "ShlokOS";
-  const sys = button("System menu", systemMenu, "settings");
+  const sys = button("System menu", systemMenu);
+  sys.textContent = "Menu";
   activeLabel = element("span", "os-active-label", "Desktop");
   workspaceButton = button("Workspace 1 of 4", showWorkspaces);
   clock = element("time", "os-clock");
@@ -746,38 +785,56 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     sys,
     activeLabel,
     workspaceButton,
-    button("Open windows", showTasks, "workspace"),
+    (() => {
+      const b = button("Open windows", showTasks, "workspace");
+      b.append(element("span", "", "Windows"));
+      return b;
+    })(),
+    (() => {
+      const b = button("Resume", () => actions.run("download"), "download");
+      b.append(element("span", "", "Resume"));
+      return b;
+    })(),
+    button("Contact", () => open("~/contact")),
     button("Classic view", () => actions.run("mode", { value: "classic" })),
     clock,
   );
   root.append(strip);
   rail = element("nav", "os-rail");
   rail.setAttribute("aria-label", "Applications");
-  const appLinks = [
-    ["~/home", "Home", "classic"],
-    ["~/about", "About This System", "about"],
-    ["~/projects", "Packages", "packages"],
-    ["~", "Files", "files"],
-    ["~/skills", "Modules", "modules"],
-    ["~/experience", "Changelog", "changelog"],
-    ["~/documents/resume.pdf", "Documents", "documents"],
-    ["~/contact", "Mail", "mail"],
-    ["@terminal", "Terminal", "terminal"],
-    ["@monitor", "System Monitor", "monitor"],
-    ["@settings", "Settings", "settings"],
-  ];
+  const appLinks = navigation;
   for (const [path, title, glyph] of appLinks) {
     const b = button(title, () => actions.run("open", { path }), glyph);
+    b.append(element("span", "rail-label", title));
+    if (["~/documents/resume.pdf", "@terminal"].includes(path))
+      rail.append(element("hr"));
     rail.append(b);
     railButtons.set(path, b);
   }
-  rail.append(button("Search", showPalette, "search"));
+  const collapse = button("Compact navigation", () => {
+    root.dataset.railCompact = String(root.dataset.railCompact !== "true");
+    collapse.textContent =
+      root.dataset.railCompact === "true"
+        ? "Expand navigation"
+        : "Compact navigation";
+    collapse.setAttribute("aria-label", collapse.textContent);
+    preferences.write({
+      ...prefs(),
+      railCompact: root.dataset.railCompact === "true",
+    });
+  });
+  root.dataset.railCompact = String(prefs().railCompact === true);
+  collapse.textContent = prefs().railCompact
+    ? "Expand navigation"
+    : "Compact navigation";
+  collapse.setAttribute("aria-label", collapse.textContent);
+  rail.append(collapse);
   root.append(rail);
   const desktop = element("div", "os-desktop");
   const caption = element("div", "os-desktop-caption");
   caption.append(
     element("strong", "", "ShlokOS"),
-    element("span", "", "Personal workspace"),
+    element("span", "", "Portfolio"),
   );
   desktop.append(caption);
   stage = element("div", "os-stage");
@@ -850,9 +907,9 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     e.preventDefault();
     context(
       [
-        ["Open Files", () => open("~")],
-        ["Launcher", showPalette],
-        ["Tile windows", () => manager.tile()],
+        ["Home", () => open("~/home")],
+        ["Search", showPalette],
+        ["Arrange windows", () => manager.tile()],
         ["Switch session", showSessions],
         ["Classic view", () => actions.run("mode", { value: "classic" })],
       ],
@@ -978,30 +1035,11 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     restoring = false;
     open(legacy.path);
   } else {
-    let bootSeen = false;
-    try {
-      bootSeen = sessionStorage.getItem("shlokos:boot") === "seen";
-    } catch {}
-    const start = () => {
-      if (saved.session) {
-        if (Array.isArray(saved.windows) && saved.windows.length) restore();
-        else selectSession(session);
-      } else {
-        restoring = false;
-        showSessions();
-      }
-    };
-    if (bootSeen) start();
-    else
-      boot(() =>
-        scene.shouldIntroduce()
-          ? scene.powerOn((path) => {
-              if (path) restoring = false;
-              else start();
-            })
-          : start(),
-      );
+    restoring = false;
+    if (saved.visited || saved.session) selectSession(session);
+    else boot(() => showSessions());
   }
+
   return Object.freeze({
     open,
     manager,

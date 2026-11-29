@@ -1,3 +1,4 @@
+import { createPresentation } from "./kernel/presentation.js";
 import { createContentSource } from "./kernel/content.js";
 import { createVFS } from "./kernel/vfs.js";
 import { createProcessManager } from "./kernel/processes.js";
@@ -6,6 +7,7 @@ import { createStorage } from "./kernel/storage.js";
 
 const content = createContentSource();
 const vfs = createVFS(content);
+const presentation = createPresentation(content, vfs);
 const processes = createProcessManager();
 const actions = createActionRegistry();
 const storage = createStorage();
@@ -105,7 +107,7 @@ actions.register({
 });
 actions.register({
   id: "launcher",
-  label: "Open launcher",
+  label: "Search everything",
   run: () => shell?.showPalette(),
 });
 actions.register({
@@ -120,12 +122,12 @@ actions.register({
 });
 actions.register({
   id: "tile",
-  label: "Tile windows",
+  label: "Arrange windows",
   run: () => shell?.tile(),
 });
 actions.register({
   id: "workspace",
-  label: "Next workspace",
+  label: "Next desktop",
   run: () => shell?.switchWorkspace(shell.manager.workspace + 1),
 });
 actions.register({
@@ -254,7 +256,13 @@ actions.register({
   },
 });
 // Public module interface for later shell/apps; it contains references, not duplicated content.
-export const kernel = Object.freeze({ content, vfs, processes, actions });
+export const kernel = Object.freeze({
+  content,
+  vfs,
+  processes,
+  actions,
+  presentation,
+});
 function resolveFragment() {
   if (shell || location.hash.startsWith("#os?")) return;
   let id;

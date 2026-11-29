@@ -1,10 +1,10 @@
 export const programs = Object.freeze([
-  { path: "@files/projects", name: "Files", handler: "files" },
   { path: "@terminal", name: "Terminal", handler: "terminal" },
   { path: "@monitor", name: "System Monitor", handler: "monitor" },
   { path: "@settings", name: "Settings", handler: "settings" },
 ]);
 const loaders = {
+  home: "./home.js",
   files: "./files.js",
   terminal: "./terminal.js",
   packages: "./packages.js",
@@ -18,7 +18,11 @@ const loaders = {
   about: "./reader.js",
 };
 export function handlerFor(file) {
-  return file.path === "~/projects" ? "packages" : file.handler;
+  return file.path === "~/home"
+    ? "home"
+    : file.path === "~/projects"
+      ? "packages"
+      : file.handler;
 }
 export function loadApp(file, retry = "") {
   const modulePath = loaders[handlerFor(file)] ?? loaders.reader;

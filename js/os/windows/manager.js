@@ -272,11 +272,7 @@ export function createWindowManager({
       r.el.setAttribute("aria-label", title);
       r.el.dataset.path = path;
       const header = element("header", "os-window-header");
-      const label = element(
-        "span",
-        "os-window-title",
-        `${String(r.pid).padStart(4, "0")} · ${path}`,
-      );
+      const label = element("span", "os-window-title", title);
       label.title = title;
       header.append(
         label,
@@ -285,6 +281,15 @@ export function createWindowManager({
         button("Maximize or restore", () => api.maximize(r.pid), "maximize"),
         button("Close", () => api.close(r.pid), "close"),
       );
+      for (const b of header.querySelectorAll("button")) {
+        const label = {
+          "Window actions": "Actions",
+          "Maximize or restore": "Expand",
+          Minimize: "Minimize",
+          Close: "Close",
+        }[b.getAttribute("aria-label")];
+        if (label) b.append(element("span", "window-control-label", label));
+      }
       header.addEventListener("pointerdown", (e) => pointer(r, e, "move"));
       header.addEventListener("dblclick", (e) => {
         if (!e.target.closest("button")) api.maximize(r.pid);
