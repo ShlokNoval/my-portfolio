@@ -1,0 +1,214 @@
+.os-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+.os-scene > canvas,
+.os-scene > svg,
+.os-graph-nodes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.os-scene > svg line {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.28;
+}
+.os-scene > svg line.is-related {
+  stroke: var(--signal);
+  opacity: 0.9;
+}
+.os-graph-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 12px var(--font-chrome);
+  pointer-events: auto;
+  cursor: pointer;
+  white-space: nowrap;
+  text-indent: 46px;
+  text-align: left;
+}
+.os-graph-node::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 17px;
+  width: 6px;
+  height: 6px;
+  background: var(--muted);
+}
+.os-graph-node[data-type="project"]::before {
+  width: 10px;
+  height: 10px;
+  left: 15px;
+  top: 15px;
+}
+.os-graph-node[data-type="skill"] {
+  font-size: 0;
+}
+.os-graph-node:is(:hover, :focus-visible),
+.os-graph-node[data-related="true"] {
+  font-size: 12px;
+  color: var(--text);
+  z-index: 2;
+}
+.os-graph-node:is(:hover, :focus-visible)::before,
+.os-graph-node[data-related="true"]::before {
+  background: var(--signal);
+}
+.os-graph-node:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+.os-scene[data-renderer="webgl"] .os-graph-node::before {
+  opacity: 0;
+}
+.os-scene.is-power-on {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: var(--ink-bg);
+}
+.os-power-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 41;
+  color: var(--ink-text);
+  padding: 24px;
+  --power-progress: 0;
+}
+.os-power-intro h1 {
+  font: clamp(36px, 7vw, 84px) var(--font-display);
+  margin: 0;
+  pointer-events: none;
+}
+.os-power-intro p {
+  font: 12px var(--font-chrome);
+  pointer-events: none;
+}
+.os-power-controls {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  z-index: 2;
+}
+.os-power-controls button {
+  background: var(--ink-surface);
+  color: var(--ink-text);
+  border: 1px solid var(--ink-line);
+  min-height: 40px;
+}
+.os-power-scroll {
+  position: absolute;
+  inset: 210px 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.os-power-distance {
+  height: calc(100% + 1100px);
+  min-height: 1600px;
+}
+.os-power-layers {
+  position: absolute;
+  inset: 44% 12% auto;
+  display: grid;
+  gap: 14px;
+  pointer-events: none;
+  font: 12px var(--font-chrome);
+}
+.os-power-layers span {
+  padding: 12px;
+  border-bottom: 1px solid var(--ink-muted);
+  transform: translateX(calc(var(--power-progress) * 20px));
+}
+.os-power-layers span:nth-child(2) {
+  margin-left: 5%;
+}
+.os-power-layers span:nth-child(3) {
+  margin-left: 10%;
+}
+.os-power-layers span:nth-child(4) {
+  margin-left: 15%;
+}
+.os-task-list {
+  perspective: 1200px;
+}
+.os-task-list li {
+  transform: rotateX(4deg);
+  transform-origin: center bottom;
+  transition: transform var(--duration-normal) var(--ease-enter);
+  border: 1px solid var(--hairline);
+  background: var(--raised);
+  padding: 8px;
+}
+.os-task-list li:focus-within,
+.os-task-list li:hover {
+  transform: none;
+  border-color: var(--signal);
+}
+html[data-motion="reduced"] .os-task-list li,
+html[data-motion="reduced"] .os-power-layers span {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .os-task-list li,
+  .os-power-layers span {
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  .os-graph-node[data-type="skill"] {
+    display: none;
+  }
+  .os-graph-node[data-type="project"] {
+    font-size: 9px;
+  }
+  .os-power-intro {
+    padding: 16px;
+  }
+  .os-power-layers {
+    inset: 50% 8% auto;
+    gap: 6px;
+  }
+}
+
+.os-overview {
+  width: min(1000px, calc(100vw - 32px));
+}
+.os-overview .os-task-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+}
+.os-overview .os-task-list li {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.os-window-preview {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.os-window-preview .os-window {
+  max-width: none;
+  max-height: none;
+}
+.os-overview .os-task-list .os-button {
+  white-space: normal;
+}

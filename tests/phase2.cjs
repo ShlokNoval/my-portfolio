@@ -69,6 +69,7 @@ const server = http.createServer((req, res) => {
     await p.waitForSelector(".os-boot-log");
     assert.match(await p.locator(".os-boot-log").innerText(), /1440 × 1000/);
     await p.keyboard.press("Space");
+    await p.getByRole("button", { name: "Skip intro", exact: true }).click();
     await p.getByRole("button", { name: "Recruiter", exact: true }).click();
     await p.waitForSelector(
       '.os-window[data-path="~/projects"] .os-window-body[data-app-state="ready"]',
@@ -144,8 +145,12 @@ const server = http.createServer((req, res) => {
     await p.keyboard.press("Control+Alt+ArrowRight");
     assert.ok(await mail.isVisible());
     await p.keyboard.press("Control+k");
-    await p.getByRole("searchbox").fill("AgriCredX");
-    await p.getByRole("searchbox").press("Enter");
+    await p
+      .getByRole("searchbox", { name: "Search apps, files and actions" })
+      .fill("AgriCredX");
+    await p
+      .getByRole("searchbox", { name: "Search apps, files and actions" })
+      .press("Enter");
     await p.waitForSelector('.os-window[data-path="~/projects/agricredx"]');
     assert.equal(
       await p.locator('.os-window[data-path="~/projects"]').count(),

@@ -1,3 +1,4 @@
+import { createScene } from "../scene/controller.js";
 import { programs, loadApp, handlerFor } from "../apps/catalog.js";
 import { element, button, icon, containFocus, focusable } from "./ui.js";
 import { createWindowManager } from "../windows/manager.js";
@@ -23,6 +24,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     railButtons = new Map();
   const sourceNodes = new Map();
   let dialog = null;
+  let scene = null;
   const prefs = () => preferences.read();
   const persist = () => {
     if (restoring || disposed) return;
@@ -63,6 +65,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
   }
   function refresh() {
     if (!manager) return;
+    scene?.update();
     workspaceButton.textContent = `${manager.workspace + 1} / 4`;
     workspaceButton.setAttribute(
       "aria-label",
@@ -380,15 +383,59 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     input.focus();
   }
   function showTasks() {
-    const { box } = modal("Open windows");
+    const { box, dialog: overview } = modal("Open windows", "os-overview");
+    const restore = [];
+    let restored = false;
+    const restoreWindows = () => {
+      if (restored) return;
+      restored = true;
+      restore.forEach((fn) => fn());
+    };
+    overview.addEventListener("close", restoreWindows, { once: true });
+    cleanups.push(restoreWindows);
     const list = element("ul", "os-task-list");
     box.append(list);
     for (const r of manager.records()) {
       const li = element("li");
+      const preview = element("div", "os-window-preview");
+      preview.setAttribute("aria-hidden", "true");
+      const original = {
+        parent: r.el.parentNode,
+        next: r.el.nextSibling,
+        style: r.el.style.cssText,
+        hidden: r.el.hidden,
+        inert: r.el.inert,
+      };
+      restore.push(() => {
+        if (!manager.records().includes(r)) return;
+        original.parent.insertBefore(
+          r.el,
+          original.next?.parentNode === original.parent ? original.next : null,
+        );
+        r.el.style.cssText = original.style;
+        r.el.hidden = original.hidden;
+        r.el.inert = original.inert;
+      });
+      r.el.inert = true;
+      r.el.hidden = false;
+      preview.append(r.el);
+      li.append(preview);
+      requestAnimationFrame(() => {
+        if (restored) return;
+        const scale = Math.min(preview.clientWidth / r.width, 180 / r.height);
+        Object.assign(r.el.style, {
+          left: "0",
+          top: "0",
+          transform: `scale(${scale})`,
+          transformOrigin: "top left",
+          pointerEvents: "none",
+        });
+      });
       li.append(
         button(
           `${String(r.pid).padStart(4, "0")} · ${r.title} · ${r.state} · workspace ${r.workspace + 1}`,
           () => {
+            restoreWindows();
             dialog?.close();
             manager.focus(r.pid);
           },
@@ -396,6 +443,8 @@ export function createShell(kernel, { leaveClassic, preferences }) {
         button(
           "End process",
           () => {
+            restoreWindows();
+            dialog?.close();
             manager.close(r.pid);
             li.remove();
           },
@@ -755,6 +804,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     },
     onMenu: windowMenu,
   });
+  scene = createScene({ root, kernel, manager, preferences });
   for (const [i, path, title, glyph] of [
     [0, "~/documents/resume.pdf", "Resume", "documents"],
     [1, "~/projects", "Projects", "packages"],
@@ -921,7 +971,15 @@ export function createShell(kernel, { leaveClassic, preferences }) {
       }
     };
     if (bootSeen) start();
-    else boot(start);
+    else
+      boot(() =>
+        scene.shouldIntroduce()
+          ? scene.powerOn((path) => {
+              if (path) restoring = false;
+              else start();
+            })
+          : start(),
+      );
   }
   return Object.freeze({
     open,
@@ -932,6 +990,10 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     showTasks,
     help,
     replayBoot: () => boot(() => launcher.focus()),
+    replayPower: () => {
+      dialog?.close();
+      scene.powerOn();
+    },
     tile: () => manager.tile(),
     switchWorkspace: (value) => manager.switchWorkspace(value),
     destroy() {
@@ -953,6 +1015,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
       clearInterval(clockTimer);
       for (const cleanup of cleanups) cleanup();
       dialog?.close();
+      scene?.destroy();
       manager.destroy();
       content.restoreAll();
       root.remove();

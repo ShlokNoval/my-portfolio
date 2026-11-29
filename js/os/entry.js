@@ -176,6 +176,11 @@ actions.register({
   label: "Replay boot",
   run: () => shell?.replayBoot(),
 });
+actions.register({
+  id: "power-intro",
+  label: "Replay power-on tour",
+  run: () => shell?.replayPower(),
+});
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 function applyMotion() {
   document.documentElement.dataset.motion =

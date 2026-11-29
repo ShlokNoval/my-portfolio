@@ -55,6 +55,7 @@ export function mount(ctx) {
   on(ctx, window, "os-preferences", listener);
   const bar = toolbar(ctx.body);
   bar.append(
+    control(ctx, "Replay power-on tour", () => actions.run("power-intro")),
     control(ctx, "Replay boot", () => actions.run("intro")),
     control(ctx, "Switch session", () => actions.run("session")),
     control(ctx, "Keyboard shortcuts", () => actions.run("shortcuts")),

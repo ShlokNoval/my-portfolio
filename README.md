@@ -1,6 +1,6 @@
-# ShlokOS - Phase 3 apps
+# ShlokOS - Phase 4 spatial desktop
 
-A static portfolio enhanced with an original desktop shell. HTML, CSS, native ES modules and the already-vendored Three.js; no framework migration or new runtime package. Phases 1-3 are implemented. Stop for review before Phase 4. The graph/scroll intro and final phone/accessibility/performance work are still later phases.
+A static portfolio enhanced with an original desktop shell. HTML, CSS, native ES modules and the already-vendored Three.js; no framework migration or new runtime package. Phases 1-4 are implemented. Stop for review before Phase 5. The dedicated phone shell and final accessibility/performance pass remain Phase 5.
 
 ## Run and review
 
@@ -44,7 +44,7 @@ Persistent state is versioned, guarded localStorage containing preferences/layou
 | System Monitor | Sampled frame rate, page uptime, viewport/DPR, language, preferences, browser-reported heap/network values when exposed, live process list and End process |
 | Settings | Theme, system/reduced motion, optional sound, replay boot, session switching, shortcut reference and Classic mode |
 
-The terminal is a read-only VFS interface, not an arbitrary JavaScript or operating-system shell. Unsupported commands offer help; it does not execute user code. System Monitor displays unavailable values honestly, and pauses frame sampling while hidden or covered by an active maximized window. Boot reports WebGL as not initialized because the shared 3D scene is Phase 4.
+The terminal is a read-only VFS interface, not an arbitrary JavaScript or operating-system shell. Unsupported commands offer help; it does not execute user code. System Monitor displays unavailable values honestly, and pauses frame sampling while hidden or covered by an active maximized window. Boot captures its values before the lazy scene initializes.
 
 ## Add an app or file
 
@@ -60,6 +60,7 @@ Playwright is a development-only external test dependency, not shipped by the we
 node tests/phase1.cjs
 node tests/phase2.cjs
 node tests/phase3.cjs
+node tests/phase4.cjs
 ```
 
 Each suite starts/stops its own local HTTP server. It defaults to installed Edge; use `BROWSER_CHANNEL` for another installed Chromium channel. Phase 1 optionally writes screenshots to an existing `SCREENSHOT_DIR`.
@@ -78,4 +79,23 @@ Each suite starts/stops its own local HTTP server. It defaults to installed Edge
 
 The suites passed at desktop/tablet/phone sizes, including 320px, without JavaScript exceptions in normal flows. Visual checks covered desktop Files, Terminal and Packages plus mobile Files and Settings. Live email delivery is unverified: tests deliberately simulate EmailJS and send no real message. Final Lighthouse targets and the dedicated phone shell remain Phase 5 work.
 
-No production deployment is part of Phase 3. Review the apps before Phase 4.
+No production deployment is part of Phase 4. Review the spatial desktop before Phase 5.
+
+
+## Phase 4: graph, power-on tour and spatial windows
+
+`js/os/scene/model.js` derives 61 graph nodes (five projects and 56 skills) directly from the VFS. Edges use only existing project tags that exactly match a skill name after trimming/case normalization. It does not infer aliases, skill levels or relationships. Unconnected skills remain arranged by their existing category. Graph buttons expose real names and open the same file handlers as Files/Terminal; arrow keys navigate and Enter opens. Hover/focus and the active file highlight existing relations.
+
+`controller.js` owns the semantic graph buttons, SVG fallback, first-visit tour and lifecycle. `webgl.js` lazily imports the existing vendored Three.js, instancing the nodes and sharing one renderer/canvas with the architecture slab. No runtime dependency was added. `css/scene.css` supplies the graph, intro and Overview presentation.
+
+The first eligible visit offers a native-scroll power-on tour after boot. It labels Data / VFS, Apps, Window manager and Shell, separates those layers, then pushes through the screen. Skip, Escape, Resume, Projects, Contact and Classic are immediately available. It exits automatically after ten seconds, remembers completion using guarded preference storage, and deep links bypass it. Replay it from Settings or the launcher action **Replay power-on tour**. Reduced-motion and low-device visitors bypass the automatic tour; explicit replay retains the static diagram and navigation.
+
+The canvas caps DPR at two and stops continuous rendering when hidden or covered by a maximized window. Reduced motion, narrow screens, reported <=2 CPU threads/GB memory, Save-Data, missing WebGL and WebGL context loss receive static behavior. Nodes remain keyboard-operable; compact layouts show project nodes, while all skills remain available in Modules. Geometry, materials, renderer, observers, listeners and animation frames are disposed on Classic mode. No WebGL context is initialized for low-device/reduced-motion startup.
+
+Workspace changes use brief perspective transitions with opacity-only reduced-motion behavior. Overview (Ctrl+Alt+O) moves the existing windows into inert scaled previews and restores their exact elements on exit. It does not clone portfolio content or forms.
+
+### Phase 4 review
+
+Run the local server above. Open a fresh browser context to see boot and the first-visit tour, or replay it in Settings. Check graph hover/keyboard/open behavior, scroll through the architecture, use the immediate shortcuts, switch workspaces and open Overview. Confirm a Mail draft survives the tour, Overview and Classic mode. Try Ink/Paper and Reduce motion in Settings.
+
+The Phase 4 suite checks exact graph relations, one canvas, DPR, graph keyboard navigation, focus highlighting, maximized/hidden pause, scroll/replay/skip/timeout, first-visit shortcuts, actual-window restoration, workspace changes, draft preservation, renderer teardown, storage/WebGL/device/motion fallbacks and context loss across replay. Existing Phase 1-3 suites continue covering content/asset parity and app features. Contact tests simulate EmailJS; live delivery is not claimed. Lighthouse and sustained 60fps profiling on real devices remain part of Phase 5.

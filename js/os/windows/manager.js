@@ -39,6 +39,56 @@ export function createWindowManager({
     r.el.hidden = r.workspace !== workspace || r.state === "minimized";
     r.el.dataset.maximized = String(r.maximized);
   }
+  const transitions = new Map();
+  function cancelTransitions() {
+    for (const [r, animation] of transitions) {
+      animation.cancel();
+      r.el.inert = false;
+      paint(r);
+    }
+    transitions.clear();
+  }
+  function changeWorkspace(value) {
+    const next = ((value % 4) + 4) % 4;
+    if (next === workspace) return;
+    cancelTransitions();
+    const previous = workspace,
+      direction = next > previous ? 1 : -1;
+    workspace = next;
+    const quiet =
+      reduced.matches || document.documentElement.dataset.motion === "reduced";
+    for (const r of records.values()) {
+      paint(r);
+      if (r.state !== "running" || ![previous, next].includes(r.workspace))
+        continue;
+      const incoming = r.workspace === next;
+      r.el.hidden = false;
+      r.el.inert = !incoming;
+      const distant = {
+        opacity: 0,
+        transform: `perspective(1200px) translateX(${(incoming ? 1 : -1) * direction * 80}px) translateZ(-100px) rotateY(${(incoming ? -1 : 1) * direction * 7}deg)`,
+      };
+      const near = { opacity: 1, transform: "none" };
+      const frames = quiet
+        ? [{ opacity: incoming ? 0 : 1 }, { opacity: incoming ? 1 : 0 }]
+        : incoming
+          ? [distant, near]
+          : [near, distant];
+      const animation = r.el.animate(frames, {
+        duration: quiet ? 120 : 320,
+        easing: "cubic-bezier(.2,.7,.2,1)",
+      });
+      transitions.set(r, animation);
+      animation.finished
+        .catch(() => {})
+        .then(() => {
+          if (transitions.get(r) !== animation) return;
+          transitions.delete(r);
+          r.el.inert = false;
+          paint(r);
+        });
+    }
+  }
   function announceChange() {
     onChange?.(api.snapshot());
   }
@@ -66,11 +116,11 @@ export function createWindowManager({
   }
   function focus(r, updateURL = true) {
     if (!r) return;
-    workspace = r.workspace;
+    changeWorkspace(r.workspace);
     r.state = "running";
     kernel.processes.focus(r.pid);
     for (const item of records.values()) {
-      paint(item);
+      if (!transitions.has(item)) paint(item);
       item.el.dataset.active = String(item === r);
     }
     r.el.style.zIndex = String(++z);
@@ -392,8 +442,8 @@ export function createWindowManager({
       announceChange();
     },
     switchWorkspace(value) {
-      workspace = ((value % 4) + 4) % 4;
-      for (const r of records.values()) paint(r);
+      changeWorkspace(value);
+      for (const r of records.values()) if (!transitions.has(r)) paint(r);
       onFocus?.(null, true);
       announceChange();
       escapeTarget?.focus();
@@ -432,6 +482,7 @@ export function createWindowManager({
       );
     },
     destroy() {
+      cancelTransitions();
       for (const r of [...records.values()]) {
         r.cleanup?.();
         r.el.remove();
