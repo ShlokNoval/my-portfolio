@@ -1,6 +1,6 @@
-# ShlokOS - Phase 5 review build
+# ShlokOS
 
-A static portfolio enhanced with an original desktop shell. HTML, CSS, native ES modules and the already-vendored Three.js; no framework migration or new runtime package. Phases 1-5 are implemented. This is a local review build; nothing has been pushed or deployed.
+A static portfolio enhanced with an original desktop shell. HTML, CSS, native ES modules and the already-vendored Three.js; no framework migration or new runtime package. Phases 1-5 are implemented. This repository contains the completed desktop and phone portfolio shells.
 
 ## Run and review
 
@@ -82,7 +82,7 @@ Each suite starts/stops its own local HTTP server. It defaults to installed Edge
 
 The suites passed at desktop/tablet/phone sizes, including 320px, without JavaScript exceptions in normal flows. Visual checks covered desktop Files, Terminal and Packages plus mobile Files and Settings. Live email delivery is unverified: tests deliberately simulate EmailJS and send no real message. Phase 5 adds the phone shell, accessibility checks and Lighthouse measurements below.
 
-Review this build before any production push.
+Run the verification suites before publishing changes to the production main branch.
 
 
 ## Phase 4: graph, power-on tour and spatial windows
@@ -123,6 +123,6 @@ Measured with Lighthouse in headless Microsoft Edge against the local Python ser
 
 The desktop graph also measured 60.0 animation frames/second over 120 intervals, with a 16.9 ms 95th-percentile interval on this machine. Small measured shifts remain; this is not a claim of zero CLS. Automated WCAG 2/2.1 A/AA checks cover the apps and intro in both themes at 1440/390/320px. Manual/automated keyboard and touch checks cover focus escape, dialog dismissal, launcher, real touch taps/swipes, resize and 720px reflow (the equivalent layout width of a 1440px display at 200% zoom). The test suite also covers the blocked-entry fallback, rendering cadence and CSS bundle freshness. Screen-reader behavior on physical assistive devices and live EmailJS delivery have not been manually tested.
 
-### Review before pushing
+### Release checks
 
-Open the local preview, try the phone app grid and its Resume/Projects/Contact shortcuts, type a Mail draft and switch apps, swipe up on the bottom bar, and switch back to desktop width. Review Ink/Paper, Reduced motion, keyboard shortcuts, Classic view and the power-on tour. All portfolio text, order, links, form endpoints and original image/PDF assets remain sourced from the existing HTML. No further product decision is needed to run this review build; pushing remains the next explicit approval step.
+Open the local preview, try the phone app grid and its Resume/Projects/Contact shortcuts, type a Mail draft and switch apps, swipe up on the bottom bar, and switch back to desktop width. Review Ink/Paper, Reduced motion, keyboard shortcuts, Classic view and the power-on tour. All portfolio text, order, links, form endpoints and original image/PDF assets remain sourced from the existing HTML. The production site is https://shloknoval.netlify.app/. Changes are published through the main branch after verification.
