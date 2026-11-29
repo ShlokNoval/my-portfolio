@@ -396,8 +396,8 @@ const server = http.createServer((req, res) => {
     await reduced.goto(url + "#os?file=~/home");
     await ready(reduced, "~/home");
     assert.equal(
-      await reduced.locator(".os-scene").getAttribute("data-renderer"),
-      "static",
+      await reduced.locator(".os-scene").getAttribute("data-paused"),
+      "true",
     );
     await reduced.keyboard.press("F6");
     assert.equal(

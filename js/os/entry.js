@@ -206,6 +206,17 @@ actions.register({
   },
 });
 actions.register({
+  id: "wallpaper",
+  label: "Wallpaper preference",
+  run: ({ value = "tracker" } = {}) => {
+    if (!["tracker", "oscilloscope", "plain"].includes(value))
+      throw new Error("Unknown wallpaper");
+    storage.write({ ...storage.read(), wallpaper: value });
+    window.dispatchEvent(new Event("os-preferences"));
+    return value;
+  },
+});
+actions.register({
   id: "sound",
   label: "Sound preference",
   run: ({ value = "off" } = {}) => {

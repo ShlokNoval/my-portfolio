@@ -24,6 +24,16 @@ export function mount(ctx) {
   }
   const updates = [
     choice(
+      "Wallpaper",
+      "wallpaper",
+      [
+        ["tracker", "Tracker"],
+        ["oscilloscope", "Oscilloscope"],
+        ["plain", "Plain"],
+      ],
+      () => ctx.preferences().wallpaper ?? "tracker",
+    ),
+    choice(
       "Theme",
       "theme",
       [

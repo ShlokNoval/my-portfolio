@@ -351,9 +351,15 @@ export function createShell(kernel, { leaveClassic, preferences }) {
         .list()
         .filter(
           (a) =>
-            !["open", "search", "mode", "process", "motion", "sound"].includes(
-              a.id,
-            ),
+            ![
+              "open",
+              "search",
+              "mode",
+              "process",
+              "motion",
+              "sound",
+              "wallpaper",
+            ].includes(a.id),
         )
         .map((a) => ({ label: a.label, run: () => actions.run(a.id) })),
     ];
@@ -831,12 +837,6 @@ export function createShell(kernel, { leaveClassic, preferences }) {
   rail.append(collapse);
   root.append(rail);
   const desktop = element("div", "os-desktop");
-  const caption = element("div", "os-desktop-caption");
-  caption.append(
-    element("strong", "", "ShlokOS"),
-    element("span", "", "Portfolio"),
-  );
-  desktop.append(caption);
   stage = element("div", "os-stage");
   desktop.append(stage);
   root.append(desktop);

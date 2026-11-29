@@ -1,6 +1,6 @@
-# ShlokOS - Round 2, Pass 1 review
+# ShlokOS - Round 2, Pass 2 review
 
-This branch implements revision sections 1-6 only. The tracker wallpaper and wallpaper settings (section 7) remain Pass 2 work. Nothing from this revision has been pushed or deployed.
+This branch completes revision sections 1-7. Pass 2 replaces the graph wallpaper with a quiet tracking simulation and adds Tracker, Oscilloscope and Plain choices in Settings. Nothing from this revision has been pushed or deployed.
 
 ## Run
 
@@ -18,6 +18,9 @@ Run `python -m http.server 8002 --bind 127.0.0.1` and open http://127.0.0.1:8002
 - Achievements preserves featured wins, More awards & certifications, and Leadership & community in collapsible groups. Window body copy is at least 15px sans-serif; terminal/chrome uses mono.
 - Contact still sends through the existing EmailJS service and template. The OS reports service acceptance, not proven inbox delivery. Pending/failure messages and drafts are preserved. Classic's original form code and feedback remain unchanged.
 
+- Tracker is the default: 220 particles and 18 tracked targets on desktop, reduced to 150/12 on constrained devices. Targets acquire/release periodically with corner brackets, crosshairs and 60-position trails. The nearest tracked target receives an orange two-digit ID. Pointer movement gently influences particles; desktop clicks and new windows emit subtle rings. No portfolio content is read or printed by the wallpaper.
+- Settings remembers Tracker, Oscilloscope (slow Lissajous traces) or Plain. DPR is capped at 2 (1.5 on constrained devices). Rendering pauses for hidden tabs, covering maximized/mobile windows and the optional tour; reduced motion paints a static frame. Missing/lost canvas uses a static CSS fallback. Plain stops rendering.
+
 ## Content and architecture
 
 `index.html` remains the only authored portfolio source. The original HTML, `css/classic.css`, `js/email.js`, portrait, favicon and PDF are unchanged from the deployed baseline. Apps mount original nodes and restore them on exit; Home and Terminal use a generated presentation derived from those nodes before mounting. No independently authored portfolio data is introduced.
@@ -26,7 +29,7 @@ Run `python -m http.server 8002 --bind 127.0.0.1` and open http://127.0.0.1:8002
 - `js/os/shell/`: labelled rail/status strip, search, sessions, dialogs and mobile tabs.
 - `js/os/windows/`: window lifecycle, geometry, focus, snapping and responsive layout.
 - `js/os/apps/`: lazy app modules. Home is a generated view; other content readers preserve source ownership. Add a module through `catalog.js` and a plain navigation entry through `presentation.js`.
-- `js/os/scene/`: existing shared graph and optional tour, unchanged for Pass 1. The wallpaper replacement is intentionally deferred.
+- `js/os/scene/`: `wallpaper.js` owns the persistent Canvas 2D tracker/oscilloscope renderer; `controller.js` coordinates preferences, lifecycle and desktop interactions. `tour.js` lazily creates the existing architecture tour in a temporary WebGL canvas only during replay, then disposes it. Wallpaper rendering pauses during the tour. Neither new renderer reads portfolio content. Historical graph modules are no longer imported by the scene controller.
 - `css/revision.css`: OS-only revision styles. Classic selectors and source styles are not changed. `scripts/build_styles.py --check` verifies the generated stylesheet is current.
 
 ## Verify
@@ -37,9 +40,12 @@ External development-only tools: Playwright with Edge and axe-core. They are not
 python scripts/build_styles.py --check
 node tests/phase1.cjs
 node tests/revision-pass1.cjs
+node tests/revision-pass2.cjs
 ```
 
 The phase1 suite verifies frozen content/links/metadata/assets, no-JS Classic, storage/CDN failures and original contact states. The revision suite checks labelled navigation, Home text/counts, session layouts, returning flow, terminal commands/completion/history/download, honest contact acceptance/failure handling, Classic restoration, keyboard/reduced-motion behavior, and WCAG 2/2.1 A/AA checks in both themes at 1440, 390 and 720 CSS pixels (200%-zoom-equivalent reflow from 1440px).
+
+The Pass 2 suite checks numeric-only wallpaper text, adaptive counts/DPR, pointer locking and ripples, target reacquisition, all three preferences and persistence, hidden/maximized/reduced-motion pauses, no-canvas/blocked-storage fallbacks, tour teardown, both-theme accessibility and Classic restoration. Local browser cadence measured about 60 fps (95th-percentile frame interval 16.8 ms); this is a local observation, not a guarantee for every device. Tracker in both themes, Oscilloscope and Settings were visually reviewed.
 
 Earlier phase2-5 scripts record the previous interface contracts (Files, filesystem terminal, old labels/session layouts). They are historical tests, superseded for deliberately changed behavior by `revision-pass1.cjs`; they are not represented as passing against this revision.
 
@@ -48,9 +54,9 @@ Earlier phase2-5 scripts record the previous interface contracts (Files, filesys
 | # | Result | Evidence / limitation |
 | --- | --- | --- |
 | 1 | Pass | Rail and desktop labels remain visible; mobile tabs are labelled. Compact rail retains labels. |
-| 2 | Pass for Pass 1 UI | Plain section names in navigation, search and window titles; paths/PIDs removed from those surfaces. Technical process information remains in System Monitor only. |
+| 2 | Pass | Plain section names in navigation, search and window titles; paths/PIDs removed from those surfaces. Technical process information remains in System Monitor only. |
 | 3 | Pass, automated proxy | Home includes the original identity/intro and immediate Resume/Projects/Contact actions; boot + Enter reaches Home within 10 seconds. No real stranger usability study was performed. |
-| 4 | Deferred / not passed yet | Existing graph labels remain until the requested Pass 2 wallpaper replacement. |
+| 4 | Pass | Wallpaper has no portfolio text or project names; canvas text is restricted to two-digit tracking IDs. |
 | 5 | Pass | Every listed terminal command runs without arguments; no filesystem command or path prompt is exposed. |
 | 6 | Pass for tested behavior | Browser download verified; original link destinations preserved. Contact pending/failure/service acceptance are simulated, and no real email was sent. Service acceptance is not described as confirmed delivery. |
 | 7 | Pass for tested coverage | 390px and 720px reflow, keyboard, reduced motion, both themes, no JS exceptions and no automated WCAG violations. Physical assistive-device testing was not performed. |
@@ -58,4 +64,4 @@ Earlier phase2-5 scripts record the previous interface contracts (Files, filesys
 
 ## Review decisions
 
-Review Pass 1 before starting Pass 2. The only optional content-label decision is whether Classic's Work / Journey / Wins header should be renamed Projects / Experience / Achievements to match its footer and the new shell. It has been left unchanged.
+Review Settings > Wallpaper in both themes. Minimize windows to inspect the tracker, move the pointer, click empty desktop space, and compare Oscilloscope and Plain. Try reduced motion and a narrow viewport. Classic remains unchanged, including its Work / Journey / Wins header, as requested. No design decision is pending; this revision is stopped for review before any push.
