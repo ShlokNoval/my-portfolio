@@ -42,7 +42,10 @@ export function containFocus(event, root, escapeTarget) {
     root.focus();
     return;
   }
-  if (event.shiftKey && document.activeElement === items[0]) {
+  if (document.activeElement === root) {
+    event.preventDefault();
+    (event.shiftKey ? items.at(-1) : items[0]).focus();
+  } else if (event.shiftKey && document.activeElement === items[0]) {
     event.preventDefault();
     items.at(-1).focus();
   } else if (!event.shiftKey && document.activeElement === items.at(-1)) {

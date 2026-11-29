@@ -1,3 +1,4 @@
+import { createMobileShell } from "./mobile.js";
 import { createScene } from "../scene/controller.js";
 import { programs, loadApp, handlerFor } from "../apps/catalog.js";
 import { element, button, icon, containFocus, focusable } from "./ui.js";
@@ -25,6 +26,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
   const sourceNodes = new Map();
   let dialog = null;
   let scene = null;
+  let mobile = null;
   const prefs = () => preferences.read();
   const persist = () => {
     if (restoring || disposed) return;
@@ -66,6 +68,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
   function refresh() {
     if (!manager) return;
     scene?.update();
+    mobile?.update();
     workspaceButton.textContent = `${manager.workspace + 1} / 4`;
     workspaceButton.setAttribute(
       "aria-label",
@@ -148,9 +151,11 @@ export function createShell(kernel, { leaveClassic, preferences }) {
     current.addEventListener("close", () => {
       current.remove();
       if (dialog === current) dialog = null;
-      if (previous?.isConnected && !previous.closest("[hidden]"))
-        previous.focus();
-      else launcher.focus();
+      queueMicrotask(() => {
+        if (previous?.isConnected && !previous.closest("[hidden],[inert]"))
+          previous.focus();
+        else if (!disposed) launcher.focus();
+      });
     });
     current.addEventListener("keydown", (e) =>
       containFocus(e, current, launcher),
@@ -416,13 +421,18 @@ export function createShell(kernel, { leaveClassic, preferences }) {
         r.el.hidden = original.hidden;
         r.el.inert = original.inert;
       });
+      const previewWidth = parseFloat(r.el.style.width) || r.width;
+      const previewHeight = parseFloat(r.el.style.height) || r.height;
       r.el.inert = true;
       r.el.hidden = false;
       preview.append(r.el);
       li.append(preview);
       requestAnimationFrame(() => {
         if (restored) return;
-        const scale = Math.min(preview.clientWidth / r.width, 180 / r.height);
+        const scale = Math.min(
+          preview.clientWidth / previewWidth,
+          180 / previewHeight,
+        );
         Object.assign(r.el.style, {
           left: "0",
           top: "0",
@@ -720,6 +730,9 @@ export function createShell(kernel, { leaveClassic, preferences }) {
   }
   root = element("div");
   root.id = "os-root";
+  root.setAttribute("role", "main");
+  root.setAttribute("aria-label", "Portfolio desktop");
+  root.append(element("h1", "os-visually-hidden", "ShlokOS desktop"));
   const strip = element("header", "os-strip");
   launcher = button("ShlokOS launcher", showPalette);
   launcher.classList.add("os-logo");
@@ -803,6 +816,14 @@ export function createShell(kernel, { leaveClassic, preferences }) {
       refresh();
     },
     onMenu: windowMenu,
+  });
+  mobile = createMobileShell({
+    root,
+    manager,
+    actions,
+    apps: appLinks,
+    overview: showTasks,
+    search: showPalette,
   });
   scene = createScene({ root, kernel, manager, preferences });
   for (const [i, path, title, glyph] of [
@@ -1015,6 +1036,7 @@ export function createShell(kernel, { leaveClassic, preferences }) {
       clearInterval(clockTimer);
       for (const cleanup of cleanups) cleanup();
       dialog?.close();
+      mobile?.destroy();
       scene?.destroy();
       manager.destroy();
       content.restoreAll();

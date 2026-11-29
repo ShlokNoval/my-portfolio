@@ -561,3 +561,37 @@ html[data-mode="os"] body > main {
 html[data-motion="reduced"] .os-boot-progress {
   animation: none;
 }
+
+.os-starting {
+  display: none;
+}
+html[data-starting] body > :not(.os-starting):not(script) {
+  visibility: hidden;
+}
+html[data-starting] .os-starting {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: var(--bg);
+  font: 12px var(--font-chrome);
+}
+.os-starting-wordmark {
+  position: absolute;
+  top: 14px;
+  left: 24px;
+  width: 150px;
+  font: 24px var(--font-display);
+}
+.os-starting > a {
+  position: absolute;
+  top: 8px;
+  right: 24px;
+  min-height: 40px;
+  padding: 12px;
+}
+.os-starting > p {
+  position: absolute;
+  top: 70px;
+  left: 24px;
+}

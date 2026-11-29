@@ -20,6 +20,10 @@ export function createGraphRenderer(host, model, buttons) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   canvas.setAttribute("aria-hidden", "true");
   host.prepend(canvas);
+  buttons.forEach((b) => {
+    b.style.left = "0";
+    b.style.top = "0";
+  });
   const scene = new THREE.Scene(),
     camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   const graph = new THREE.Group(),
@@ -212,8 +216,8 @@ export function createGraphRenderer(host, model, buttons) {
           .set(n.x, n.y, n.z)
           .applyMatrix4(graph.matrixWorld)
           .project(camera);
-        buttons[i].style.left = (projected.x + 1) * 50 + "%";
-        buttons[i].style.top = (1 - projected.y) * 50 + "%";
+        buttons[i].style.transform =
+          `translate3d(${(projected.x + 1) * 0.5 * w}px,${(1 - projected.y) * 0.5 * h}px,0) translate(-50%,-50%)`;
       });
     }
     renderer.render(scene, camera);
@@ -246,6 +250,7 @@ export function createGraphRenderer(host, model, buttons) {
     canvas.hidden = true;
     host.querySelector("svg").style.display = "";
     model.nodes.forEach((n, i) => {
+      buttons[i].style.transform = "";
       buttons[i].style.left = 50 + n.x * 11 + "%";
       buttons[i].style.top = 50 - n.y * 15 + "%";
     });

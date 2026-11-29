@@ -86,6 +86,7 @@ async function setMode(value, { startup = false } = {}) {
       url.hash = "";
       history.replaceState(null, "", url);
     }
+    document.dispatchEvent(new Event("shlokos-ready"));
     shell = createShell(kernel, { preferences: storage });
     return value;
   } catch (error) {
@@ -287,4 +288,7 @@ osButton.hidden = false;
 osButton.addEventListener("click", () => actions.run("mode", { value: "os" }));
 if (new URL(location.href).searchParams.get("view") === "classic")
   resolveFragment();
-else setMode("os", { startup: true });
+else
+  setMode("os", { startup: true }).finally(() =>
+    document.dispatchEvent(new Event("shlokos-ready")),
+  );

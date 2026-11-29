@@ -1,10 +1,12 @@
-# ShlokOS - Phase 4 spatial desktop
+# ShlokOS - Phase 5 review build
 
-A static portfolio enhanced with an original desktop shell. HTML, CSS, native ES modules and the already-vendored Three.js; no framework migration or new runtime package. Phases 1-4 are implemented. Stop for review before Phase 5. The dedicated phone shell and final accessibility/performance pass remain Phase 5.
+A static portfolio enhanced with an original desktop shell. HTML, CSS, native ES modules and the already-vendored Three.js; no framework migration or new runtime package. Phases 1-5 are implemented. This is a local review build; nothing has been pushed or deployed.
 
 ## Run and review
 
-From this directory run `python -m http.server 8001 --bind 127.0.0.1`, then visit http://127.0.0.1:8001/ . Use HTTP, not a local `file:` URL. Classic is available from every screen and directly at `/?view=classic`.
+After changing any authored CSS, run `python scripts/build_styles.py`. The committed `css/portfolio.css` combines the source stylesheets; edit those source files, not the generated bundle. Check freshness with `python scripts/build_styles.py --check`. No package install or framework build is required to serve the site.
+
+From this directory run `python -m http.server 8002 --bind 127.0.0.1`, then visit http://127.0.0.1:8002/ . Use HTTP, not a local `file:` URL. Classic is available from every screen and directly at `/?view=classic`.
 
 Choose Developer to open Files and Terminal, or Recruiter for Documents and Packages. Ctrl/Cmd+K opens the launcher. The rail and System menu expose the apps, workspaces, settings and window controls. The window menu supports snapping; Ctrl+Alt+T toggles tiling. F6 exits window focus to the shell. The complete shortcut list is in Settings.
 
@@ -54,13 +56,14 @@ For an app, add an ES module exporting `mount(ctx)` under `js/os/apps`, register
 
 ## Verification and feature parity
 
-Playwright is a development-only external test dependency, not shipped by the website. With it available to Node (an existing installation or `NODE_PATH`), run:
+Playwright and axe-core are development-only external test dependencies, not shipped by the website. Phase 5 uses axe-core for WCAG checks; Lighthouse is an optional external measurement tool. With it available to Node (an existing installation or `NODE_PATH`), run:
 
 ```
 node tests/phase1.cjs
 node tests/phase2.cjs
 node tests/phase3.cjs
 node tests/phase4.cjs
+node tests/phase5.cjs
 ```
 
 Each suite starts/stops its own local HTTP server. It defaults to installed Edge; use `BROWSER_CHANNEL` for another installed Chromium channel. Phase 1 optionally writes screenshots to an existing `SCREENSHOT_DIR`.
@@ -77,9 +80,9 @@ Each suite starts/stops its own local HTTP server. It defaults to installed Edge
 | No JS, blocked storage/CDNs, reduced motion and resize | Phase 1/2 fallback tests; Phase 3 narrow app layouts and system-preference override |
 | App failures | Phase 3 failed module load, source restoration, successful retry and Classic escape |
 
-The suites passed at desktop/tablet/phone sizes, including 320px, without JavaScript exceptions in normal flows. Visual checks covered desktop Files, Terminal and Packages plus mobile Files and Settings. Live email delivery is unverified: tests deliberately simulate EmailJS and send no real message. Final Lighthouse targets and the dedicated phone shell remain Phase 5 work.
+The suites passed at desktop/tablet/phone sizes, including 320px, without JavaScript exceptions in normal flows. Visual checks covered desktop Files, Terminal and Packages plus mobile Files and Settings. Live email delivery is unverified: tests deliberately simulate EmailJS and send no real message. Phase 5 adds the phone shell, accessibility checks and Lighthouse measurements below.
 
-No production deployment is part of Phase 4. Review the spatial desktop before Phase 5.
+Review this build before any production push.
 
 
 ## Phase 4: graph, power-on tour and spatial windows
@@ -98,4 +101,28 @@ Workspace changes use brief perspective transitions with opacity-only reduced-mo
 
 Run the local server above. Open a fresh browser context to see boot and the first-visit tour, or replay it in Settings. Check graph hover/keyboard/open behavior, scroll through the architecture, use the immediate shortcuts, switch workspaces and open Overview. Confirm a Mail draft survives the tour, Overview and Classic mode. Try Ink/Paper and Reduce motion in Settings.
 
-The Phase 4 suite checks exact graph relations, one canvas, DPR, graph keyboard navigation, focus highlighting, maximized/hidden pause, scroll/replay/skip/timeout, first-visit shortcuts, actual-window restoration, workspace changes, draft preservation, renderer teardown, storage/WebGL/device/motion fallbacks and context loss across replay. Existing Phase 1-3 suites continue covering content/asset parity and app features. Contact tests simulate EmailJS; live delivery is not claimed. Lighthouse and sustained 60fps profiling on real devices remain part of Phase 5.
+The Phase 4 suite checks exact graph relations, one canvas, DPR, graph keyboard navigation, focus highlighting, maximized/hidden pause, scroll/replay/skip/timeout, first-visit shortcuts, actual-window restoration, workspace changes, draft preservation, renderer teardown, storage/WebGL/device/motion fallbacks and context loss across replay. Existing Phase 1-3 suites continue covering content/asset parity and app features. Contact tests simulate EmailJS; live delivery is not claimed. Phase 5 records local Lighthouse and frame-cadence measurements; these are not guarantees for every physical device.
+
+
+## Phase 5: phone shell, accessibility and performance
+
+At <=760 CSS pixels or with a coarse pointer, `js/os/shell/mobile.js` provides an application grid, immediate Resume/Projects/Contact actions, one full-screen app at a time, and a bottom navigation bar. Back returns through app history without destroying drafts. Home preserves running processes; App switcher uses the same live previews as desktop. Swipe up on the navigation bar to open it, or tap the button. Search exposes the same command palette. Gestures never intercept content scrolling. Safe-area spacing supports notched screens, and compact layouts disable continuous WebGL rendering.
+
+Keyboard access includes Ctrl/Cmd+K (search), Ctrl+Alt+O (Overview), Ctrl+Alt+Left/Right (workspace), Ctrl+Alt+T (tile), F6 (leave a window for the shell), Tab/Shift+Tab (controls), and Escape (dismiss dialogs/tour). Graph nodes support arrows/Home/End and Enter. Files and Terminal retain their documented navigation. Focus returns after dialogs, covered mobile surfaces are inert, and the intro has labelled roles. Ink/Paper, system reduced motion, forced colors and visible focus remain supported.
+
+The original fonts are now served as WOFF2 with original licenses retained: approximately 156 KB combined instead of 400 KB of TTF. `css/portfolio.css` removes six separate blocking stylesheet requests. App modules remain code-split, and Three.js remains lazy and shared. Graph hit targets use compositor transforms rather than per-frame layout changes. A static startup surface paints before the desktop; Classic view is immediately reachable, and a five-second watchdog reveals the original HTML if entry-module loading fails. No-JS rendering is unchanged.
+
+### Local measurements (29 November 2026)
+
+Measured with Lighthouse in headless Microsoft Edge against the local Python server, cold navigation and default simulated throttling (desktop preset for desktop). This server does not supply production compression/caching, and these are local measurements, not a deployed-site guarantee.
+
+| Entry | Performance | Accessibility | Best practices | SEO | FCP | LCP | Blocking time | CLS |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| First visit, desktop `/` | 93 | 100 | 100 | 100 | 0.54 s | 1.19 s | 0 ms | 0.0052 |
+| Mobile app entry `/#os?file=@settings` | 100 | 100 | 100 | 100 | 1.10 s | 1.36 s | 0 ms | 0.0001 |
+
+The desktop graph also measured 60.0 animation frames/second over 120 intervals, with a 16.9 ms 95th-percentile interval on this machine. Small measured shifts remain; this is not a claim of zero CLS. Automated WCAG 2/2.1 A/AA checks cover the apps and intro in both themes at 1440/390/320px. Manual/automated keyboard and touch checks cover focus escape, dialog dismissal, launcher, real touch taps/swipes, resize and 720px reflow (the equivalent layout width of a 1440px display at 200% zoom). The test suite also covers the blocked-entry fallback, rendering cadence and CSS bundle freshness. Screen-reader behavior on physical assistive devices and live EmailJS delivery have not been manually tested.
+
+### Review before pushing
+
+Open the local preview, try the phone app grid and its Resume/Projects/Contact shortcuts, type a Mail draft and switch apps, swipe up on the bottom bar, and switch back to desktop width. Review Ink/Paper, Reduced motion, keyboard shortcuts, Classic view and the power-on tour. All portfolio text, order, links, form endpoints and original image/PDF assets remain sourced from the existing HTML. No further product decision is needed to run this review build; pushing remains the next explicit approval step.

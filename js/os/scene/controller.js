@@ -1,3 +1,4 @@
+import { compactQuery } from "../shell/mobile.js";
 import { graphModel } from "./model.js";
 import { element, button, containFocus } from "../shell/ui.js";
 
@@ -5,6 +6,7 @@ export function createScene({ root, kernel, manager, preferences }) {
   const model = graphModel(kernel.vfs);
   const host = element("div", "os-scene");
   host.setAttribute("aria-label", "Projects and skills graph");
+  host.setAttribute("role", "group");
   host.dataset.renderer = "static";
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 1000 700");
@@ -111,7 +113,7 @@ export function createScene({ root, kernel, manager, preferences }) {
     (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
     (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
     navigator.connection?.saveData ||
-    matchMedia("(max-width: 600px)").matches;
+    matchMedia(compactQuery).matches;
   async function load() {
     if (disposed || engine || loading || reduced() || low()) return;
     loading = import("./webgl.js")
@@ -147,6 +149,7 @@ export function createScene({ root, kernel, manager, preferences }) {
       );
     const pause = document.hidden || (!intro && covered) || reduced() || low();
     host.dataset.paused = String(pause);
+    host.inert = !intro && (covered || matchMedia(compactQuery).matches);
     engine?.state({
       pause,
       reduced: reduced() || low(),
@@ -195,6 +198,7 @@ export function createScene({ root, kernel, manager, preferences }) {
     svg.style.display = "none";
     const scroller = element("div", "os-power-scroll");
     scroller.tabIndex = 0;
+    scroller.setAttribute("role", "region");
     scroller.setAttribute("aria-label", "Scroll through system architecture");
     scroller.append(element("div", "os-power-distance"));
     const labels = element("div", "os-power-layers");

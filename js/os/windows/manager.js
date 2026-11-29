@@ -1,3 +1,4 @@
+import { compactQuery } from "../shell/mobile.js";
 import { element, button, containFocus } from "../shell/ui.js";
 export function createWindowManager({
   kernel,
@@ -7,6 +8,8 @@ export function createWindowManager({
   onMenu,
   escapeTarget,
 }) {
+  const compact = matchMedia(compactQuery);
+  let atHome = false;
   const records = new Map();
   const tiledLayouts = new Map();
   let workspace = 0,
@@ -15,28 +18,28 @@ export function createWindowManager({
   const bounds = () => ({ w: stage.clientWidth, h: stage.clientHeight });
   function clamp(r) {
     const { w, h } = bounds();
-    if (w < 600) {
-      Object.assign(r, { x: 0, y: 0, width: w, height: h });
-      return;
-    }
+    if (compact.matches) return;
     r.width = Math.max(Math.min(280, w), Math.min(r.width, w));
     r.height = Math.max(Math.min(220, h), Math.min(r.height, h));
     r.x = Math.max(0, Math.min(r.x, w - r.width));
     r.y = Math.max(0, Math.min(r.y, h - r.height));
   }
   function paint(r) {
-    if (r.maximized) {
+    if (r.maximized && !compact.matches) {
       const { w, h } = bounds();
       Object.assign(r, { x: 0, y: 0, width: w, height: h });
     }
     clamp(r);
     Object.assign(r.el.style, {
-      left: r.x + "px",
-      top: r.y + "px",
-      width: r.width + "px",
-      height: r.height + "px",
+      left: (compact.matches ? 0 : r.x) + "px",
+      top: (compact.matches ? 0 : r.y) + "px",
+      width: (compact.matches ? bounds().w : r.width) + "px",
+      height: (compact.matches ? bounds().h : r.height) + "px",
     });
-    r.el.hidden = r.workspace !== workspace || r.state === "minimized";
+    r.el.hidden =
+      r.workspace !== workspace ||
+      r.state === "minimized" ||
+      (compact.matches && (atHome || r.pid !== kernel.processes.activePid));
     r.el.dataset.maximized = String(r.maximized);
   }
   const transitions = new Map();
@@ -59,7 +62,11 @@ export function createWindowManager({
       reduced.matches || document.documentElement.dataset.motion === "reduced";
     for (const r of records.values()) {
       paint(r);
-      if (r.state !== "running" || ![previous, next].includes(r.workspace))
+      if (
+        compact.matches ||
+        r.state !== "running" ||
+        ![previous, next].includes(r.workspace)
+      )
         continue;
       const incoming = r.workspace === next;
       r.el.hidden = false;
@@ -116,6 +123,7 @@ export function createWindowManager({
   }
   function focus(r, updateURL = true) {
     if (!r) return;
+    atHome = false;
     changeWorkspace(r.workspace);
     r.state = "running";
     kernel.processes.focus(r.pid);
@@ -124,12 +132,16 @@ export function createWindowManager({
       item.el.dataset.active = String(item === r);
     }
     r.el.style.zIndex = String(++z);
-    r.el.focus({ preventScroll: true });
     onFocus?.(r, updateURL);
+    r.el.focus({ preventScroll: true });
     announceChange();
   }
   function pointer(r, event, direction) {
-    if (event.button !== 0 || event.target.closest("button,a,input,textarea"))
+    if (
+      compact.matches ||
+      event.button !== 0 ||
+      event.target.closest("button,a,input,textarea")
+    )
       return;
     event.preventDefault();
     focus(r);
@@ -207,6 +219,17 @@ export function createWindowManager({
     handle.addEventListener("pointercancel", cancel);
   }
   const api = {
+    get atHome() {
+      return atHome;
+    },
+    home() {
+      atHome = true;
+      cancelTransitions();
+      for (const r of records.values()) paint(r);
+      onFocus?.(null, true);
+      announceChange();
+      escapeTarget?.focus();
+    },
     get workspace() {
       return workspace;
     },
@@ -234,8 +257,8 @@ export function createWindowManager({
         ...process,
         x: 32 + offset,
         y: 28 + offset,
-        width: Math.min(720, w - 64),
-        height: Math.min(580, h - 56),
+        width: compact.matches ? 720 : Math.min(720, w - 64),
+        height: compact.matches ? 580 : Math.min(580, h - 56),
         maximized: false,
         origin,
         ...geometry,
@@ -356,6 +379,7 @@ export function createWindowManager({
     minimize(pid) {
       const r = records.get(pid);
       if (!r) return;
+      if (compact.matches) atHome = true;
       r.state = "minimized";
       kernel.processes.minimize(pid);
       animate(r, r.origin, true).then(() => paint(r));

@@ -49,13 +49,24 @@
     </script>
     <title>Shlok Noval | Software Developer</title>
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <link href="css/tokens.css" rel="stylesheet" />
-    <link href="css/classic.css" rel="stylesheet" />
-    <link href="css/os.css" rel="stylesheet" />
-    <link href="css/apps.css" rel="stylesheet" />
-    <link href="css/scene.css" rel="stylesheet" />
+    <script>
+      if (new URL(location.href).searchParams.get('view') !== 'classic') {
+        document.documentElement.dataset.starting = '';
+        const fallback = setTimeout(() => delete document.documentElement.dataset.starting, 5000);
+        document.addEventListener('shlokos-ready', () => {
+          clearTimeout(fallback);
+          delete document.documentElement.dataset.starting;
+        }, {once: true});
+      }
+    </script>
+    <link href="css/portfolio.css" rel="stylesheet" />
   </head>
   <body>
+    <div class="os-starting">
+      <span class="os-starting-wordmark">ShlokOS</span>
+      <a href="?view=classic">Classic view</a>
+      <p role="status">Starting desktop</p>
+    </div>
     <div class="os-foundation" aria-label="ShlokOS foundation">
       <span class="wordmark">ShlokOS</span>
       <span class="phase-label">CLASSIC SESSION</span>
